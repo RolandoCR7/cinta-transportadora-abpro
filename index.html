@@ -557,6 +557,31 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 .foot { display: flex; align-items: center; gap: 16px; }
 .foot-logo { display: inline-flex; }
 
+
+/* ---------- speaker in the captions ---------- */
+.cap { align-items: center; }
+.cap-b { display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
+.av { position: relative; flex: none; width: 68px; height: 68px; perspective: 500px; }
+.av[hidden] { display: none; }
+.av-in { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: linear-gradient(150deg, #4a5560, #262c33); color: #fff; font: 700 25px var(--f-display); letter-spacing: .02em; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.av-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid var(--amber); opacity: .35; transform: scale(1); }
+.av.talk::after { opacity: calc(.5 + var(--pulse, 0) * .5); transform: scale(calc(1 + var(--pulse, 0) * .13)); }
+.av.talk::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(242,183,5,.55); opacity: calc(var(--pulse, 0) * .8); transform: scale(calc(1.2 + (1 - var(--pulse, 0)) * .25)); }
+.av.swap .av-in { animation: avTurn .55s var(--ease-out); }
+@keyframes avTurn { from { transform: rotateY(-95deg) scale(.86); opacity: .2; } to { transform: none; opacity: 1; } }
+.subline .av { width: 46px; height: 46px; } .subline .av-in { font-size: 17px; }
+@media (max-width: 900px) { .subline .av { width: 40px; height: 40px; } .subline .av-in { font-size: 15px; } } .subline .av::after, .subline .av::before { inset: -3px; border-width: 2px; }
+.sub-b { min-width: 0; } .sub-b b { color: var(--amber); margin-right: 6px; }
+@media (prefers-reduced-motion: reduce) { .av.talk::before { display: none; } }
+
+/* ---------- slide 2: real photo of each step ---------- */
+.steps .card.step { padding-top: 0; overflow: hidden; }
+.step-ph { position: relative; height: 150px; margin: 0 -30px 16px; display: flex; gap: 3px; background: #dfe3e8; overflow: hidden; }
+.step-ph[data-in][data-fx="photo"] { opacity: 1; transform: none; }
+.step-ph img { flex: 1; min-width: 0; height: 100%; object-fit: cover; display: block; filter: grayscale(calc(1 - var(--p, 0))) brightness(calc(.82 + .18 * var(--p, 0))); transform: scale(calc(1.02 + .05 * var(--p, 0))); }
+.step-ph span { position: absolute; left: 10px; bottom: 9px; padding: 4px 9px; border-radius: 6px; background: rgba(15,18,22,.78); color: #fff; font: 600 15px var(--f-body); opacity: calc(.55 + .45 * var(--p, 0)); }
+
 /* ---------- cover ---------- */
 .cover2 { padding: 0; overflow: hidden; background: var(--ink); }
 .cv-video { position: absolute; left: 760px; top: 0; width: 1160px; height: 680px; background: #111; overflow: hidden; }
@@ -884,9 +909,9 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 @media (prefers-reduced-motion: reduce) { .xw .xw-flow { animation: none; } }
 
 .player { grid-template-rows: 1fr auto auto; }
-.subline { display: none; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); font-size: 15px; line-height: 1.45; color: #e8ecf1; background: #0d1014; min-height: 2.9em; border-top: 1px solid #1c232a; }
+.subline { display: flex; align-items: center; gap: 14px; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); font-size: clamp(15px, 1.05vw, 19px); line-height: 1.45; color: #e8ecf1; background: #0d1014; min-height: 2.9em; border-top: 1px solid #1c232a; }
 .subline b { color: var(--amber); margin-right: 6px; }
-@media (max-width: 900px) { .subline { display: block; } .stage .cap { display: none !important; } }
+.stage .cap { display: none !important; }   /* captions live below the slide so they never cover its content */
 .lab-side .sec { display: grid; gap: 8px; }
 .lab-side .sec > b { font-family: var(--f-display); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #8b94a1; }
 body.shot .topbar, body.shot .controls, body.shot .subline { display: none !important; } body.shot .app { grid-template-rows: 1fr; } body.shot .stage { box-shadow: none; }
@@ -924,8 +949,8 @@ body.shot .topbar, body.shot .controls, body.shot .subline { display: none !impo
 
   <section class="view" id="v-presentacion" aria-label="Presentación sincronizada">
     <div class="player">
-      <div class="viewport" id="viewport"><div class="stage" id="stage"><div class="cap" id="cap" hidden></div></div></div>
-      <div class="subline" id="subline" aria-live="polite">&nbsp;</div>
+      <div class="viewport" id="viewport"><div class="stage" id="stage"><div class="cap" id="cap" hidden><span class="av" id="capAv" hidden><span class="av-in"></span></span><div class="cap-b"><span class="who" id="capWho"></span><span class="txt" id="capTxt"></span></div></div></div></div>
+      <div class="subline" id="subline" aria-live="polite"><span class="av" id="subAv" hidden><span class="av-in"></span></span><div class="sub-b"><b id="subWho"></b><span id="subTxt">&nbsp;</span></div></div>
       <div class="controls">
         <div class="ctl-btns">
           <button class="ibtn" id="bprev" type="button" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
@@ -1307,9 +1332,9 @@ const SLIDES = [
             .map(([r, a, b], i) => `<div class="req-row" data-hl="${7 + i}"><b>${r}</b><span>${a}</span><strong>${b}</strong></div>`).join('')}
         </div>
       </div>
-      <div class="steps dim-others" style="margin-top:44px">
+      <div class="steps dim-others" style="margin-top:30px">
         ${[['bag', '1 · Pesar', 'Celda de 1 kg + HX711: promedio de 10 lecturas en 1 s'], ['chip', '2 · Decidir', 'El Arduino compara la masa con el rango de cada categoría'], ['gears', '3 · Mover', 'El MG90S empuja; el servo Futaba avanza según la categoría'], ['stop', '4 · Detener', 'El sensor IR de salida finaliza el ciclo']]
-          .map(([k, t, d], i) => `<div class="card step" data-in="1.${i * 2}" data-hl="${2 + i}"><div style="display:flex;align-items:center;gap:16px">${ic(k)}<h4 style="margin:0">${t}</h4></div><p style="margin-top:16px">${d}</p></div>`).join('<span class="arrow" data-in="1.5">›</span>')}
+          .map(([k, t, d], i) => `<div class="card step" data-in="1.${i * 2}" data-hl="${2 + i}"><div class="step-ph" data-in="${2 + i}" data-fx="photo">${[['plat'], ['ard'], ['mg90', 'futaba'], ['sensor']][i].map(f => `<img src="media/pz/${f}.jpg" alt="">`).join('')}<span>${['Celda de carga 1 kg', 'Arduino Uno', 'MG90S y Futaba', 'Sensor HW-201'][i]}</span></div><div style="display:flex;align-items:center;gap:16px">${ic(k)}<h4 style="margin:0">${t}</h4></div><p style="margin-top:14px">${d}</p></div>`).join('<span class="arrow" data-in="1.5">›</span>')}
       </div>${FOOT}</div>`,
     say: ['Construimos una cinta transportadora a escala que pesa cada caja y ajusta su velocidad sola.',
       'El ciclo tiene cuatro pasos.',
@@ -2111,12 +2136,21 @@ function renderPlayer(live) {
   applyScene(cur, lt, live);
   const k = sentAt(s, lt), q = s.sent[k]; const showCap = q && lt < q.start + q.dur + 0.25;
   const html = showCap ? pendHTML(q.txt) : ''; if (cap.dataset.k !== `${i}:${k}:${showCap}`) { cap.dataset.k = `${i}:${k}:${showCap}`; cap.hidden = !showCap || !capsOn;
-    cap.classList.toggle('cap-cover', s.id === 'd1'); cap.innerHTML = showCap ? `<span class="who">${s.who ? WHO[s.who].split(' ')[0] : ''}</span><span class="txt">${html}</span>` : ''; subline.innerHTML = showCap ? `<b>${s.who ? WHO[s.who] : ''}</b> ${html}` : '&nbsp;'; }
+    $('#capTxt').innerHTML = html; $('#subTxt').innerHTML = showCap ? html : '&nbsp;'; const who = showCap && s.who ? s.who : ''; if (cap.dataset.who !== who) { cap.dataset.who = who; setSpeaker(who); }
+    cap.classList.toggle('cap-cover', s.id === 'd1'); }
+  // the ring around the speaker pulses once per word while the narration plays
+  { let pulse = 0; if (showCap && playing && !REDUCED) { const n = Math.max(1, q.txt.split(/\s+/).length), u = clamp((lt - q.start) / q.dur, 0, 1) * n; pulse = u < n ? Math.pow(1 - (u % 1), 2.4) : 0; }
+    capAv.style.setProperty('--pulse', pulse.toFixed(3)); subAv.style.setProperty('--pulse', pulse.toFixed(3)); capAv.classList.toggle('talk', !!showCap && playing); subAv.classList.toggle('talk', !!showCap && playing); }
   $('#bfill').style.width = (T / TOTAL * 100) + '%'; $('#bbox').style.left = (T / TOTAL * 100) + '%';
   $('#tnow').textContent = `${mmss(T)} / ${mmss(TOTAL)}`; const lbl = s.n ? `Diapositiva ${s.n}` : s.toc; $('#slabel').textContent = `${lbl}${s.who ? ' · ' + WHO[s.who] : ''}`;
   $('#rollers').style.backgroundPosition = `${(-T * 22) % 22}px 0`;
 }
 let capsOn = true;
+const capAv = $('#capAv'), subAv = $('#subAv');
+function setSpeaker(who) { const p = TEAM.find(t => t.id === who);
+  const inner = !p ? '' : TEAM_PHOTOS[who] ? `<img src="${TEAM_PHOTOS[who]}" alt="">` : `<span>${p.first[0]}${p.last[0]}</span>`;
+  for (const av of [capAv, subAv]) { av.hidden = !p; av.querySelector('.av-in').innerHTML = inner; av.classList.remove('swap'); void av.offsetWidth; if (!REDUCED) av.classList.add('swap'); }
+  $('#capWho').textContent = p ? p.first : ''; $('#subWho').textContent = p ? `${p.first} ${p.last}` : ''; }
 function setPlaying(p) { playing = p; $('#bplay').innerHTML = p ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   $('#bplay').setAttribute('aria-label', p ? 'Pausar' : 'Reproducir'); lastTs = performance.now(); for (const m of mounted.values()) if (m.video && !p) m.video.pause(); if (p) loop(); else renderPlayer(false); }
 function loop() { if (!playing || currentView !== 'presentacion') return; const now = performance.now(); const dt = Math.min(0.1, (now - lastTs) / 1000); lastTs = now;
