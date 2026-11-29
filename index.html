@@ -609,6 +609,11 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 .calchart .note.meas { fill: var(--ink); font-weight: 700; }
 .ref-note { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
 
+
+/* slide 9: symbols in the calculation label keep their case (µ, m, a₀ would turn into M, M, A₀); chart labels readable over the line */
+.label .lbl-vars { text-transform: none; letter-spacing: .04em; }
+.uschart .lbl { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+
 /* ---------- slide change: amber sensor sweep ---------- */
 .tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: #fff7dc; box-shadow: 0 0 10px 2px rgba(255,214,90,.95), 0 0 36px 12px rgba(242,183,5,.55), 0 0 110px 36px rgba(242,183,5,.22); }
@@ -1199,7 +1204,7 @@ const pendHTML = (t) => t.replace(/【([^】]*)】/g, '<em class="pend">$1</em>'
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const svgEl = (tag, attrs = {}) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 // machine model shared by the slides, the interface replica and the video analysis
-const SIM = { d: 45, tau: 0.2, boxes: { 100: { T: 9.08, us: 2000, cat: 'RÁPIDA' }, 300: { T: 14.1, us: 1850, cat: 'MEDIA' }, 500: { T: 22.05, us: 1700, cat: 'LENTA' } } };
+const SIM = { d: 45, tau: 0.2, boxes: { 100: { T: 9.08, us: 2000, cat: 'RÁPIDA' }, 300: { T: 14.1, us: 1820, cat: 'MEDIA' }, 500: { T: 22.05, us: 1700, cat: 'LENTA' } } };
 const vmaxOf = (T) => SIM.d / (T - SIM.tau * (1 - Math.exp(-T / SIM.tau)));
 const vAt = (vm, t) => t <= 0 ? 0 : vm * (1 - Math.exp(-t / SIM.tau));
 const dAt = (vm, t) => t <= 0 ? 0 : vm * (t - SIM.tau * (1 - Math.exp(-t / SIM.tau)));
@@ -1227,11 +1232,15 @@ const src = (k) => `<i class="src s-${k}" title="${SRC[k][1]}">${SRC[k][0]}</i>`
 const V_BELT = Object.fromEntries(REALDATA.runs.map(r => [r.g, r.vb]));   // steady belt speed measured in the video (cm/s, scale 45 cm)
 const K_US = V_BELT[100] / 500;                                            // cm/s per µs above 1500 µs (linear, from the 100 g run)
 const usFor = (v) => 1500 + v / K_US;
+// command for a measured transport time: inverse of v(u) = 0,0096·(u − 1483,3) of slide 9 (mean speed 45 cm / T). 300 g → 1820 µs, 500 g → 1700 µs.
+// (scaling the sensor distance scales v and the slope alike, so this estimate does not depend on it)
+const usEst = (T) => Math.round((1483.3 + 45 / T / 0.0096) / 10) * 10;
+const usOf = (g) => g === 100 ? 2000 : usEst(REALDATA.runs.find(r => r.g === g).Tard);
 
 const COMP2 = [
   { id: 'futaba', at: [325, 360], lab: [-150, 92], tag: 'M1', pin: 'D9', kind: 'Actuador', name: 'Servo Futaba de tracción',
     desc: 'Servo de rotación continua acoplado al rodillo motriz. El ancho del pulso fija la velocidad de la banda: 1500 µs la detiene.',
-    rows: [['Señal', 'PWM 50 Hz (periodo 20 ms)', 'hd'], ['Detenido', '1500 µs', 'med'], ['Caja de 100 g', '2000 µs → banda a 4,27 cm/s', 'med'], ['300 g y 500 g', `≈ ${Math.round(usFor(V_BELT[300]) / 10) * 10} µs y ≈ ${Math.round(usFor(V_BELT[500]) / 10) * 10} µs`, 'est'], ['Alimentación', '4,8 a 6 V', 'hd']],
+    rows: [['Señal', 'PWM 50 Hz (periodo 20 ms)', 'hd'], ['Detenido', '1500 µs', 'med'], ['Caja de 100 g', '2000 µs → banda a 4,27 cm/s', 'med'], ['300 g y 500 g', `≈ ${usOf(300)} µs y ≈ ${usOf(500)} µs`, 'est'], ['Alimentación', '4,8 a 6 V', 'hd']],
     math: '<i>v</i>(<i>u</i>) ≈ 0,00854 · (<i>u</i> − 1500) &nbsp;[cm/s], &nbsp;<i>u</i> en µs', slide: 9, test: 'us' },
   { id: 'mg90', at: [258, 104], lab: [-6, -64], tag: 'M2', pin: 'D10', kind: 'Actuador', name: 'Servo MG90S y paleta',
     desc: 'Micro servo con engranajes metálicos sobre un tubo de PVC. Gira la paleta de palos y empuja la caja desde la plataforma de pesaje hasta la banda.',
@@ -1356,6 +1365,25 @@ const calTraps = () => CAL.L.slice(0, -1).map((L0, i) => { const L1 = CAL.L[i + 
   return `<path class="trap${i % 2 ? ' alt' : ''}" d="M${x0.toFixed(1)} 260L${x0.toFixed(1)} ${calY(L0).toFixed(1)}L${x1.toFixed(1)} ${calY(L1).toFixed(1)}L${x1.toFixed(1)} 260Z"/>`; }).join('');
 const calPts = () => `<polyline class="meas-l" points="${CAL.L.map((L, i) => `${calX(i * CAL.dm).toFixed(1)},${calY(L).toFixed(1)}`).join(' ')}"/>` + CAL.L.map((L, i) => `<circle class="pt" cx="${calX(i * CAL.dm).toFixed(1)}" cy="${calY(L).toFixed(1)}" r="5.5"/>`).join('');
 const calTag = (ok) => ok ? '<span class="tag go">Cumple</span>' : '<span class="tag stop">No cumple</span>';
+// ---- traction servo (slide 9 FS, R5 on slide 13, references): edit only this block ----
+const SERVO = (() => {
+  const s = { model: 'S3003', T: 3.2, V: 4.8, ref: true,   // ref: true = datasheet torque of the standard Futaba S3003 (the label of the team's servo was not legible); false = model read on the label
+    Tp: 0.43 };                                               // kgf·cm, peak torque of the calculation table on slide 9
+  s.FS = s.T / s.Tp;
+  const f = (v, d) => v.toFixed(d).replace('.', ',');
+  s.t = { T: f(s.T, 1), V: f(s.V, 1), FS: f(s.FS, 1) };
+  return s;
+})();
+// ---- slide 13 model check: the integral with v(u) of slide 9 predicts the 100 g run, the only one whose command (2000 µs) is known ----
+const MODEL = (() => {
+  const v = 0.0096 * (2000 - 1483.3), Tp = 45 / v + 0.2, Tm = 9.08, err = Math.abs(Tp - Tm) / Tm * 100;   // cm/s · d(T) = 45 cm with τ = 0,2 s · Arduino
+  return { Tp, Tm, err, t: { Tp: Tp.toFixed(2).replace('.', ','), err: err.toFixed(1).replace('.', ',') } };
+})();
+const U300 = usOf(300), U500 = usOf(500);   // not legible in the video: estimated in real.js
+const refNote13 = () => { const a = [];
+  if (CAL.ref) a.push('R1 y R2 con los datos de referencia de la calibración (diap. 8)');
+  if (SERVO.ref) a.push(`R5 con el torque de hoja de datos del Futaba ${SERVO.model} (diap. 9)`);
+  return a.length ? `<p class="ref-note">* ${a.join('; ')}.</p>` : ''; };
 
 const head = (n, kick, title) => `<div class="kicker">${n ? `<span class="num">${n}</span>` : ''}${kick}</div><h1 class="title">${title}</h1>`;
 const FOOT = `<div class="foot"><span class="foot-logo"><img src="media/logo_inacap.png" alt="INACAP"></span><span>Cinta transportadora con control de peso · ABPro 2026</span></div>`;
@@ -1573,10 +1601,10 @@ const SLIDES = [
     html: `<div class="sl">${head(9, 'Respuesta P2 · Dimensionamiento, función lineal y derivada', 'Dimensionamiento del servo y control de velocidad')}
       <div style="display:grid;grid-template-columns:820px 1fr;gap:44px;margin-top:26px">
         <div style="display:grid;gap:18px;align-content:start">
-          <div class="label" data-in="0">Memoria de cálculo · µ = 0,30 · m = 0,60 kg · fs = 1,5 · r = 1,5 cm · a₀ = 0,25 m/s²</div>
+          <div class="label" data-in="0"><span style="text-transform:uppercase">Memoria de cálculo</span> <span class="lbl-vars">· µ = 0,30 · m = 0,60 kg · fs = 1,5 · r = 1,5 cm · a₀ = 0,25 m/s²</span></div>
           <table class="tbl" data-in="0.3"><tr><th>Magnitud</th><th>Expresión</th><th class="num">Resultado</th></tr>
-            ${[['Fuerza resistente', 'F = µ·m·g·fs', '2,65 N', 1], ['Fuerza pico (arranque)', 'Fp = F + m·a₀', '2,80 N', 2], ['Torque pico', 'Tp = Fp·r', '0,43 kgf·cm', 3], ['Factor de seguridad', 'FS = Tservo / Tp', P('FS'), 4], ['Potencia mecánica', 'Pm = F·v (v = 5,0 cm/s)', '0,13 W', 5]]
-              .map(([a, b, c, s]) => `<tr data-hl="${s}"><td><b>${a}</b></td><td class="mono" style="font-size:19px">${b}</td><td class="num"><b>${c}</b></td></tr>`).join('')}</table>
+            ${[['Fuerza resistente', 'F = µ·m·g·fs', '2,65 N', 1], ['Fuerza pico (arranque)', 'Fp = F + m·a₀', '2,80 N', 2], ['Torque pico', 'Tp = Fp·r', '0,43 kgf·cm', 3], ['Factor de seguridad', 'FS = Tservo / Tp', `${SERVO.t.FS}${SERVO.ref ? '*' : ''}`, 4], ['Potencia mecánica', 'Pm = F·v (v = 5,0 cm/s)', '0,13 W', 5]]
+              .map(([a, b, c, s]) => `<tr data-hl="${s}"><td><b>${a}</b></td><td class="mono" style="font-size:19px">${b}</td><td class="num"><b>${c}</b></td></tr>`).join('')}</table>${SERVO.ref ? `<p class="ref-note" data-in="0.3">* T<sub>servo</sub> = ${SERVO.t.T} kgf·cm a ${SERVO.t.V} V, de la hoja de datos del Futaba ${SERVO.model}.</p>` : ''}
           <div class="card" data-in="0.6" data-hl="5-6" style="padding:20px 24px"><div class="math" style="font-size:30px"><i>E</i> = ${op('∫')}<i>P<sub>m</sub></i> <i>dt</i> = ${op('∫')}<i>F</i>·<i>v</i> <i>dt</i> = <i>F</i>·<i>d</i> = 2,65 N × 0,45 m = <span class="mark" data-hl="6">1,19 J</span></div></div>
         </div>
         <div style="display:grid;gap:14px;align-content:start">
@@ -1603,7 +1631,7 @@ const SLIDES = [
       </div>${FOOT}</div>`,
     say: ['Para elegir el accionamiento hicimos esta memoria de cálculo.', 'La fuerza resistente es el coeficiente de roce por la masa, por la gravedad y por un factor de servicio, y da 2,65 newton.',
       'En el arranque se suma la fuerza para acelerar la caja, y el pico llega a 2,8 N.', 'Multiplicada por el radio del rodillo, de 1,5 centímetros, eso da un torque pico de 0,43 kgf·cm.',
-      'Nuestro servo Futaba entrega 【torque del servo】 kgf·cm, así que el factor de seguridad es 【FS】 y cumplimos R5.',
+      `${SERVO.ref ? `Según la hoja de datos de un Futaba ${SERVO.model}, el servo entrega` : `Nuestro servo Futaba ${SERVO.model} entrega`} ${SERVO.t.T} kgf·cm a ${SERVO.t.V} volts, así que el factor de seguridad es ${SERVO.t.FS} y cumplimos R5 con holgura.`,
       'La energía por caja es la integral de la potencia en el tiempo.', 'Como la fuerza es constante, esa integral queda como fuerza por distancia: 2,65 newton por 0,45 metros, o sea 1,19 joules.',
       'A la derecha está la velocidad medida para cada señal de mando.', 'El servo no se controla con PWM de 0 a 255, sino con el ancho del pulso en microsegundos.',
       'Con 2000 microsegundos la banda avanza a 5,0 cm/s, y con 1750 baja a 2,6 cm/s.', 'Esos puntos se ajustan a una función lineal: v = 0,0096 por u, menos 14,2.',
@@ -1658,14 +1686,14 @@ const SLIDES = [
       <div class="chev" data-in="1">${['Requisitos', 'Diseño conceptual', 'Dimensionamiento', 'Prototipo', 'Ensayos', 'Mejora'].map((t, i) => `<span class="${i === 3 ? 'on' : ''}">${t}</span>`).join('')}</div>
       <div class="dim-others" style="display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:22px;margin-top:26px">
         <div class="card ver" data-in="0.6" data-hl="2"><img src="media/image-11-6.jpeg" alt="V1: estructura base"><div><h4>V1 · Estructura base</h4><p>Terciado, rodillos con eje y banda.</p></div></div>
-        <div class="card ver" data-in="0.7" data-hl="3"><img src="media/image-11-8.jpeg" alt="V2"><div><h4>V2 · ${P('qué cambió')}</h4><p>${P('cambios reales de la V2')}</p></div></div>
+        <div class="card ver" data-in="0.7" data-hl="3"><img src="media/image-11-8.jpeg" alt="V2"><div><h4>V2 · Motor DC y banda de tela</h4><p>Banda de tela azul, motor GA25 de 12 V con encoder y driver L298N, y un sensor IR al inicio.</p></div></div>
         <div class="card ver final" data-in="0.8" data-hl="4"><img src="media/proto_real.jpg" alt="Versión final del prototipo"><div><h4>Versión final</h4><p>Arduino, celda 1 kg + HX711, servo Futaba de tracción, MG90S que empuja, 2 sensores IR e interfaz en el PC.</p></div></div>
       </div>
       <div data-in="1" style="margin-top:26px"><div style="font-weight:700;font-size:24px;margin-bottom:10px">Revisión de ideas: problema detectado, causa y cambio realizado</div>
         <table class="tbl" style="font-size:20px"><tr><th>Problema observado</th><th>Causa identificada</th><th>Cambio realizado</th><th>Resultado</th></tr>
           <tr data-hl="6"><td>${P('problema real')}</td><td>${P('causa')}</td><td>${P('cambio')}</td><td>${P('resultado')}</td></tr>
           <tr><td><i>[Retroalimentación del docente]</i></td><td><i>[Análisis]</i></td><td><i>[Cómo la acogimos]</i></td><td><i>[Resultado]</i></td></tr></table></div>${FOOT}</div>`,
-    say: ['Gracias, Eugenio.', 'El prototipo pasó por varias versiones.', 'La V1 fue la estructura base: terciado, rodillos y banda.', '【V2: lo que realmente cambiaron】',
+    say: ['Gracias, Eugenio.', 'El prototipo pasó por varias versiones.', 'La V1 fue la estructura base: terciado, rodillos y banda.', 'La V2 usó una banda de tela azul y un motor DC GA25 de 12 volts con encoder, manejado con un driver L298N, más un sensor infrarrojo al inicio.',
       'La versión final integró toda la electrónica: Arduino, celda de carga con HX711, el servo Futaba de tracción, el servo MG90S que empuja la caja, los dos sensores infrarrojos y la interfaz en el computador.',
       'Corregimos problemas por el camino.', '【Lean solo problemas reales que tuvieron, con su causa y su solución】'] },
 
@@ -1684,14 +1712,14 @@ const SLIDES = [
       </div>
       <div class="fsm" data-in="4">${[['Espera', 'caja en la estación', 5], ['Pesaje', '10 lecturas en 1 s', 6], ['Clasifica', 'compara con los rangos', 7], ['Empuje', 'MG90S + sensor de entrada', 8], ['Transporte', 'pulso según categoría', 9], ['Fin', 'sensor de salida: 1500 µs', 10]]
         .map(([a, b, s], i) => `<div class="st" data-hl="${s}"><b>${i + 1} ${a.toUpperCase()}</b><span>${b}</span></div>`).join('<i class="st-ar">›</i>')}</div>
-      <div class="cats" data-in="4.5">${[['100 g', 'RÁPIDA', '2000 µs'], ['300 g', 'MEDIA', P('µs')], ['500 g', 'LENTA', P('µs')]].map(([g, c, u]) => `<div class="cat"><b>${g}</b><span>${c}</span><em>${u}</em></div>`).join('')}<div class="cat stop"><b>Detenido</b><span>fin de ciclo</span><em>1500 µs</em></div></div>
+      <div class="cats" data-in="4.5">${[['100 g', 'RÁPIDA', '2000 µs'], ['300 g', 'MEDIA', `≈ ${U300} µs`], ['500 g', 'LENTA', `≈ ${U500} µs`]].map(([g, c, u]) => `<div class="cat"><b>${g}</b><span>${c}</span><em>${u}</em></div>`).join('')}<div class="cat stop"><b>Detenido</b><span>fin de ciclo</span><em>1500 µs</em></div></div>
       <p class="sim-note" data-in="11">La interfaz también permite ingresar el peso desde el computador para repetir ensayos con valores exactos.</p>${FOOT}</div>`,
     video: { key: 'real', anchors: [[0, 8.8], ['s6', 8.8], ['s7', 10.62], ['s8.6', 10.62], ['s9', 11.75], ['s10', 20.6], ['end', 22.5]] },
     say: ['Este es el sistema final: 【45】 cm de banda entre sensores y una celda de carga de 1 kilo.', 'La celda de carga y los dos sensores infrarrojos envían datos al Arduino.',
       'El Arduino mueve el servo MG90S, que empuja la caja, y el servo Futaba, que mueve la banda.', 'Además, todo queda registrado en la interfaz del computador.',
       'La lógica es una máquina de estados.', 'Espera: la caja está en la estación de carga.', 'Pesaje: 10 lecturas en un segundo.', 'Clasifica: compara con los rangos.',
       'Empuje: el servo MG90S lleva la caja a la banda y el sensor de entrada la detecta.',
-      'Transporte: la caja de 100 gramos va a 2000 microsegundos, la de 300 a 【µs 300 g】 y la de 500 a 【µs 500 g】, para que las pesadas no resbalen.',
+      `Transporte: la caja de 100 gramos va a 2000 microsegundos, la de 300 a unos ${U300} y la de 500 a unos ${U500}, para que las pesadas no resbalen.`,
       'Fin: el sensor de salida detiene la banda con 1500 microsegundos y el sistema vuelve al inicio.',
       'Para probar con valores exactos, la interfaz también permite ingresar el peso desde el computador.'] },
 
@@ -1710,25 +1738,25 @@ const SLIDES = [
         <div style="display:grid;gap:18px;align-content:start">
           <div data-in="0"><div class="label" style="margin-bottom:8px">Matriz de verificación de requisitos</div>
             <table class="tbl" style="font-size:20px"><tr><th>Requisito</th><th>Meta</th><th>Resultado</th><th>Estado</th></tr>
-              ${[['R1 Exactitud de pesaje', '≤ ±1 %', `e = ${CAL.t.err} %${CAL.ref ? '*' : ''}`, calTag(CAL.err <= 1), 1], ['R2 Repetibilidad (n = 10)', 's ≤ 2 g', `s = ${CAL.t.s} g${CAL.ref ? '*' : ''}`, calTag(CAL.s <= 2), 1], ['R3 Capacidad', '≥ 8 cajas/min', '6,4 cajas/min (100 g)', '<span class="tag stop">No cumple</span>', 2], ['R4 Sin deslizamiento', 'a₀ < µs·g', '0,25 < 4,9 m/s²', '<span class="tag go">Cumple</span>', 3], ['R5 Factor de seguridad', 'FS ≥ 2', P('FS'), '<span class="tag wait">Pendiente</span>', 4], ['R6 Sobrecarga', '100 %', P('ensayo'), '<span class="tag wait">Pendiente</span>', 5]]
-                .map(([a, b, c, d, s]) => `<tr data-hl="${s}"><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('')}</table>${CAL.ref ? '<p class="ref-note">* Con los datos de referencia de la calibración (diapositiva 8).</p>' : ''}</div>
+              ${[['R1 Exactitud de pesaje', '≤ ±1 %', `e = ${CAL.t.err} %${CAL.ref ? '*' : ''}`, calTag(CAL.err <= 1), 1], ['R2 Repetibilidad (n = 10)', 's ≤ 2 g', `s = ${CAL.t.s} g${CAL.ref ? '*' : ''}`, calTag(CAL.s <= 2), 1], ['R3 Capacidad', '≥ 8 cajas/min', '6,4 cajas/min (100 g)', '<span class="tag stop">No cumple</span>', 2], ['R4 Sin deslizamiento', 'a₀ < µs·g', '0,25 < 4,9 m/s²', '<span class="tag go">Cumple</span>', 3], ['R5 Factor de seguridad', 'FS ≥ 2', `FS = ${SERVO.t.FS}${SERVO.ref ? '*' : ''}`, calTag(SERVO.FS >= 2), 4], ['R6 Sobrecarga', '100 %', '800 g pasó sin alarma', '<span class="tag stop">No cumple</span>', 5]]
+                .map(([a, b, c, d, s]) => `<tr data-hl="${s}"><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('')}</table>${refNote13()}</div>
           <div data-in="0.6"><div class="label" style="margin-bottom:8px">Tiempo de transporte medido entre sensores</div>
             <table class="tbl" style="font-size:20px"><tr><th>Caja</th><th class="num">Mando (µs)</th><th class="num">t medido (s)</th><th class="num">v media (cm/s)</th><th class="num">Ciclo (s)</th><th class="num">Cajas/min</th></tr>
-              ${[['100 g', '2000', '9,08', '4,96', '9,37', '6,4'], ['300 g', P('µs'), '≈ 14,1', '≈ 3,2', '—', '—'], ['500 g', P('µs'), '22,05', '2,04', '22,35', '2,7']]
+              ${[['100 g', '2000', '9,08', '4,96', '9,37', '6,4'], ['300 g', `≈ ${U300}`, '≈ 14,1', '≈ 3,2', '—', '—'], ['500 g', `≈ ${U500}`, '22,05', '2,04', '22,35', '2,7']]
                 .map(r => `<tr data-hl="6-7"><td><b>${r[0]}</b></td>${r.slice(1).map(c => `<td class="num">${c}</td>`).join('')}</tr>`).join('')}</table>
-            <p style="margin:8px 0 0;color:var(--muted);font-size:17px">Medido por el Arduino (interfaz). 300 g medido en el video. Error del modelo: ${P('con el CSV')}.</p></div>
+            <p style="margin:8px 0 0;color:var(--muted);font-size:17px">Medido por el Arduino (interfaz); 300 g, en el video. Mando de 300 y 500 g estimado con v(u) (diap. 9). Error del modelo con 100 g: ${MODEL.t.err} % (${MODEL.t.Tp} s predicho; 9,08 s medido).</p></div>
         </div>
         <div style="display:grid;gap:16px;align-content:start">
           <div class="card" data-in="0.7" style="background:#fff;border:1px solid var(--line);padding:16px 20px"><div style="font-weight:700;font-size:21px;margin-bottom:4px">Tiempo de transporte por caja (s)</div>
             <svg viewBox="0 0 520 250" class="barchart">${[['100 g', 9.08], ['300 g', 14.1], ['500 g', 22.05]].map(([g, v], i) => `<g class="bar" style="--i:${i}"><rect x="${70 + i * 150}" y="${210 - v / 24 * 180}" width="90" height="${v / 24 * 180}" rx="6"/><text x="${115 + i * 150}" y="${200 - v / 24 * 180}" text-anchor="middle" class="bv">${String(v).replace('.', ',')}</text><text x="${115 + i * 150}" y="236" text-anchor="middle">${g}</text></g>`).join('')}<line x1="40" y1="210" x2="500" y2="210" class="base"/></svg></div>
-          <div class="concl dim-others">${[['La velocidad se ajusta sola al peso: 100 g en 9,1 s; 500 g en 22,1 s.', 9], ['Relación lineal mando–velocidad: 0,0096 cm/s por µs; raíz ≈ 1483 µs.', 9], ['Arranque suave (0,25 m/s²): la caja no resbala.', 3], ['Para 8 cajas/min el ciclo debe bajar a 7,5 s: rodillo motriz más grande o servo más rápido.', 2]]
-            .map(([t, s]) => `<div class="cl" data-in="1" data-hl="${s}"><span class="ck">${s === 2 ? '→' : '✓'}</span>${t}</div>`).join('')}</div>
+          <div class="concl dim-others">${[['La velocidad se ajusta sola al peso: 100 g en 9,1 s; 500 g en 22,1 s.', 9], ['Relación lineal mando–velocidad: 0,0096 cm/s por µs; raíz ≈ 1483 µs.', 9], ['Arranque suave (0,25 m/s²): la caja no resbala.', 3], ['Para 8 cajas/min el ciclo debe bajar a 7,5 s: rodillo motriz más grande o servo más rápido.', 2], ['Para R6: si la masa supera los 600 g de diseño, detener la banda y avisar en la interfaz.', 5]]
+            .map(([t, s]) => `<div class="cl" data-in="1" data-hl="${s}"><span class="ck">${s === 2 || s === 5 ? '→' : '✓'}</span>${t}</div>`).join('')}</div>
         </div>
       </div>${FOOT}</div>`,
     say: ['En la matriz de verificación revisamos los seis requisitos.', `R1 y R2 se cumplen: el error de pesaje es de ${CAL.t.err} %, bajo el 1 %, y la desviación estándar es de ${CAL.t.s} g, bajo los 2 gramos.`,
       'La capacidad llegó a unas 6 cajas por minuto: todavía no alcanza las 8 que pedimos, y ya sabemos cómo mejorarla, con un rodillo motriz más grande o un servo más rápido.',
-      'El arranque es suave y la caja no resbala.', 'El servo tiene un factor de seguridad de 【FS】.', '【R6: lean el resultado real del ensayo de sobrecarga】',
-      'En la segunda tabla comparamos el tiempo que predijo la integral con el que midió el Arduino para cada caja.', '【El error queda bajo el X %】',
+      'El arranque es suave y la caja no resbala.', `El servo tiene un factor de seguridad de ${SERVO.t.FS}, así que R5 se cumple.`, 'R6 aún no se cumple: una caja de 800 gramos, sobre los 600 de diseño, pasó como lenta y sin alarma; falta agregar ese límite en el código.',
+      'En la segunda tabla comparamos el tiempo que predice la integral con el que midió el Arduino.', `Para la caja de 100 gramos, la integral predice ${MODEL.t.Tp} segundos y el Arduino midió 9,08: el error queda bajo el ${Math.ceil(MODEL.err)} %.`,
       'O sea, el modelo matemático predice bien cómo se comporta la máquina real.',
       'En resumen: el modelo matemático y el prototipo coinciden, la velocidad se ajusta sola al peso, y tenemos claro qué mejorar para cumplir todos los requisitos.',
       'Mauricio cierra con el impacto del proyecto.'] },
@@ -1752,7 +1780,7 @@ const SLIDES = [
     html: `<div class="sl">${head(15, 'Fuentes de información · Formato APA 7', 'Bibliografía y fuentes de la información')}
       <div class="refs">
         <div data-in="0.3" data-hl="1"><h4>${ic('book')}Libros</h4><p>Chapra, S. C., y Canale, R. P. (2015). <i>Métodos numéricos para ingenieros</i> (7.ª ed.). McGraw-Hill.</p><p>Groover, M. P. (2015). <i>Automation, production systems, and computer-integrated manufacturing</i> (4th ed.). Pearson.</p><p>Mott, R. L. (2006). <i>Diseño de elementos de máquinas</i> (4.ª ed.). Pearson Educación.</p><p>Ogata, K. (2010). <i>Ingeniería de control moderna</i> (5.ª ed.). Pearson Educación.</p><p>Stewart, J. (2012). <i>Cálculo de una variable: Trascendentes tempranas</i> (7.ª ed.). Cengage Learning.</p></div>
-        <div data-in="0.4" data-hl="2"><h4>${ic('web')}Hojas de datos y fuentes técnicas web</h4><p>Arduino. (s.f.). <i>Servo: writeMicroseconds()</i>. https://www.arduino.cc/reference/en/libraries/servo/writemicroseconds/</p><p>Avia Semiconductor. (s.f.). <i>HX711: 24-bit analog-to-digital converter for weigh scales</i> [Hoja de datos].</p><p>SparkFun Electronics. (s.f.). <i>Load cell amplifier HX711 breakout hookup guide</i>.</p><p>Futaba. (s.f.). ${P('modelo del servo')} [Hoja de datos].</p><p>Tower Pro. (s.f.). <i>MG90S metal gear micro servo</i> [Hoja de datos].</p></div>
+        <div data-in="0.4" data-hl="2"><h4>${ic('web')}Hojas de datos y fuentes técnicas web</h4><p>Arduino. (s.f.). <i>Servo: writeMicroseconds()</i>. https://www.arduino.cc/reference/en/libraries/servo/writemicroseconds/</p><p>Avia Semiconductor. (s.f.). <i>HX711: 24-bit analog-to-digital converter for weigh scales</i> [Hoja de datos].</p><p>SparkFun Electronics. (s.f.). <i>Load cell amplifier HX711 breakout hookup guide</i>.</p><p>Futaba. (s.f.). <i>${SERVO.model} standard servo</i> [Hoja de datos].</p><p>Tower Pro. (s.f.). <i>MG90S metal gear micro servo</i> [Hoja de datos].</p></div>
         <div data-in="0.5" data-hl="2"><h4>${ic('scale')}Normas y normativa</h4><p>International Organization for Standardization. (1989). <i>Continuous mechanical handling equipment: Belt conveyors with carrying idlers. Calculation of operating power and tensile forces</i> (ISO 5048:1989).</p><p>International Organization of Legal Metrology. (2006). <i>Automatic catchweighing instruments</i> (OIML R 51-1).</p><p>Biblioteca del Congreso Nacional de Chile. (2016). <i>Ley 20.949</i>.</p></div>
         <div data-in="0.6"><h4>${ic('user')}Experto de la especialidad</h4><p><i>[Nombre del docente]. (2026, [día] de [mes]). Entrevista sobre transportadores y pesaje industrial [Comunicación personal]. INACAP.</i></p></div>
       </div>${FOOT}</div>`,
@@ -1931,7 +1959,7 @@ function buildTelemetry() {
 function tvPlayIcon(p) { $('#tvPlay').innerHTML = p ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'; $('#tvPlay').setAttribute('aria-label', p ? 'Pausar' : 'Reproducir'); }
 function tvSelect(g, play) { TV.g = g; const r = runOf(g), [a] = tvWin(r);
   $$('#tvRuns [data-g]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.g === g)); $$('#tvTable tbody tr').forEach(tr => tr.classList.toggle('on', +tr.dataset.g === g));
-  $('#tvVb').textContent = fmt(r.vb, 2) + ' cm/s'; $('#tvR2').textContent = `R² = ${fmt(r.r2, 4)} · mando ≈ ${Math.round(usFor(r.vb) / 10) * 10} µs`; $('#tvTa').textContent = `Arduino: ${fmt(r.Tard, 2)} s`;
+  $('#tvVb').textContent = fmt(r.vb, 2) + ' cm/s'; $('#tvR2').textContent = `R² = ${fmt(r.r2, 4)} · mando ${r.g === 100 ? '' : '≈ '}${usOf(r.g)} µs`; $('#tvTa').textContent = `Arduino: ${fmt(r.Tard, 2)} s`;
   tvChartBase(r);
   const go = () => { TV.v.currentTime = a; TV.v.playbackRate = TV.rate; if (play) TV.v.play().catch(() => {}); tvPaint(); };
   if (TV.v.readyState >= 1) go(); else TV.v.addEventListener('loadedmetadata', go, { once: true }); }
@@ -1965,7 +1993,7 @@ function showSimPane(p) { simPane = p; $('#sim-hmi').hidden = p !== 'hmi'; $('#s
   $('#simNote').textContent = p === 'hmi' ? 'Réplica del programa del PC conectada a un Arduino simulado' : 'Video real del ensayo con datos medidos cuadro a cuadro';
   if (currentView !== 'simulador') { showView('simulador'); return; }
   if (p === 'hmi') { hmiLast = 0; requestAnimationFrame(hmiFrame); if (TV.v) TV.v.pause(); } else if (!TV.raf) TV.raf = requestAnimationFrame(tvLoop); }
-const HCAT = (g) => g <= 200 ? { cat: 'RÁPIDA', us: 2000, T: 9.08, est: false, vb: V_BELT[100] } : g <= 400 ? { cat: 'MEDIA', us: Math.round(usFor(V_BELT[300]) / 10) * 10, T: 14.1, est: true, vb: V_BELT[300] } : { cat: 'LENTA', us: Math.round(usFor(V_BELT[500]) / 10) * 10, T: 22.05, est: true, vb: V_BELT[500] };
+const HCAT = (g) => g <= 200 ? { cat: 'RÁPIDA', us: 2000, T: 9.08, est: false, vb: V_BELT[100] } : g <= 400 ? { cat: 'MEDIA', us: usOf(300), T: 14.1, est: true, vb: V_BELT[300] } : { cat: 'LENTA', us: usOf(500), T: 22.05, est: true, vb: V_BELT[500] };
 const HM = { port: '', conn: false, w: 100, state: 'SIN', phT: 0, cyc: 0, t: -1, n: 0, rows: [], last: null, msg: '', box: false, peso: 0, samples: [], avg: null, sd: null, disp: 0, ev: null, rng: 7 };
 const H_PESAJE = 1.45, H_SETTLE = 0.45, H_EMPUJE = 0.9, H_EXTRA = 0.29;
 // geometry of the side view (px) and the 45 cm stretch between the sensors
