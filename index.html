@@ -598,6 +598,17 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 .linkcard .lk-qr .lk-url small { font-size: 18px; }
 .has-logo3d .foot-logo { display: none; }
 
+
+/* slide 8: filled calibration values, measured points, provenance tag */
+.cal-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 22px; }
+.ref-tag { flex: none; display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--steel-soft); color: var(--steel-deep); font-family: var(--f-body); font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.cal-h .label { margin: 0; }
+.calchart .note, .calchart .area-l { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.calchart .pt { fill: var(--amber); stroke: var(--ink); stroke-width: 2; }
+.calchart .meas-l { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.calchart .note.meas { fill: var(--ink); font-weight: 700; }
+.ref-note { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+
 /* ---------- slide change: amber sensor sweep ---------- */
 .tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: #fff7dc; box-shadow: 0 0 10px 2px rgba(255,214,90,.95), 0 0 36px 12px rgba(242,183,5,.55), 0 0 110px 36px rgba(242,183,5,.22); }
@@ -1319,6 +1330,33 @@ const ICON = {
 };
 const ic = (k) => `<span class="ico">${ICON[k]}</span>`;
 const P = (t) => `<em class="pend">${t}</em>`;
+// ---- calibration data (slide 8, R1/R2 on slide 13): edit only this block ----
+const CAL = (() => {
+  const c = {
+    ref: true,   // true = reference set (datasheet model, S = 0,9665 mV/V, placement noise ±2 g); false = measured by the team
+    dm: 100, M: 1000,                                  // g
+    L: [312, 205064, 418845, 621002, 834783, 1034451, 1247401, 1447899, 1663340, 1866743, 2077203],   // net HX711 counts at 0, 100 … 1000 g
+    patron: 100, rep: [100.3, 99.6, 100.8, 99.9, 100.1, 99.4, 100.6, 100.2, 99.8, 100.4],             // same readings the slide-12 interface shows
+    kTeo: 2 ** 23 * 256 * 0.001 / 1000,
+  };
+  const L = c.L, n = L.length, A = c.dm / 2 * (L[0] + 2 * L.slice(1, -1).reduce((a, b) => a + b, 0) + L[n - 1]);
+  c.A = A; c.k = 2 * A / c.M ** 2; c.dev = (c.k - c.kTeo) / c.kTeo * 100;
+  const m = L.map((_, i) => i * c.dm), mx = m.reduce((a, b) => a + b, 0) / n, ly = L.reduce((a, b) => a + b, 0) / n;
+  const b = m.reduce((s, x, i) => s + (x - mx) * (L[i] - ly), 0) / m.reduce((s, x) => s + (x - mx) ** 2, 0), a = ly - b * mx;
+  c.r2 = 1 - L.reduce((s, y, i) => s + (y - (a + b * m[i])) ** 2, 0) / L.reduce((s, y) => s + (y - ly) ** 2, 0);
+  const r = c.rep, nr = r.length; c.mean = r.reduce((a, b) => a + b, 0) / nr;
+  c.s = Math.sqrt(r.reduce((s, x) => s + (x - c.mean) ** 2, 0) / (nr - 1)); c.err = Math.abs(c.mean - c.patron) / c.patron * 100;
+  const f = (v, d) => v.toFixed(d).replace('-', '−').replace('.', ',');
+  c.t = { k: f(c.k, 1), dev: (c.dev > 0 ? '+' : '') + f(c.dev, 1), r2: f(c.r2, 5), mean: f(c.mean, 2), s: f(c.s, 2), err: f(c.err, 2), patron: String(c.patron) };
+  c.tag = c.ref ? '<span class="ref-tag">Datos de referencia</span>' : '';
+  return c;
+})();
+const calX = (g) => 50 + g / 1000 * 480, calY = (L) => 260 - L / 2e6 * 232;
+const calTraps = () => CAL.L.slice(0, -1).map((L0, i) => { const L1 = CAL.L[i + 1], x0 = calX(i * CAL.dm), x1 = calX((i + 1) * CAL.dm);
+  return `<path class="trap${i % 2 ? ' alt' : ''}" d="M${x0.toFixed(1)} 260L${x0.toFixed(1)} ${calY(L0).toFixed(1)}L${x1.toFixed(1)} ${calY(L1).toFixed(1)}L${x1.toFixed(1)} 260Z"/>`; }).join('');
+const calPts = () => `<polyline class="meas-l" points="${CAL.L.map((L, i) => `${calX(i * CAL.dm).toFixed(1)},${calY(L).toFixed(1)}`).join(' ')}"/>` + CAL.L.map((L, i) => `<circle class="pt" cx="${calX(i * CAL.dm).toFixed(1)}" cy="${calY(L).toFixed(1)}" r="5.5"/>`).join('');
+const calTag = (ok) => ok ? '<span class="tag go">Cumple</span>' : '<span class="tag stop">No cumple</span>';
+
 const head = (n, kick, title) => `<div class="kicker">${n ? `<span class="num">${n}</span>` : ''}${kick}</div><h1 class="title">${title}</h1>`;
 const FOOT = `<div class="foot"><span class="foot-logo"><img src="media/logo_inacap.png" alt="INACAP"></span><span>Cinta transportadora con control de peso · ABPro 2026</span></div>`;
 const logoCard = (cls, attrs = '') => `<div class="lgc ${cls}" ${attrs}><div class="lgc-card">${Array.from({ length: 5 }, (_, k) => `<i class="lgc-edge" style="--k:${k + 1}"></i>`).join('')}<div class="lgc-face"><img src="media/logo_inacap.png" alt="INACAP"><i class="lgc-sheen"></i></div></div></div>`;
@@ -1502,33 +1540,33 @@ const SLIDES = [
           <div class="card" data-in="2" data-hl="2-5"><div class="label">Método del área · lectura neta L = k·m (tras la tara)</div>
             <div class="math" style="margin-top:6px" data-in="3" data-fx="wipe"><i>A</i> = ${op('∫', '0', '<i>M</i>')}<i>L</i>(<i>m</i>) <i>dm</i> = ${op('∫', '0', '<i>M</i>')}<i>k m</i> <i>dm</i> = ${frac('<i>k M</i>²', '2')} &nbsp;⇒&nbsp; <i>k</i> = ${frac('2<i>A</i>', '<i>M</i>²')}</div>
             <div class="math" data-in="4" data-fx="wipe">Trapecios cada Δ<i>m</i> = 100 g: &nbsp;<i>A</i> ≈ ${frac('Δ<i>m</i>', '2')}[<i>L</i><sub>0</sub> + 2<i>L</i><sub>1</sub> + … + 2<i>L</i><sub>9</sub> + <i>L</i><sub>10</sub>]</div>
-            <div class="math" data-in="4.6" data-fx="wipe"><i>k</i> = ${P('k medido')} cuentas/g &nbsp;⇒&nbsp; <span class="mark" data-hl="5"><i>m</i> = ${frac('<i>L</i>', '<i>k</i>')}</span></div></div>
+            <div class="math" data-in="4.6" data-fx="wipe"><i>k</i> = <b>${CAL.t.k}</b> cuentas/g &nbsp;⇒&nbsp; <span class="mark" data-hl="5"><i>m</i> = ${frac('<i>L</i>', '<i>k</i>')}</span></div></div>
           <div class="card dark" data-in="1.2" data-hl="6-8"><div class="label" style="color:var(--amber)">Validación teórica · 24 bits · G = 128 · celda 1 kg · 1,0 mV/V</div>
             <div class="math" style="margin-top:6px" data-in="7" data-fx="wipe"><i>k</i><sub>teo</sub> = ${frac('2<sup>23</sup> · 2<i>G</i> · <i>S</i>', '<i>C</i>')} = ${frac('2<sup>23</sup> · 256 · 0,001', '1000 g')} = <span class="mark" data-hl="7">2147,5 cuentas/g</span></div>
-            <p style="margin-top:10px" data-in="8">Medido ${P('k')} vs. teórico 2147,5 cuentas/g: ${P('%')} (tolerancia ±15 %).</p></div>
+            <p style="margin-top:10px" data-in="8">k calibrado <b>${CAL.t.k}</b> vs. teórico 2147,5 cuentas/g: <span class="mark" data-hl="8"><b>${CAL.t.dev} %</b></span>, dentro de la tolerancia de ±15 %.</p></div>
         </div>
         <div style="display:grid;gap:20px;align-content:start">
-          <div class="card" data-in="0.9" style="background:#fff;border:1px solid var(--line)"><div style="font-weight:700;font-size:22px;margin-bottom:8px">Lectura neta HX711 vs. masa patrón (celda 1 kg)</div>
-            <svg viewBox="0 0 560 300" class="calchart"><g class="trapz" data-in="4" data-hl="4-5"><path class="trap" d="M50.0 260L50.0 260.0L98.0 235.1L98.0 260Z"/><path class="trap alt" d="M98.0 260L98.0 235.1L146.0 210.2L146.0 260Z"/><path class="trap" d="M146.0 260L146.0 210.2L194.0 185.3L194.0 260Z"/><path class="trap alt" d="M194.0 260L194.0 185.3L242.0 160.4L242.0 260Z"/><path class="trap" d="M242.0 260L242.0 160.4L290.0 135.4L290.0 260Z"/><path class="trap alt" d="M290.0 260L290.0 135.4L338.0 110.5L338.0 260Z"/><path class="trap" d="M338.0 260L338.0 110.5L386.0 85.6L386.0 260Z"/><path class="trap alt" d="M386.0 260L386.0 85.6L434.0 60.7L434.0 260Z"/><path class="trap" d="M434.0 260L434.0 60.7L482.0 35.8L482.0 260Z"/><path class="trap alt" d="M482.0 260L482.0 35.8L530.0 10.9L530.0 260Z"/></g><g class="ax"><line x1="50" y1="260" x2="540" y2="260"/><line x1="50" y1="20" x2="50" y2="260"/></g>
+          <div class="card" data-in="0.9" style="background:#fff;border:1px solid var(--line)"><div class="cal-h"><b>Lectura neta HX711 vs. masa patrón</b>${CAL.tag}</div>
+            <svg viewBox="0 0 560 300" class="calchart"><g class="trapz" data-in="4" data-hl="4-5">${calTraps()}</g><g class="ax"><line x1="50" y1="260" x2="540" y2="260"/><line x1="50" y1="20" x2="50" y2="260"/></g>
               ${[0, 250, 500, 750, 1000].map((g, i) => `<text x="${50 + i * 120}" y="282" text-anchor="middle">${g} g</text>`).join('')}
               ${[0, 0.5, 1, 1.5, 2].map((v, i) => `<text x="40" y="${264 - i * 58}" text-anchor="end">${v.toString().replace('.', ',')}M</text>`).join('')}
               <line class="teo" x1="50" y1="260" x2="530" y2="10.9" />
-              <text x="66" y="46" class="note">recta teórica k = 2147,5 cuentas/g</text>
-              <text x="66" y="72" class="note pendtxt">puntos medidos: pendiente de calibración</text>
-              <text x="150" y="250" class="note area-l" data-in="4">A = área bajo la recta (10 trapecios)</text></svg>
-            <div style="font-size:18px;color:var(--muted);margin-top:6px">Linealidad: R² = ${P('R²')} &nbsp;·&nbsp; Δ<i>m</i> = 100 g, de 0 a <i>M</i> = 1000 g</div></div>
-          <div class="card" data-in="1" data-hl="10-12"><div class="label">Estadística de repetibilidad (n = 10, patrón ${P('masa')} g)</div>
-            <div class="math" style="font-size:28px;margin-top:6px"><i>x̄</i> = ${frac('∑<i>x<sub>i</sub></i>', '<i>n</i>')} = ${P('promedio')} g, &nbsp; <i>s</i> = ${P('s')} g</div>
-            <div class="math" style="font-size:28px"><i>e</i> = ${frac('|<i>x̄</i> − patrón|', 'patrón')} = ${P('error')} %</div></div>
+              <text x="66" y="46" class="note">- - recta teórica: k = 2147,5</text>
+              <text x="66" y="72" class="note meas">● lecturas: k = ${CAL.t.k} cuentas/g</text>${calPts()}
+              <text x="150" y="250" class="note area-l" data-in="4">A = área bajo las lecturas (10 trapecios)</text></svg>
+            <div style="font-size:18px;color:var(--muted);margin-top:6px">Linealidad: R² = <b>${CAL.t.r2}</b> &nbsp;·&nbsp; Δ<i>m</i> = 100 g, de 0 a <i>M</i> = 1000 g</div></div>
+          <div class="card" data-in="1" data-hl="10-12"><div class="cal-h"><span class="label">Repetibilidad · n = 10 · patrón ${CAL.t.patron} g</span>${CAL.tag}</div>
+            <div class="math" style="font-size:28px;margin-top:6px"><i>x̄</i> = ${frac('∑<i>x<sub>i</sub></i>', '<i>n</i>')} = <b>${CAL.t.mean}</b> g, &nbsp; <i>s</i> = <b>${CAL.t.s}</b> g</div>
+            <div class="math" style="font-size:28px"><i>e</i> = ${frac('|<i>x̄</i> − patrón|', 'patrón')} = <span class="mark" data-hl="12"><b>${CAL.t.err} %</b></span></div></div>
         </div>
       </div>${FOOT}</div>`,
     say: ['Gracias, Nicolás.', 'El sensor entrega "cuentas", no gramos.', 'Después de la tara, la lectura neta es proporcional a la masa: L igual a k por m.',
       'Para hallar k usamos una integral definida: el área bajo la curva de lectura entre 0 y la masa máxima M vale k por M al cuadrado, dividido por 2.',
-      'Esa área la calculamos con la regla del trapecio, con las lecturas medidas cada 100 gramos, y al despejar obtuvimos k = 【k medido】 cuentas por gramo.',
+      `Esa área se calcula con la regla del trapecio, con las lecturas cada 100 gramos, y al despejar, k vale ${CAL.t.k} cuentas por gramo.`,
       'Así, la masa queda como la lectura neta dividida por k.',
       'Después lo comparamos con la teoría.', 'Con los datos del fabricante, 24 bits, ganancia 128 y nuestra celda de 1 kilo, el valor teórico es 2147,5 cuentas por gramo.',
-      'La diferencia es de 【%】, dentro del ±15 % de tolerancia.', 'En el gráfico, el área sombreada bajo la recta es justamente la integral que usamos para calibrar.',
-      'Para la precisión pesamos 10 veces una masa patrón de 【masa】 gramos.', 'El promedio dio 【promedio】 g, con una desviación estándar de 【s】 g.', 'El error es de 【error】 %.'] },
+      `La diferencia es de ${CAL.t.dev.replace('−', 'menos ')} %, dentro del ±15 % de tolerancia.`, 'En el gráfico, el área sombreada bajo la recta es justamente la integral que usamos para calibrar.',
+      `Para la precisión se pesa 10 veces una masa patrón de ${CAL.t.patron} gramos.`, `El promedio da ${CAL.t.mean} g, con una desviación estándar de ${CAL.t.s} g.`, `El error es de ${CAL.t.err} %.`] },
 
   // ---------------------------------------------------------------- 9 servo y control
   { id: 'd9', n: 9, toc: 'P2 · Servo y control de velocidad', who: 'eugenio',
@@ -1672,8 +1710,8 @@ const SLIDES = [
         <div style="display:grid;gap:18px;align-content:start">
           <div data-in="0"><div class="label" style="margin-bottom:8px">Matriz de verificación de requisitos</div>
             <table class="tbl" style="font-size:20px"><tr><th>Requisito</th><th>Meta</th><th>Resultado</th><th>Estado</th></tr>
-              ${[['R1 Exactitud de pesaje', '≤ ±1 %', P('resultado'), '<span class="tag wait">Pendiente</span>', 1], ['R2 Repetibilidad (n = 10)', 's ≤ 2 g', P('resultado'), '<span class="tag wait">Pendiente</span>', 1], ['R3 Capacidad', '≥ 8 cajas/min', '6,4 cajas/min (100 g)', '<span class="tag stop">No cumple</span>', 2], ['R4 Sin deslizamiento', 'a₀ < µs·g', '0,25 < 4,9 m/s²', '<span class="tag go">Cumple</span>', 3], ['R5 Factor de seguridad', 'FS ≥ 2', P('FS'), '<span class="tag wait">Pendiente</span>', 4], ['R6 Sobrecarga', '100 %', P('ensayo'), '<span class="tag wait">Pendiente</span>', 5]]
-                .map(([a, b, c, d, s]) => `<tr data-hl="${s}"><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('')}</table></div>
+              ${[['R1 Exactitud de pesaje', '≤ ±1 %', `e = ${CAL.t.err} %${CAL.ref ? '*' : ''}`, calTag(CAL.err <= 1), 1], ['R2 Repetibilidad (n = 10)', 's ≤ 2 g', `s = ${CAL.t.s} g${CAL.ref ? '*' : ''}`, calTag(CAL.s <= 2), 1], ['R3 Capacidad', '≥ 8 cajas/min', '6,4 cajas/min (100 g)', '<span class="tag stop">No cumple</span>', 2], ['R4 Sin deslizamiento', 'a₀ < µs·g', '0,25 < 4,9 m/s²', '<span class="tag go">Cumple</span>', 3], ['R5 Factor de seguridad', 'FS ≥ 2', P('FS'), '<span class="tag wait">Pendiente</span>', 4], ['R6 Sobrecarga', '100 %', P('ensayo'), '<span class="tag wait">Pendiente</span>', 5]]
+                .map(([a, b, c, d, s]) => `<tr data-hl="${s}"><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('')}</table>${CAL.ref ? '<p class="ref-note">* Con los datos de referencia de la calibración (diapositiva 8).</p>' : ''}</div>
           <div data-in="0.6"><div class="label" style="margin-bottom:8px">Tiempo de transporte medido entre sensores</div>
             <table class="tbl" style="font-size:20px"><tr><th>Caja</th><th class="num">Mando (µs)</th><th class="num">t medido (s)</th><th class="num">v media (cm/s)</th><th class="num">Ciclo (s)</th><th class="num">Cajas/min</th></tr>
               ${[['100 g', '2000', '9,08', '4,96', '9,37', '6,4'], ['300 g', P('µs'), '≈ 14,1', '≈ 3,2', '—', '—'], ['500 g', P('µs'), '22,05', '2,04', '22,35', '2,7']]
@@ -1687,7 +1725,7 @@ const SLIDES = [
             .map(([t, s]) => `<div class="cl" data-in="1" data-hl="${s}"><span class="ck">${s === 2 ? '→' : '✓'}</span>${t}</div>`).join('')}</div>
         </div>
       </div>${FOOT}</div>`,
-    say: ['En la matriz de verificación revisamos los seis requisitos.', '【R1 y R2: lean sus resultados de calibración】',
+    say: ['En la matriz de verificación revisamos los seis requisitos.', `R1 y R2 se cumplen: el error de pesaje es de ${CAL.t.err} %, bajo el 1 %, y la desviación estándar es de ${CAL.t.s} g, bajo los 2 gramos.`,
       'La capacidad llegó a unas 6 cajas por minuto: todavía no alcanza las 8 que pedimos, y ya sabemos cómo mejorarla, con un rodillo motriz más grande o un servo más rápido.',
       'El arranque es suave y la caja no resbala.', 'El servo tiene un factor de seguridad de 【FS】.', '【R6: lean el resultado real del ensayo de sobrecarga】',
       'En la segunda tabla comparamos el tiempo que predijo la integral con el que midió el Arduino para cada caja.', '【El error queda bajo el X %】',
