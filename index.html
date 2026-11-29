@@ -1436,7 +1436,7 @@ const SLIDES = [
         ${[['code', 'Arduino IDE + Monitor serie', 'Programar la máquina de estados y leer los sensores.', 'Gratuito y compatible con nuestra placa.', 1], ['pc', 'Interfaz de control en el PC', 'Ver sensores y estados, fijar el peso de prueba y guardar cada ciclo en CSV.', 'Los datos pasan a la planilla sin transcribir a mano.', 2], ['chart', 'Excel / Google Sheets', 'Mínimos cuadrados, estadística e iteraciones de Newton-Raphson.', 'Automatiza cálculos repetitivos y evita errores de arrastre.', 3], ['calc', 'GeoGebra', 'Graficar v(t), su derivada y el área bajo la curva.', 'Verificación visual e independiente de los resultados.', 4], ['chip', 'Tinkercad Circuits', 'Simular el circuito antes de energizarlo.', 'Evita dañar componentes y documenta el conexionado.', 5], ['web', 'Canva + Google Drive', 'Presentación, video y bitácora compartida.', 'Edición colaborativa en línea.', 6]]
           .map(([k, a, b, c, s]) => `<div class="tool-row" data-in="0.${Math.min(9, s)}" data-hl="${s}"><div class="tool-name">${ic(k)}<b>${a}</b></div><span>${b}</span><span>${c}</span></div>`).join('')}
       </div>
-      <figure class="hmi-thumb" data-in="0.8" data-fx="scale"><img src="media/hmi.jpg" alt="Interfaz de control en el PC durante un ciclo de 100 g"><figcaption>Interfaz real durante un ciclo de 100 g</figcaption></figure>${FOOT}</div>`,
+      <figure class="hmi-thumb" data-in="0.8" data-fx="scale"><img src="media/hmi_v2.jpg" alt="Interfaz de control en el PC durante un ciclo de 100 g: pesaje en la celda de 1 kg, servos y sensores"><figcaption>Interfaz, última versión, durante un ciclo de 100 g</figcaption></figure>${FOOT}</div>`,
     say: ['Elegimos cada herramienta por un motivo.', 'Con Arduino IDE y el monitor serie programamos el sistema.',
       'Además programamos una interfaz en el computador que se conecta al Arduino por USB: muestra los sensores y el estado de la máquina, permite fijar el peso de prueba y guarda cada ciclo en un archivo CSV que pasa directo a la planilla.',
       'En Excel y Google Sheets calculamos los mínimos cuadrados, la estadística y las iteraciones de Newton-Raphson sin errores de arrastre.',
@@ -1583,7 +1583,7 @@ const SLIDES = [
   // ---------------------------------------------------------------- 12 arquitectura + interfaz real
   { id: 'd12', n: 12, toc: 'Prototipo final: arquitectura y lógica', who: 'vicente',
     html: `<div class="sl">${head(12, 'Etapa III · Presentación del producto', 'Prototipo final: arquitectura y lógica de control')}
-      <div class="vid" data-video="interfaz" style="left:96px;top:236px;width:820px;height:423px" data-in="0" data-fx="scale"><video muted playsinline preload="auto" src="media/interfaz.mp4"></video><span class="vtag">Interfaz real · ciclo de 100 g</span></div>
+      <div class="vid" data-video="interfaz" style="left:96px;top:236px;width:820px;height:423px" data-in="0" data-fx="scale"><video muted playsinline preload="auto" src="media/interfaz_v2.mp4" poster="media/interfaz_v2_poster.jpg"></video><span class="vtag" style="left:auto;right:12px">Interfaz · última versión · ciclo de 100 g</span></div>
       <div class="arch dim-others" style="position:absolute;left:960px;right:96px;top:236px;height:423px">
         <div class="node n-cell" data-in="1" data-hl="1"><b>Celda de carga</b><span>1 kg + HX711 24 bits</span></div>
         <div class="node n-ir" data-in="1.4" data-hl="1"><b>Sensores IR</b><span>inicio D12 · final D11</span></div>
@@ -1597,7 +1597,7 @@ const SLIDES = [
         .map(([a, b, s], i) => `<div class="st" data-hl="${s}"><b>${i + 1} ${a.toUpperCase()}</b><span>${b}</span></div>`).join('<i class="st-ar">›</i>')}</div>
       <div class="cats" data-in="4.5">${[['100 g', 'RÁPIDA', '2000 µs'], ['300 g', 'MEDIA', P('µs')], ['500 g', 'LENTA', P('µs')]].map(([g, c, u]) => `<div class="cat"><b>${g}</b><span>${c}</span><em>${u}</em></div>`).join('')}<div class="cat stop"><b>Detenido</b><span>fin de ciclo</span><em>1500 µs</em></div></div>
       <p class="sim-note" data-in="11">La interfaz también permite ingresar el peso desde el computador para repetir ensayos con valores exactos.</p>${FOOT}</div>`,
-    video: { key: 'interfaz', anchors: [[0, 4], ['s4', 11.5], ['s8', 19.2], ['s10', 28.4], ['end', 38]] },
+    video: { key: 'interfaz', anchors: [[0, 0.6], ['s4.85', 0.6], ['s5', 1.3], ['s6', 1.3], ['s7', 2.6], ['s8.6', 2.6], ['s9', 3.56], ['s10', 12.2], ['end', 14.0]] },
     say: ['Este es el sistema final: 【45】 cm de banda entre sensores y una celda de carga de 1 kilo.', 'La celda de carga y los dos sensores infrarrojos envían datos al Arduino.',
       'El Arduino mueve el servo MG90S, que empuja la caja, y el servo Futaba, que mueve la banda.', 'Además, todo queda registrado en la interfaz del computador.',
       'La lógica es una máquina de estados.', 'Espera: la caja está en la estación de carga.', 'Pesaje: 10 lecturas en un segundo.', 'Clasifica: compara con los rangos.',
@@ -2115,7 +2115,7 @@ function applyScene(m, lt, live) {
   if (m.video) syncVideo(m, lt, !live);
   if (m.real && DIR[m.slide.real]) DIR[m.slide.real](m, lt);
 }
-function clipTimeOf(m, lt) { const s = m.slide, A = s.video.anchors.map(([a, c]) => [typeof a === 'number' ? a : a === 'end' ? s.dur : s.sent[+a.slice(1)].start, c]);
+function clipTimeOf(m, lt) { const s = m.slide, A = s.video.anchors.map(([a, c]) => [typeof a === 'number' ? a : a === 'end' ? s.dur : timeOf(s, parseFloat(a.slice(1))), c]);
   if (lt <= A[0][0]) return [A[0][1], 1]; for (let i = 0; i < A.length - 1; i++) { const [a0, c0] = A[i], [a1, c1] = A[i + 1]; if (lt < a1) return [c0 + (lt - a0) / (a1 - a0) * (c1 - c0), (c1 - c0) / (a1 - a0)]; }
   return [A[A.length - 1][1], 0]; }
 function syncVideo(m, lt, hard) { const v = m.video; if (!v || !m.slide.video || !(v.readyState >= 1)) return; const [ct, rate] = clipTimeOf(m, lt);
