@@ -589,6 +589,15 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 .pair-vid .vtag { top: auto; bottom: 12px; }
 .pm-foot { font-size: 11.5px; color: #3a4652; }
 
+
+/* slide 16: ebook QR big enough to scan from the back of the room */
+.linkcard .lk-qr { gap: 22px; padding: 16px 18px; }
+.linkcard .lk-qr .qr-mini { width: 262px; height: 262px; padding: 12px; border-radius: 12px; }
+.linkcard .lk-qr .lk-url b { font-size: 21px; line-height: 1.18; }
+.linkcard .lk-qr .lk-url b span { display: block; white-space: nowrap; }   /* URL broken before dots and hyphens, never mid-word */
+.linkcard .lk-qr .lk-url small { font-size: 18px; }
+.has-logo3d .foot-logo { display: none; }
+
 /* ---------- slide change: amber sensor sweep ---------- */
 .tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: #fff7dc; box-shadow: 0 0 10px 2px rgba(255,214,90,.95), 0 0 36px 12px rgba(242,183,5,.55), 0 0 110px 36px rgba(242,183,5,.22); }
@@ -1718,10 +1727,10 @@ const SLIDES = [
       <p class="lead" style="color:#c9d0d9;max-width:960px;margin-top:22px" data-in="0">Mira el proceso completo: desde los requisitos hasta la validación del prototipo.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;margin-top:30px">
         <div class="card dark linkcard" data-in="0" data-hl="0"><div class="label" style="color:var(--amber)">Enlace del video</div><div class="lk">${ICON.play}<span>${P('enlace de YouTube')}</span></div><span style="color:#9aa4b0;font-size:19px">Duración: 10 a 15 minutos · participan todos los integrantes</span></div>
-        <div class="card dark linkcard" data-in="1" data-hl="1"><div class="label" style="color:var(--amber)">Ebook interactivo</div><div class="lk lk-qr"><span class="qr-mini">${QR_EBOOK}</span><span class="lk-url"><b>rolandocr7.github.io/<wbr>cinta-transportadora-abpro</b><small>Fotos reales, análisis del video e interfaz del equipo</small></span></div></div>
+        <div class="card dark linkcard" data-in="1" data-hl="1"><div class="label" style="color:var(--amber)">Ebook interactivo</div><div class="lk lk-qr"><span class="qr-mini">${QR_EBOOK}</span><span class="lk-url"><b><span>rolandocr7</span><span>.github.io/</span><span>cinta</span><span>-transportadora</span><span>-abpro</span></b><small>Fotos reales, análisis del video e interfaz del equipo</small></span></div></div>
       </div>
       <div class="qr" data-in="0.5" data-fx="scale"><div class="qr-box">${P('QR del video')}</div><b>Escanea para ver el video</b></div>
-      <h2 class="thanks" data-in="2" data-hl="2-3">¡Gracias!</h2>${logoCard('end-logo', 'data-real="closing"')}
+      <h2 class="thanks" data-in="2" data-hl="2-3" style="top:735px">¡Gracias!</h2>${logoCard('end-logo', 'data-real="closing"')}
       <div class="belt-wrap" data-in="2.5">${conveyor(true)}</div>${FOOT}</div>`,
     say: ['En el enlace y en el código QR pueden ver el video con todo el proceso, desde los requisitos hasta la validación del prototipo.',
       'Además, profesor, le dejamos un ebook interactivo: puede tocar cada pieza del prototipo para ver qué hace y correr una simulación del proceso con cajas de distinto peso.',
