@@ -559,6 +559,15 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 
 
 
+
+/* slide 8: trapezoids under the calibration line; formulas readable on dark cards */
+.calchart .trap { fill: rgba(47,111,181,.20); stroke: rgba(47,111,181,.55); stroke-width: 1.2; }
+.calchart .trap.alt { fill: rgba(47,111,181,.30); }
+.calchart .trapz[data-in] { transform: none; }
+.calchart .trapz.hl .trap { fill: rgba(242,183,5,.28); stroke: rgba(201,148,0,.8); }
+.calchart .area-l { font-weight: 700; fill: var(--steel-deep); }
+.card.dark .math { color: #f3f5f8; }
+
 /* ---------- slide change: amber sensor sweep ---------- */
 .tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: #fff7dc; box-shadow: 0 0 10px 2px rgba(255,214,90,.95), 0 0 36px 12px rgba(242,183,5,.55), 0 0 110px 36px rgba(242,183,5,.22); }
@@ -1386,10 +1395,10 @@ const SLIDES = [
         <div style="display:grid;gap:26px;align-content:start">
           <div class="card dark" data-in="0" data-hl="0"><div class="label" style="color:var(--amber)">Objetivo general</div><p style="margin-top:12px;font-size:26px;color:#fff">Diseñar, modelar y validar un prototipo de cinta transportadora con pesaje y control de velocidad, aplicando cálculo diferencial e integral, métodos numéricos y análisis de error.</p></div>
           <div data-in="0.4"><div style="font-family:var(--f-display);font-weight:700;font-size:28px;margin-bottom:12px">Objetivos específicos</div>
-            <ol class="olist">${['Calibrar el pesaje por mínimos cuadrados y cuantificar su exactitud y repetibilidad.', 'Dimensionar el accionamiento (fuerza, torque, potencia) y modelar la velocidad según el pulso del servo.', 'Modelar el arranque con una EDO de 1er orden y calcular el tiempo de recorrido.', 'Validar experimentalmente el cumplimiento de los requisitos de diseño.'].map((t, i) => `<li data-hl="${2 + i}" class="mark">${t}</li>`).join('')}</ol></div>
+            <ol class="olist">${['Calibrar el pesaje con una integral definida (método del área) y cuantificar su exactitud y repetibilidad.', 'Dimensionar el accionamiento (fuerza, torque, potencia) y modelar la velocidad según el pulso del servo.', 'Modelar el arranque con una EDO de 1er orden y calcular el tiempo de recorrido.', 'Validar experimentalmente el cumplimiento de los requisitos de diseño.'].map((t, i) => `<li data-hl="${2 + i}" class="mark">${t}</li>`).join('')}</ol></div>
         </div>
         <div class="dim-others" style="display:grid;gap:18px;align-content:start">
-          ${[['P1', '¿Qué modelo convierte la lectura del HX711 en masa y qué exactitud y repetibilidad logra?', 'Mínimos cuadrados · error relativo · desviación estándar'], ['P2', '¿Qué torque necesita el servo de tracción y cómo cambia la velocidad con la señal de mando?', 'Dimensionamiento · función lineal · derivada'], ['P3', '¿Cómo evoluciona la velocidad en el arranque y cuánto tarda una caja en recorrer la banda?', 'EDO · integral definida · Newton-Raphson'], ['P4', '¿Qué capacidad alcanza el sistema y cumple los requisitos de diseño?', 'Razón · validación experimental']]
+          ${[['P1', '¿Qué modelo convierte la lectura del HX711 en masa y qué exactitud y repetibilidad logra?', 'Integral definida · regla del trapecio · error relativo · desviación estándar'], ['P2', '¿Qué torque necesita el servo de tracción y cómo cambia la velocidad con la señal de mando?', 'Dimensionamiento · función lineal · derivada'], ['P3', '¿Cómo evoluciona la velocidad en el arranque y cuánto tarda una caja en recorrer la banda?', 'EDO · integral definida · Newton-Raphson'], ['P4', '¿Qué capacidad alcanza el sistema y cumple los requisitos de diseño?', 'Razón · validación experimental']]
             .map(([p, q, t], i) => `<div class="card pq" data-in="0.${3 + i}" data-fx="left" data-hl="${2 + i}"><span class="pq-n">${p}</span><div><div style="font-weight:700;font-size:23px;line-height:1.3">${q}</div><div style="margin-top:8px;color:var(--steel);font-size:18px">${t}</div></div></div>`).join('')}
         </div>
       </div>${FOOT}</div>`,
@@ -1406,7 +1415,7 @@ const SLIDES = [
     html: `<div class="sl">${head(5, 'Etapa I · Lanzamiento del proyecto', 'Temas iniciales involucrados')}
       <div class="realpic" data-real="topics" style="left:96px;top:244px;width:990px;height:716px"><img src="media/proto_top.jpg" alt="Vista superior del prototipo real"><svg viewBox="0 0 1420 1120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="rp-cap">Foto real · vista superior</span></div>
       <div class="dim-others" style="position:absolute;left:1130px;right:96px;top:250px;display:grid;gap:14px">
-        ${[['scale', 'Instrumentación de peso', 'Galgas en puente de Wheatstone y conversor de 24 bits (HX711), celda de 1 kg.'], ['bolt', 'Accionamientos eléctricos', 'Servos por ancho de pulso: 1500 µs detiene, 2000 µs es la máxima velocidad.'], ['belt', 'Mecánica de transportadores', 'Fricción, tensión, torque y potencia de la banda (ISO 5048).'], ['wave', 'Sistemas dinámicos', 'Arranque de la banda como sistema de primer orden, constante τ.'], ['flow', 'Control secuencial', 'Máquina de estados finitos programada en Arduino (C++).'], ['calc', 'Cálculo y métodos numéricos', 'Mínimos cuadrados, integrales, Newton-Raphson y estadística.']]
+        ${[['scale', 'Instrumentación de peso', 'Galgas en puente de Wheatstone y conversor de 24 bits (HX711), celda de 1 kg.'], ['bolt', 'Accionamientos eléctricos', 'Servos por ancho de pulso: 1500 µs detiene, 2000 µs es la máxima velocidad.'], ['belt', 'Mecánica de transportadores', 'Fricción, tensión, torque y potencia de la banda (ISO 5048).'], ['wave', 'Sistemas dinámicos', 'Arranque de la banda como sistema de primer orden, constante τ.'], ['flow', 'Control secuencial', 'Máquina de estados finitos programada en Arduino (C++).'], ['calc', 'Cálculo y métodos numéricos', 'Integrales y regla del trapecio, Newton-Raphson y estadística.']]
           .map(([k, t, d], i) => `<div class="card topic" data-in="1.${i}" data-hl="${2 + i}"><div style="display:flex;gap:16px;align-items:center">${ic(k)}<div><h4 style="margin:0;font-size:26px">${t}</h4><p style="font-size:19px;margin-top:4px">${d}</p></div></div></div>`).join('')}
       </div>${FOOT}</div>`,
     say: ['Gracias, Rolando.', 'Antes de construir tuvimos que estudiar seis áreas.',
@@ -1443,13 +1452,13 @@ const SLIDES = [
     html: `<div class="sl">${head(7, 'Etapa II · Uso de evidencias', 'Herramientas tecnológicas')}
       <div class="tools dim-others" style="margin-top:30px">
         <div class="tools-h"><span></span><span>¿Para qué la necesitamos?</span><span>¿Por qué la elegimos?</span></div>
-        ${[['code', 'Arduino IDE + Monitor serie', 'Programar la máquina de estados y leer los sensores.', 'Gratuito y compatible con nuestra placa.', 1], ['pc', 'Interfaz de control en el PC', 'Ver sensores y estados, fijar el peso de prueba y guardar cada ciclo en CSV.', 'Los datos pasan a la planilla sin transcribir a mano.', 2], ['chart', 'Excel / Google Sheets', 'Mínimos cuadrados, estadística e iteraciones de Newton-Raphson.', 'Automatiza cálculos repetitivos y evita errores de arrastre.', 3], ['calc', 'GeoGebra', 'Graficar v(t), su derivada y el área bajo la curva.', 'Verificación visual e independiente de los resultados.', 4], ['chip', 'Tinkercad Circuits', 'Simular el circuito antes de energizarlo.', 'Evita dañar componentes y documenta el conexionado.', 5], ['web', 'Canva + Google Drive', 'Presentación, video y bitácora compartida.', 'Edición colaborativa en línea.', 6]]
+        ${[['code', 'Arduino IDE + Monitor serie', 'Programar la máquina de estados y leer los sensores.', 'Gratuito y compatible con nuestra placa.', 1], ['pc', 'Interfaz de control en el PC', 'Ver sensores y estados, fijar el peso de prueba y guardar cada ciclo en CSV.', 'Los datos pasan a la planilla sin transcribir a mano.', 2], ['chart', 'Excel / Google Sheets', 'Integral por trapecios, estadística e iteraciones de Newton-Raphson.', 'Automatiza cálculos repetitivos y evita errores de arrastre.', 3], ['calc', 'GeoGebra', 'Graficar v(t), su derivada y el área bajo la curva.', 'Verificación visual e independiente de los resultados.', 4], ['chip', 'Tinkercad Circuits', 'Simular el circuito antes de energizarlo.', 'Evita dañar componentes y documenta el conexionado.', 5], ['web', 'Canva + Google Drive', 'Presentación, video y bitácora compartida.', 'Edición colaborativa en línea.', 6]]
           .map(([k, a, b, c, s]) => `<div class="tool-row" data-in="0.${Math.min(9, s)}" data-hl="${s}"><div class="tool-name">${ic(k)}<b>${a}</b></div><span>${b}</span><span>${c}</span></div>`).join('')}
       </div>
       <figure class="hmi-thumb" data-in="0.8" data-fx="scale"><img src="media/hmi_v2.jpg" alt="Interfaz de control en el PC durante un ciclo de 100 g: pesaje en la celda de 1 kg, servos y sensores"><figcaption>Interfaz, última versión, durante un ciclo de 100 g</figcaption></figure>${FOOT}</div>`,
     say: ['Elegimos cada herramienta por un motivo.', 'Con Arduino IDE y el monitor serie programamos el sistema.',
       'Además programamos una interfaz en el computador que se conecta al Arduino por USB: muestra los sensores y el estado de la máquina, permite fijar el peso de prueba y guarda cada ciclo en un archivo CSV que pasa directo a la planilla.',
-      'En Excel y Google Sheets calculamos los mínimos cuadrados, la estadística y las iteraciones de Newton-Raphson sin errores de arrastre.',
+      'En Excel y Google Sheets calculamos la integral por trapecios, la estadística y las iteraciones de Newton-Raphson sin errores de arrastre.',
       'GeoGebra nos sirvió para graficar la velocidad, su derivada y el área bajo la curva, y así revisar los resultados de otra forma.',
       'En Tinkercad simulamos el circuito antes de conectarlo, para no quemar componentes.',
       'Y con Canva y Drive trabajamos la presentación y la bitácora entre todos.',
@@ -1457,36 +1466,38 @@ const SLIDES = [
 
   // ---------------------------------------------------------------- 8 calibración
   { id: 'd8', n: 8, toc: 'P1 · Calibración del pesaje', who: 'eugenio',
-    html: `<div class="sl">${head(8, 'Respuesta P1 · Mínimos cuadrados y estadística', 'Calibración y exactitud del sistema de pesaje')}
+    html: `<div class="sl">${head(8, 'Respuesta P1 · Integral definida y estadística', 'Calibración y exactitud del sistema de pesaje')}
       <div style="display:grid;grid-template-columns:1fr 640px;gap:40px;margin-top:28px">
         <div style="display:grid;gap:20px;align-content:start">
-          <div class="card" data-in="2" data-hl="2-5"><div class="label">Mínimos cuadrados · modelo L = k·m + b</div>
-            <div class="math" style="margin-top:6px" data-in="3" data-fx="wipe"><i>S</i>(<i>k</i>,<i>b</i>) = ${op('∑', '<i>i</i>=1', '<i>n</i>')}(<i>L<sub>i</sub></i> − <i>k m<sub>i</sub></i> − <i>b</i>)² → mín</div>
-            <div class="math" data-in="3.5" data-fx="wipe">${frac('∂<i>S</i>', '∂<i>k</i>')} = 0, &nbsp; ${frac('∂<i>S</i>', '∂<i>b</i>')} = 0 &nbsp;⇒&nbsp; <i>k</i> = ${frac('∑(<i>m<sub>i</sub></i> − <i>m̄</i>)(<i>L<sub>i</sub></i> − <i>L̄</i>)', '∑(<i>m<sub>i</sub></i> − <i>m̄</i>)²')}</div>
-            <div class="math" data-in="4" data-fx="wipe"><i>k</i> = ${P('k medido')} cuentas/g, &nbsp; <i>b</i> ≈ ${P('b')} &nbsp;⇒&nbsp; <span class="mark" data-hl="5"><i>m</i> = ${frac('<i>L</i> − <i>b</i>', '<i>k</i>')}</span></div></div>
+          <div class="card" data-in="2" data-hl="2-5"><div class="label">Método del área · lectura neta L = k·m (tras la tara)</div>
+            <div class="math" style="margin-top:6px" data-in="3" data-fx="wipe"><i>A</i> = ${op('∫', '0', '<i>M</i>')}<i>L</i>(<i>m</i>) <i>dm</i> = ${op('∫', '0', '<i>M</i>')}<i>k m</i> <i>dm</i> = ${frac('<i>k M</i>²', '2')} &nbsp;⇒&nbsp; <i>k</i> = ${frac('2<i>A</i>', '<i>M</i>²')}</div>
+            <div class="math" data-in="4" data-fx="wipe">Trapecios cada Δ<i>m</i> = 100 g: &nbsp;<i>A</i> ≈ ${frac('Δ<i>m</i>', '2')}[<i>L</i><sub>0</sub> + 2<i>L</i><sub>1</sub> + … + 2<i>L</i><sub>9</sub> + <i>L</i><sub>10</sub>]</div>
+            <div class="math" data-in="4.6" data-fx="wipe"><i>k</i> = ${P('k medido')} cuentas/g &nbsp;⇒&nbsp; <span class="mark" data-hl="5"><i>m</i> = ${frac('<i>L</i>', '<i>k</i>')}</span></div></div>
           <div class="card dark" data-in="1.2" data-hl="6-8"><div class="label" style="color:var(--amber)">Validación teórica · 24 bits · G = 128 · celda 1 kg · 1,0 mV/V</div>
-            <div class="math" style="margin-top:6px" data-in="7" data-fx="wipe"><i>k</i><sub>teo</sub> = ${frac('2<sup>23</sup> · 2<i>G</i> · <i>S</i>', '<i>C</i>')} = ${frac('2<sup>23</sup> · 256 · 0,001', '1000 g')} = <span class="mark" data-hl="7" style="color:var(--ink)">2147,5 cuentas/g</span></div>
+            <div class="math" style="margin-top:6px" data-in="7" data-fx="wipe"><i>k</i><sub>teo</sub> = ${frac('2<sup>23</sup> · 2<i>G</i> · <i>S</i>', '<i>C</i>')} = ${frac('2<sup>23</sup> · 256 · 0,001', '1000 g')} = <span class="mark" data-hl="7">2147,5 cuentas/g</span></div>
             <p style="margin-top:10px" data-in="8">Medido ${P('k')} vs. teórico 2147,5 cuentas/g: ${P('%')} (tolerancia ±15 %).</p></div>
         </div>
         <div style="display:grid;gap:20px;align-content:start">
           <div class="card" data-in="0.9" style="background:#fff;border:1px solid var(--line)"><div style="font-weight:700;font-size:22px;margin-bottom:8px">Lectura neta HX711 vs. masa patrón (celda 1 kg)</div>
-            <svg viewBox="0 0 560 300" class="calchart"><g class="ax"><line x1="50" y1="260" x2="540" y2="260"/><line x1="50" y1="20" x2="50" y2="260"/></g>
+            <svg viewBox="0 0 560 300" class="calchart"><g class="trapz" data-in="4" data-hl="4-5"><path class="trap" d="M50.0 260L50.0 260.0L98.0 235.1L98.0 260Z"/><path class="trap alt" d="M98.0 260L98.0 235.1L146.0 210.2L146.0 260Z"/><path class="trap" d="M146.0 260L146.0 210.2L194.0 185.3L194.0 260Z"/><path class="trap alt" d="M194.0 260L194.0 185.3L242.0 160.4L242.0 260Z"/><path class="trap" d="M242.0 260L242.0 160.4L290.0 135.4L290.0 260Z"/><path class="trap alt" d="M290.0 260L290.0 135.4L338.0 110.5L338.0 260Z"/><path class="trap" d="M338.0 260L338.0 110.5L386.0 85.6L386.0 260Z"/><path class="trap alt" d="M386.0 260L386.0 85.6L434.0 60.7L434.0 260Z"/><path class="trap" d="M434.0 260L434.0 60.7L482.0 35.8L482.0 260Z"/><path class="trap alt" d="M482.0 260L482.0 35.8L530.0 10.9L530.0 260Z"/></g><g class="ax"><line x1="50" y1="260" x2="540" y2="260"/><line x1="50" y1="20" x2="50" y2="260"/></g>
               ${[0, 250, 500, 750, 1000].map((g, i) => `<text x="${50 + i * 120}" y="282" text-anchor="middle">${g} g</text>`).join('')}
               ${[0, 0.5, 1, 1.5, 2].map((v, i) => `<text x="40" y="${264 - i * 58}" text-anchor="end">${v.toString().replace('.', ',')}M</text>`).join('')}
-              <line class="teo" x1="50" y1="260" x2="530" y2="${260 - 2147.5 * 1000 / 2e6 * 232}" />
-              <text x="300" y="120" class="note">recta teórica k = 2147,5 cuentas/g</text>
-              <text x="300" y="150" class="note pendtxt">puntos medidos: pendiente de calibración</text></svg>
-            <div style="font-size:18px;color:var(--muted);margin-top:6px">R² = ${P('R²')}</div></div>
+              <line class="teo" x1="50" y1="260" x2="530" y2="10.9" />
+              <text x="66" y="46" class="note">recta teórica k = 2147,5 cuentas/g</text>
+              <text x="66" y="72" class="note pendtxt">puntos medidos: pendiente de calibración</text>
+              <text x="150" y="250" class="note area-l" data-in="4">A = área bajo la recta (10 trapecios)</text></svg>
+            <div style="font-size:18px;color:var(--muted);margin-top:6px">Linealidad: R² = ${P('R²')} &nbsp;·&nbsp; Δ<i>m</i> = 100 g, de 0 a <i>M</i> = 1000 g</div></div>
           <div class="card" data-in="1" data-hl="10-12"><div class="label">Estadística de repetibilidad (n = 10, patrón ${P('masa')} g)</div>
             <div class="math" style="font-size:28px;margin-top:6px"><i>x̄</i> = ${frac('∑<i>x<sub>i</sub></i>', '<i>n</i>')} = ${P('promedio')} g, &nbsp; <i>s</i> = ${P('s')} g</div>
             <div class="math" style="font-size:28px"><i>e</i> = ${frac('|<i>x̄</i> − patrón|', 'patrón')} = ${P('error')} %</div></div>
         </div>
       </div>${FOOT}</div>`,
-    say: ['Gracias, Nicolás.', 'El sensor entrega "cuentas", no gramos.', 'Para convertirlas supusimos un modelo lineal: lectura igual a k por la masa más b.',
-      'Para hallar k y b usamos mínimos cuadrados: armamos la suma de los errores al cuadrado, la derivamos respecto de k y de b, e igualamos ambas derivadas a cero para encontrar el mínimo.',
-      'Así obtuvimos k = 【k medido】 cuentas por gramo y b cercano a 【b】 cuentas.', 'Despejando, la masa queda como lectura menos b, dividido por k.',
+    say: ['Gracias, Nicolás.', 'El sensor entrega "cuentas", no gramos.', 'Después de la tara, la lectura neta es proporcional a la masa: L igual a k por m.',
+      'Para hallar k usamos una integral definida: el área bajo la curva de lectura entre 0 y la masa máxima M vale k por M al cuadrado, dividido por 2.',
+      'Esa área la calculamos con la regla del trapecio, con las lecturas medidas cada 100 gramos, y al despejar obtuvimos k = 【k medido】 cuentas por gramo.',
+      'Así, la masa queda como la lectura neta dividida por k.',
       'Después lo comparamos con la teoría.', 'Con los datos del fabricante, 24 bits, ganancia 128 y nuestra celda de 1 kilo, el valor teórico es 2147,5 cuentas por gramo.',
-      'La diferencia es de 【%】, dentro del ±15 % de tolerancia.', 'El gráfico muestra que la recta ajusta con R² = 【R²】.',
+      'La diferencia es de 【%】, dentro del ±15 % de tolerancia.', 'En el gráfico, el área sombreada bajo la recta es justamente la integral que usamos para calibrar.',
       'Para la precisión pesamos 10 veces una masa patrón de 【masa】 gramos.', 'El promedio dio 【promedio】 g, con una desviación estándar de 【s】 g.', 'El error es de 【error】 %.'] },
 
   // ---------------------------------------------------------------- 9 servo y control
