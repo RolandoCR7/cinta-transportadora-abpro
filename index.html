@@ -558,6 +558,13 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 .foot-logo { display: inline-flex; }
 
 
+
+/* ---------- slide change: amber sensor sweep ---------- */
+.tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
+  background: #fff7dc; box-shadow: 0 0 10px 2px rgba(255,214,90,.95), 0 0 36px 12px rgba(242,183,5,.55), 0 0 110px 36px rgba(242,183,5,.22); }
+.tr-beam::before { content: ""; position: absolute; right: 4px; top: 0; width: 220px; height: 100%; background: linear-gradient(90deg, rgba(242,183,5,0), rgba(242,183,5,.14) 85%, rgba(255,240,200,.28)); }
+.tr-beam::after { content: ""; position: absolute; left: 4px; top: 0; width: 60px; height: 100%; background: linear-gradient(90deg, rgba(10,12,15,.35), rgba(10,12,15,0)); }
+
 /* ---------- speaker in the captions ---------- */
 .cap { align-items: center; }
 .cap-b { display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
@@ -949,7 +956,7 @@ body.shot .topbar, body.shot .controls, body.shot .subline { display: none !impo
 
   <section class="view" id="v-presentacion" aria-label="Presentación sincronizada">
     <div class="player">
-      <div class="viewport" id="viewport"><div class="stage" id="stage"><div class="cap" id="cap" hidden><span class="av" id="capAv" hidden><span class="av-in"></span></span><div class="cap-b"><span class="who" id="capWho"></span><span class="txt" id="capTxt"></span></div></div></div></div>
+      <div class="viewport" id="viewport"><div class="stage" id="stage"><div class="tr-beam" id="trBeam" aria-hidden="true"></div><div class="cap" id="cap" hidden><span class="av" id="capAv" hidden><span class="av-in"></span></span><div class="cap-b"><span class="who" id="capWho"></span><span class="txt" id="capTxt"></span></div></div></div></div>
       <div class="subline" id="subline" aria-live="polite"><span class="av" id="subAv" hidden><span class="av-in"></span></span><div class="sub-b"><b id="subWho"></b><span id="subTxt">&nbsp;</span></div></div>
       <div class="controls">
         <div class="ctl-btns">
@@ -1283,9 +1290,9 @@ const conveyor = (dark) => `
 
 const SLIDES = [
   // ---------------------------------------------------------------- apertura
-  { id: 'apertura', toc: 'Apertura · gemelo digital', kind: 'video', who: null, minDur: 19.5,
+  { id: 'apertura', toc: 'Apertura · gemelo digital', kind: 'video', who: null, minDur: 16.4,
     html: `<div class="sl dark" style="padding:0"><div class="vid" style="inset:0;border-radius:0" data-video="gemelo"><video muted playsinline preload="auto" src="media/gemelo.mp4"></video></div></div>`,
-    video: { key: 'gemelo', anchors: [[0, 0], [19.5, 19.5]] }, say: [] },
+    video: { key: 'gemelo', anchors: [[0, 0], [16.4, 16.4]] }, say: [] },
 
   // ---------------------------------------------------------------- 1 portada
   { id: 'd1', n: 1, toc: 'Portada', who: 'rolando', real: 'cover',
@@ -2123,7 +2130,7 @@ function syncVideo(m, lt, hard) { const v = m.video; if (!v || !m.slide.video ||
   if (Math.abs(v.currentTime - ct) > 0.3) v.currentTime = ct;
   const r = clamp(rate, 0.25, 4); if (Math.abs(v.playbackRate - r) > 0.01) v.playbackRate = r;
   if (rate > 0 && v.paused) v.play().catch(() => {}); if (rate === 0 && !v.paused) v.pause();
-  const wantSound = m.slide.id === 'apertura' || m.slide.id === 'comparacion'; v.muted = !wantSound; v.volume = m.slide.id === 'apertura' ? 0.8 : 0.22; }
+  const wantSound = m.slide.id === 'apertura' || m.slide.id === 'comparacion'; v.muted = !wantSound; v.volume = m.slide.id === 'apertura' ? 0.8 * clamp((m.slide.dur - lt) / 1.3, 0, 1) : 0.22; }
 function renderPlayer(live) {
   const i = slideAt(T), s = SLIDES[i], lt = T - s.start; const inTr = i > 0 && lt < TR && !REDUCED;
   const need = new Set([i]); if (inTr) need.add(i - 1);
@@ -2131,8 +2138,12 @@ function renderPlayer(live) {
   for (const k of need) if (!mounted.has(k)) mounted.set(k, mountScene(k, stage));
   const cur = mounted.get(i); cur.el.style.zIndex = 2;
   { const dk = !!cur.el.querySelector('.sl.dark'); if (viewport.dataset.dk !== String(dk)) { viewport.dataset.dk = String(dk); viewport.style.backgroundImage = 'none'; viewport.style.backgroundColor = dk ? '#1f2328' : '#ffffff'; } }
-  if (inTr) { const e = BELT(lt / TR), prev = mounted.get(i - 1); cur.el.style.transform = `translateX(${(1 - e) * 100}%)`; prev.el.style.transform = `translateX(${-e * 100}%)`; prev.el.style.zIndex = 1; applyScene(prev, SLIDES[i - 1].dur, live); }
-  else cur.el.style.transform = 'none';
+  const beam = $('#trBeam');
+  if (inTr) { const e = EINOUT(lt / TR), prev = mounted.get(i - 1);
+    cur.el.style.transform = 'none'; cur.el.style.filter = 'none'; cur.el.style.clipPath = `inset(0 ${((1 - e) * 100).toFixed(3)}% 0 0)`;
+    prev.el.style.clipPath = 'none'; prev.el.style.transform = `scale(${(1 - 0.035 * e).toFixed(4)})`; prev.el.style.filter = `brightness(${(1 - 0.5 * e).toFixed(3)})`; prev.el.style.zIndex = 1;
+    beam.style.transform = `translateX(${(e * 1920).toFixed(1)}px)`; beam.style.opacity = Math.min(1, 1.6 * Math.sin(Math.PI * e)).toFixed(3); applyScene(prev, SLIDES[i - 1].dur, live); }
+  else { cur.el.style.transform = 'none'; cur.el.style.filter = 'none'; cur.el.style.clipPath = 'none'; beam.style.opacity = 0; }
   applyScene(cur, lt, live);
   const k = sentAt(s, lt), q = s.sent[k]; const showCap = q && lt < q.start + q.dur + 0.25;
   const html = showCap ? pendHTML(q.txt) : ''; if (cap.dataset.k !== `${i}:${k}:${showCap}`) { cap.dataset.k = `${i}:${k}:${showCap}`; cap.hidden = !showCap || !capsOn;
