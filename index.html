@@ -624,6 +624,99 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 /* slide 6: every milestone starts at the top, whatever the length of its description */
 .timeline .tl-item { align-content: start; }
 
+
+/* ---------- ebook: touchable section for slide 7 (tools) ---------- */
+.bx { display: grid; gap: 12px; }
+.bx-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.bx-h h3 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 24px; color: #fff; }
+.bx-h p { margin: 0; color: #9aa4b0; font-size: 15px; }
+.bx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; align-items: start; }
+.tk { background: #161b21; border: 1px solid #252d36; border-radius: 14px; transition: border-color .2s ease; }
+.tk[open] { border-color: rgba(242,183,5,.6); grid-column: 1 / -1; }
+.tk summary { list-style: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; border-radius: 14px; }
+.tk summary::-webkit-details-marker { display: none; }
+.tk summary .ico { width: 40px; height: 40px; } .tk summary .ico svg { width: 20px; height: 20px; }
+.tk summary b { font-size: 17px; color: #fff; }
+.tk-chev { width: 10px; height: 10px; border-right: 2px solid #8b94a1; border-bottom: 2px solid #8b94a1; transform: rotate(45deg); margin: 0 6px 4px 0; transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1); }
+.tk[open] .tk-chev { transform: rotate(225deg); margin-bottom: -4px; }
+@media (hover: hover) and (pointer: fine) { .tk summary:hover b { color: var(--amber); } }
+.tk-body { padding: 0 16px 16px; display: grid; gap: 12px; color: #cfd6de; font-size: 15.5px; line-height: 1.5; max-width: 860px; }
+.tk-body p { margin: 0; }
+.tk-why { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; padding: 12px 14px; border-radius: 10px; background: #0f1317; }
+.tk-why dt { color: var(--amber); font-weight: 700; font-size: 13px; letter-spacing: .05em; padding-top: 2px; }
+.tk-why dd { margin: 0; color: #e4e9ef; }
+.tk-fsm { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; counter-reset: st; }
+.tk-fsm li { counter-increment: st; padding: 7px 12px; border-radius: 8px; background: #0f1317; border: 1px solid #2a333d; font-weight: 700; font-size: 14px; color: #8b94a1; transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+.tk-fsm li::before { content: counter(st) ' '; color: #5c6670; }
+.tk-fsm li.on { background: var(--amber); border-color: var(--amber); color: #1b1f24; } .tk-fsm li.on::before { color: #1b1f24; }
+.tk-fig { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid #2a333d; background: #e9eef3; }
+.tk-fig img { display: block; width: 100%; height: auto; }
+.tk-fig figcaption { padding: 8px 12px; background: #0f1317; color: #9aa4b0; font-size: 13.5px; }
+.tk-body .pbtn { justify-self: start; text-decoration: none; color: inherit; }
+.tk-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-sheet { overflow: auto; max-height: 340px; border-radius: 10px; border: 1px solid #2a333d; background: #fbfcfd; color: #1b2733; }
+.tk-sheet table { width: 100%; border-collapse: collapse; font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tk-sheet th, .tk-sheet td { padding: 5px 10px; border: 1px solid #dfe4ea; text-align: right; white-space: nowrap; }
+.tk-sheet thead th { position: sticky; top: 0; background: #eef1f4; font-family: var(--f-body); font-weight: 700; color: #3a4652; text-align: center; }
+.tk-sheet tbody th { background: #eef1f4; color: #7a8592; font-weight: 600; text-align: center; }
+.tk-sheet tr.tot td { font-weight: 700; background: #fff6d6; }
+.tk-pins th { width: 1%; color: #214f86 !important; background: #eef4fb !important; }
+.tk-pins td { text-align: left; font-family: var(--f-body); }
+.tk-res { padding: 10px 12px; border-radius: 10px; background: #0f1317; font-family: var(--f-math); font-size: 18px; color: #fff; }
+.tk-res b { color: var(--amber); font-family: var(--f-body); }
+.tk-in { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-math); font-size: 18px; color: #fff; }
+.tk-in input { width: 90px; padding: 6px 8px; border-radius: 8px; border: 1px solid #3a434e; background: #0f1317; color: #fff; font: 600 16px var(--f-mono); }
+.tk-plot { width: 100%; height: auto; display: block; background: #fbfcfd; border-radius: 10px; border: 1px solid #2a333d; }
+.tk-plot text { font-size: 13px; fill: #687280; }
+@media (max-width: 600px) { .tk-plot text { font-size: 22px; } } .tk-plot .axl { fill: #8b94a1; }
+.tk-curve { fill: none; stroke: var(--steel); stroke-width: 3; }
+.tk-area { fill: rgba(242,183,5,.32); stroke: none; }
+.tk-cur { stroke: #1f2328; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.tk-range { width: 100%; accent-color: var(--amber); }
+.tk-read { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; margin: 0; }
+.tk-read div { padding: 8px 10px; border-radius: 8px; background: #0f1317; }
+.tk-read dt { font-size: 12px; color: #8b94a1; } .tk-read dd { margin: 2px 0 0; font: 700 18px var(--f-mono); color: #fff; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .tk, .tk-chev, .tk-fsm li { transition: none; } }
+
+
+/* ---------- closing: the belt delivers the team, "¡Gracias!" lit by the IR beam ---------- */
+.thanks .th-base, .thanks .th-lit { display: block; }
+.thanks .th-lit { position: absolute; left: 0; top: 0; color: var(--amber); clip-path: inset(-20% 100% -20% 0); }
+.thanks .th-beam { position: absolute; top: 4%; bottom: 8%; width: 3px; margin-left: -1px; left: 0; background: var(--amber); box-shadow: 0 0 18px 6px rgba(242,183,5,.7); opacity: 0; }
+.cl-team { position: absolute; left: 96px; right: 96px; bottom: 112px; height: 132px; overflow: hidden; pointer-events: none; z-index: 2; }
+.cl-row { position: absolute; left: 0; bottom: 0; display: flex; gap: 22px; visibility: hidden; will-change: transform; }
+.cl-card { margin: 0; width: 96px; display: grid; justify-items: center; gap: 6px; }
+.cl-card img, .cl-card span { width: 96px; height: 96px; border-radius: 10px; object-fit: cover; display: grid; place-items: center; background: #262c33; color: #fff; font: 700 34px var(--f-display);
+  box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 10px 22px rgba(0,0,0,.45); }
+.cl-card figcaption { padding: 2px 10px; border-radius: 3px; background: var(--amber); color: var(--ink); font-weight: 700; font-size: 15px; line-height: 1.3; }
+.mb-sensor.hit { background: var(--amber); box-shadow: 0 0 14px 4px rgba(242,183,5,.8); }
+.mb-sensor.hit::after { border-left-color: var(--amber); }
+
+
+/* ---------- explorer: the Arduino flips over and shows its program ---------- */
+.cx { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, env(safe-area-inset-bottom, 0px)); background: rgba(10,13,16,0); perspective: 1400px; transition: background-color .35s ease; }
+.cx[hidden] { display: none; }
+.cx.open { background: rgba(10,13,16,.62); }
+.cx-card { position: relative; width: min(820px, 100%); height: min(640px, 100%); transform-style: preserve-3d; transform: rotateY(-180deg) scale(.72); opacity: 0;
+  transition: transform .75s cubic-bezier(0.23, 1, 0.32, 1), opacity .25s ease; }
+.cx.open .cx-card { transform: none; opacity: 1; }
+.cx-back, .cx-front { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.cx-back { transform: rotateY(180deg); background: #0f1215; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+.cx-back img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cx-front { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; background: #0d1117; border: 1px solid #2a333d; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+.cx-top { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; background: #161b22; border-bottom: 1px solid #2a333d; }
+.cx-top b { font: 700 15px var(--f-mono); color: #fff; } .cx-top span { flex: 1; color: #8b94a1; font-size: 13px; }
+.cx-x { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #2a333d; background: #1c232b; color: #e8ecf1; font-size: 22px; line-height: 1; cursor: pointer; }
+.cx-code { margin: 0; overflow: auto; padding: 10px 0; font: 13.5px/1.55 var(--f-mono); color: #d6dde5; tab-size: 2; }
+.cx-code .cxl { display: block; padding: 0 16px 0 0; white-space: pre; transition: background-color .2s ease; }
+.cx-code .cxl i { display: inline-block; width: 44px; padding-right: 12px; text-align: right; color: #4b5563; font-style: normal; user-select: none; }
+.cx-code .cxl.on { background: rgba(242,183,5,.16); box-shadow: inset 3px 0 0 var(--amber); }
+.cx-code s { text-decoration: none; } .cx-code .x-kw { color: #f2b705; } .cx-code .x-nu { color: #79b8ff; } .cx-code .x-st { color: #9be29b; } .cx-code .x-co { color: #7d8794; font-style: italic; }
+.cx-run { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; border-top: 1px solid #2a333d; background: #11161c; }
+.cx-state { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; } .cx-state b { font: 700 15px var(--f-display); letter-spacing: .08em; color: var(--amber); } .cx-state span { color: #c3cbd5; font-size: 14px; }
+.cx-note { margin: 0; padding: 0 16px 12px; color: #8b94a1; font-size: 12.5px; background: #11161c; }
+@media (prefers-reduced-motion: reduce) { .cx-card { transform: none; transition: opacity .2s ease; } .cx, .cx-code .cxl { transition: none; } }
+
 /* ---------- slide change: amber sensor sweep ---------- */
 .tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: #fff7dc; box-shadow: 0 0 10px 2px rgba(255,214,90,.95), 0 0 36px 12px rgba(242,183,5,.55), 0 0 110px 36px rgba(242,183,5,.22); }
@@ -1364,6 +1457,13 @@ const ICON = {
   pc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>',
   cube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>',
 };
+// tools of slide 7, shared with the ebook's touchable section (book_extra.js)
+const TOOLS = [['code', 'Arduino IDE + Monitor serie', 'Programar la máquina de estados y leer los sensores.', 'Gratuito y compatible con nuestra placa.'],
+  ['pc', 'Interfaz de control en el PC', 'Ver sensores y estados, fijar el peso de prueba y guardar cada ciclo en CSV.', 'Los datos pasan a la planilla sin transcribir a mano.'],
+  ['chart', 'Excel / Google Sheets', 'Integral por trapecios, estadística e iteraciones de Newton-Raphson.', 'Automatiza cálculos repetitivos y evita errores de arrastre.'],
+  ['calc', 'GeoGebra', 'Graficar v(t), su derivada y el área bajo la curva.', 'Verificación visual e independiente de los resultados.'],
+  ['chip', 'Tinkercad Circuits', 'Simular el circuito antes de energizarlo.', 'Evita dañar componentes y documenta el conexionado.'],
+  ['web', 'Canva + Google Drive', 'Presentación, video y bitácora compartida.', 'Edición colaborativa en línea.']];
 const ic = (k) => `<span class="ico">${ICON[k]}</span>`;
 const P = (t) => `<em class="pend">${t}</em>`;
 // ---- calibration data (slide 8, R1/R2 on slide 13): edit only this block ----
@@ -1575,7 +1675,7 @@ const SLIDES = [
     html: `<div class="sl">${head(7, 'Etapa II · Uso de evidencias', 'Herramientas tecnológicas')}
       <div class="tools dim-others" style="margin-top:30px">
         <div class="tools-h"><span></span><span>¿Para qué la necesitamos?</span><span>¿Por qué la elegimos?</span></div>
-        ${[['code', 'Arduino IDE + Monitor serie', 'Programar la máquina de estados y leer los sensores.', 'Gratuito y compatible con nuestra placa.', 1], ['pc', 'Interfaz de control en el PC', 'Ver sensores y estados, fijar el peso de prueba y guardar cada ciclo en CSV.', 'Los datos pasan a la planilla sin transcribir a mano.', 2], ['chart', 'Excel / Google Sheets', 'Integral por trapecios, estadística e iteraciones de Newton-Raphson.', 'Automatiza cálculos repetitivos y evita errores de arrastre.', 3], ['calc', 'GeoGebra', 'Graficar v(t), su derivada y el área bajo la curva.', 'Verificación visual e independiente de los resultados.', 4], ['chip', 'Tinkercad Circuits', 'Simular el circuito antes de energizarlo.', 'Evita dañar componentes y documenta el conexionado.', 5], ['web', 'Canva + Google Drive', 'Presentación, video y bitácora compartida.', 'Edición colaborativa en línea.', 6]]
+        ${TOOLS.map(([k, a, b, c], i) => [k, a, b, c, i + 1])
           .map(([k, a, b, c, s]) => `<div class="tool-row" data-in="0.${Math.min(9, s)}" data-hl="${s}"><div class="tool-name">${ic(k)}<b>${a}</b></div><span>${b}</span><span>${c}</span></div>`).join('')}
       </div>
       <figure class="hmi-thumb" data-in="0.8" data-fx="scale"><img src="media/hmi_v2.jpg" alt="Interfaz de control en el PC durante un ciclo de 100 g: pesaje en la celda de 1 kg, servos y sensores"><figcaption>Interfaz, última versión, durante un ciclo de 100 g</figcaption></figure>${FOOT}</div>`,
@@ -1823,8 +1923,9 @@ const SLIDES = [
         <div class="card dark linkcard" data-in="1" data-hl="1"><div class="label" style="color:var(--amber)">Ebook interactivo</div><div class="lk lk-qr"><span class="qr-mini">${QR_EBOOK}</span><span class="lk-url"><b><span>rolandocr7</span><span>.github.io/</span><span>cinta</span><span>-transportadora</span><span>-abpro</span></b><small>Fotos reales, análisis del video e interfaz del equipo</small></span></div></div>
       </div>
       <div class="qr" data-in="0.5" data-fx="scale"><div class="qr-box">${P('QR del video')}</div><b>Escanea para ver el video</b></div>
-      <h2 class="thanks" data-in="2" data-hl="2-3" style="top:735px">¡Gracias!</h2>${logoCard('end-logo', 'data-real="closing"')}
-      <div class="belt-wrap" data-in="2.5">${conveyor(true)}</div>${FOOT}</div>`,
+      <h2 class="thanks" data-in="2" style="top:735px"><span class="th-base">¡Gracias!</span><span class="th-lit" aria-hidden="true">¡Gracias!</span><i class="th-beam" aria-hidden="true"></i></h2>${logoCard('end-logo', 'data-real="closing"')}
+      <div class="belt-wrap" data-in="1">${conveyor(true)}</div>
+      <div class="cl-team" aria-label="Equipo: ${TEAM.map(p => p.first + ' ' + p.last).join(', ')}"><div class="cl-row">${TEAM.map(p => `<figure class="cl-card">${TEAM_PHOTOS[p.id] ? `<img src="${TEAM_PHOTOS[p.id]}" alt="">` : `<span>${p.first[0]}${p.last[0]}</span>`}<figcaption>${p.first}</figcaption></figure>`).join('')}</div></div>${FOOT}</div>`,
     say: ['En el enlace y en el código QR pueden ver el video con todo el proceso, desde los requisitos hasta la validación del prototipo.',
       'Además, profesor, le dejamos un ebook interactivo: puede tocar cada pieza del prototipo para ver qué hace y correr una simulación del proceso con cajas de distinto peso.',
       'En nombre del equipo, muchas gracias por su atención, profesor.', 'Quedamos atentos a sus preguntas.'] },
@@ -1872,7 +1973,7 @@ function buildPhotoExplorer() {
   xpEl.wires.innerHTML = XWIRES.map(w => `<g class="xw k-${w.k}" data-w="${w.id}"><path d="${w.d}"/><path class="xw-flow" d="${w.d}"/><text x="${w.at[0]}" y="${w.at[1]}">${w.lab}</text></g>`).join('');
   const pickC = (e) => { const b = e.target.closest('[data-c]'); if (b) xpSelect(compById(b.dataset.c)); };
   xpEl.hots.addEventListener('click', pickC); xpEl.chips.addEventListener('click', pickC);
-  xpEl.stage.addEventListener('click', (e) => { if (e.target.closest('.xh,.xp-bar')) return; if (XP.sel) xpSelect(null); });
+  xpEl.stage.addEventListener('click', (e) => { if (e.target.closest('.xh,.xp-bar,.cx')) return; if (XP.sel) xpSelect(null); });
   $('#xpLabels').addEventListener('click', () => { XP.labels = !XP.labels; $('#xpLabels').setAttribute('aria-pressed', XP.labels); xpEl.stage.classList.toggle('show-labels', XP.labels); });
   $('#xpSignals').addEventListener('click', () => { XP.signals = !XP.signals; $('#xpSignals').setAttribute('aria-pressed', XP.signals); xpEl.stage.classList.toggle('show-wires', XP.signals); xpMarkWires(); });
   $('#xpReset').addEventListener('click', () => xpSelect(null));
@@ -1881,6 +1982,7 @@ function buildPhotoExplorer() {
     if (a === 'slide') { const s = SLIDES.find(s => s.n === XP.sel.slide); location.hash = 'presentacion'; setTimeout(() => seek(s.start + TR), 60); return; }
     if (a === 'video') { tvOpen(+(b.dataset.g || 100)); return; }
     if (a === 'run') { XP.test.run = +b.dataset.g; xpTestPaint(); return; }
+    if (a === 'code') { codeOpen(); return; }
     XP.test.kind = a; XP.test.t0 = performance.now(); requestAnimationFrame(xpTestAnim); });
   new ResizeObserver(() => xpApply()).observe(xpEl.stage);
   xpSelect(null);
@@ -1899,7 +2001,7 @@ function xpSelect(c) { XP.sel = c; XP.test.kind = null;
     <div class="xc-k"><span class="xc-tag">${c.tag}</span>${c.kind}${c.pin ? ' · ' + c.pin : ''}</div><h3>${c.name}</h3><p>${c.desc}</p>
     <table class="xc-tbl"><tbody>${c.rows.map(([a, b, k]) => `<tr><th>${a}</th><td>${b}</td><td>${src(k)}</td></tr>`).join('')}</tbody></table>
     ${c.math ? `<div class="xc-math">${c.math}</div>` : ''}${xpTestHTML(c)}
-    <div class="xc-acts"><button class="pbtn" type="button" data-act="slide">Ver la diapositiva ${c.slide} con narración</button>${['box', 'belt', 's0', 's1', 'futaba'].includes(c.id) ? '<button class="pbtn" type="button" data-act="video" data-g="100">Ver en el video real</button>' : ''}</div>`;
+    <div class="xc-acts">${c.id === 'ard' ? '<button class="pbtn primary" type="button" data-act="code">Voltear la placa: ver el programa</button>' : ''}<button class="pbtn" type="button" data-act="slide">Ver la diapositiva ${c.slide} con narración</button>${['box', 'belt', 's0', 's1', 'futaba'].includes(c.id) ? '<button class="pbtn" type="button" data-act="video" data-g="100">Ver en el video real</button>' : ''}</div>`;
   xpEl.card.classList.remove('pop'); void xpEl.card.offsetWidth; xpEl.card.classList.add('pop'); xpEl.card.scrollTop = 0; xpTestPaint(); }
 function xpTestHTML(c) {
   switch (c.test) {
@@ -1937,6 +2039,72 @@ function xpTestAnim(now) { const K = XP.test.kind; if (!K || !XP.sel) return; co
     $('#xt-s').textContent = on ? (XP.sel.id === 's0' ? 'LOW · empieza el conteo' : 'LOW · banda a 1500 µs') : 'HIGH · libre'; if (u >= 1) { XP.test.kind = null; return; } }
   if (K === 'fsm') { const seq = [0, 1, 1, 2, 3, 3, 3, 3, 4], i = Math.min(seq.length - 1, Math.floor(t / 0.55)); $$('#xt-fsm span').forEach(s => s.classList.toggle('on', +s.dataset.i === seq[i])); if (t > seq.length * 0.55 + 0.8) { $$('#xt-fsm span').forEach(s => s.classList.remove('on')); XP.test.kind = null; return; } }
   requestAnimationFrame(xpTestAnim); }
+
+// ===== explorer: "flip the board" — the Arduino turns over in 3D and shows its program; a test cycle lights each state's block =====
+// The team's final sketch was not available: this is the program's structure rebuilt from the measured behavior
+// (pins, pulses and states of slides 9 and 12) and it says so. Drop the real .ino into CODE_SRC to show it instead.
+const CODE_SRC = null;   // e.g. 'media/code/cinta.ino' once the team sends the final sketch
+const CODE_LINES = [
+  ['// Cinta transportadora con control de peso · esquema del programa', null],
+  ['#include <Servo.h>', null], ['#include "HX711.h"', null], ['', null],
+  ['const int PIN_FUTABA = 9;    // servo de rotación continua (tracción)', null],
+  ['const int PIN_MG90S  = 10;   // servo que empuja la caja', null],
+  ['const int PIN_INICIO = 12;   // sensor HW de entrada (LOW = caja)', null],
+  ['const int PIN_FINAL  = 11;   // sensor HW final', null], ['', null],
+  ['Servo futaba, paleta;', null], ['HX711 celda;               // celda de carga de 1 kg', null],
+  ['enum Estado { ESPERA, PESAJE, CLASIFICA, EMPUJE, TRANSPORTE, FIN };', null],
+  ['Estado estado = ESPERA;', null], ['', null],
+  ['void setup() {', null], ['  Serial.begin(19200);                  // interfaz en el PC', null],
+  ['  futaba.attach(PIN_FUTABA);', null], ['  futaba.writeMicroseconds(1500);       // banda detenida', null],
+  ['  paleta.attach(PIN_MG90S);', null], ['  celda.tare();                         // plataforma vacía', null], ['}', null], ['', null],
+  ['void loop() {', null], ['  switch (estado) {', null],
+  ['    case ESPERA:                        // caja en la estación', 'ESPERA'], ['      if (hayCaja()) estado = PESAJE;', 'ESPERA'], ['      break;', 'ESPERA'],
+  ['    case PESAJE:                        // 10 lecturas en 1 s', 'PESAJE'], ['      masa = promedio(10);', 'PESAJE'], ['      estado = CLASIFICA; break;', 'PESAJE'],
+  ['    case CLASIFICA:                     // compara con los rangos', 'CLASIFICA'], ['      mando = mandoSegun(masa);', 'CLASIFICA'], ['      estado = EMPUJE; break;', 'CLASIFICA'],
+  ['    case EMPUJE:                        // la paleta lleva la caja a la banda', 'EMPUJE'], ['      empujar(paleta);', 'EMPUJE'],
+  ['      if (digitalRead(PIN_INICIO) == LOW) estado = TRANSPORTE;', 'EMPUJE'], ['      break;', 'EMPUJE'],
+  ['    case TRANSPORTE:                    // pulso según la categoría', 'TRANSPORTE'], ['      futaba.writeMicroseconds(mando);', 'TRANSPORTE'],
+  ['      if (digitalRead(PIN_FINAL) == LOW) estado = FIN;', 'TRANSPORTE'], ['      break;', 'TRANSPORTE'],
+  ['    case FIN:                           // sensor de salida', 'FIN'], ['      futaba.writeMicroseconds(1500);', 'FIN'],
+  ['      enviarCiclo();                    // una fila al PC (CSV)', 'FIN'], ['      estado = ESPERA; break;', 'FIN'],
+  ['  }', null], ['}', null], ['', null],
+  ['int mandoSegun(float g) {              // 100 g → 2000 µs; 300 y 500 g, más lento', 'CLASIFICA'],
+  [`  if (g <= 200) return 2000;`, 'CLASIFICA'], [`  if (g <= 400) return ${typeof usOf === 'function' ? usOf(300) : 1820};    // estimado`, 'CLASIFICA'],
+  [`  return ${typeof usOf === 'function' ? usOf(500) : 1700};                          // estimado`, 'CLASIFICA'], ['}', 'CLASIFICA']];
+const CODE_STATES = [['ESPERA', 'La caja llega a la estación de carga.', 0.9], ['PESAJE', 'La celda toma 10 lecturas en 1 s: 100,1 g.', 1.2], ['CLASIFICA', '100 g → RÁPIDA → 2000 µs.', 0.8],
+  ['EMPUJE', 'El MG90S empuja la caja hasta el sensor de entrada.', 1.0], ['TRANSPORTE', 'El Futaba avanza la banda con 2000 µs.', 2.2], ['FIN', 'Sensor final: 1500 µs y el ciclo va al PC.', 1.0]];
+const KW = /\b(const|int|float|void|return|if|switch|case|break|enum|include)\b/g;
+function codeHL(t) {
+  const esc = t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); const i = esc.indexOf('//');
+  const code = i < 0 ? esc : esc.slice(0, i), com = i < 0 ? '' : esc.slice(i);
+  return code.replace(/("[^"]*")/g, '<s class="x-st">$1</s>').replace(KW, '<s class="x-kw">$1</s>').replace(/\b(\d+)\b/g, '<s class="x-nu">$1</s>') + (com ? `<s class="x-co">${com}</s>` : '');
+}
+const CX = { el: null, raf: 0, t0: 0 };
+function codeOpen() {
+  if (!CX.el) {
+    CX.el = document.createElement('div'); CX.el.className = 'cx'; CX.el.setAttribute('role', 'dialog'); CX.el.setAttribute('aria-label', 'Programa del Arduino');
+    CX.el.innerHTML = `<div class="cx-card"><div class="cx-back"><img src="media/pz/ard.jpg" alt=""></div><div class="cx-front">
+      <div class="cx-top"><b>cinta.ino</b><span>${CODE_SRC ? 'código del equipo' : 'esquema reconstruido del funcionamiento medido'}</span><button class="cx-x" type="button" aria-label="Cerrar el programa">×</button></div>
+      <pre class="cx-code">${CODE_LINES.map(([t, st], i) => `<span class="cxl"${st ? ` data-st="${st}"` : ''}><i>${i + 1}</i>${codeHL(t) || ' '}</span>`).join('')}</pre>
+      <div class="cx-run"><button class="pbtn primary" type="button" data-cx="run">▶ Ejecutar un ciclo de 100 g</button><div class="cx-state" aria-live="polite"><b>—</b><span>Toca ejecutar y mira qué parte del programa trabaja.</span></div></div>
+      <p class="cx-note">${CODE_SRC ? '' : 'Pines, pulsos y estados son los del prototipo (diapositivas 9 y 12); el código real del equipo puede escribirse distinto.'}</p></div></div>`;
+    document.body.appendChild(CX.el);   // a window over the whole view, so it stays readable on a phone
+    CX.el.addEventListener('click', (e) => { if (e.target.closest('.cx-x') || e.target === CX.el) codeClose(); if (e.target.closest('[data-cx="run"]')) codeRun(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && CX.el && CX.el.classList.contains('open')) codeClose(); });
+    if (CODE_SRC) fetch(CODE_SRC).then(r => r.ok ? r.text() : null).then(t => { if (!t) return; CX.el.querySelector('.cx-code').innerHTML = t.split('\n').map((l, i) => `<span class="cxl"><i>${i + 1}</i>${codeHL(l) || ' '}</span>`).join(''); });
+  }
+  CX.el.hidden = false; requestAnimationFrame(() => CX.el.classList.add('open')); CX.el.querySelector('.cx-x').focus({ preventScroll: true });
+}
+function codeClose() { if (!CX.el) return; cancelAnimationFrame(CX.raf); CX.el.classList.remove('open'); setTimeout(() => { if (!CX.el.classList.contains('open')) CX.el.hidden = true; }, 450); }
+function codeRun() { cancelAnimationFrame(CX.raf); CX.t0 = performance.now(); const total = CODE_STATES.reduce((a, s) => a + s[2], 0);
+  const step = (now) => { const t = (now - CX.t0) / 1000; let acc = 0, k = CODE_STATES.length - 1;
+    for (let i = 0; i < CODE_STATES.length; i++) { if (t < acc + CODE_STATES[i][2]) { k = i; break; } acc += CODE_STATES[i][2]; }
+    const [st, txt] = CODE_STATES[k], done = t > total + 0.6;
+    CX.el.querySelectorAll('.cxl').forEach(l => l.classList.toggle('on', !done && l.dataset.st === st));
+    const box = CX.el.querySelector('.cx-state'); box.querySelector('b').textContent = done ? 'Ciclo completo' : st; box.querySelector('span').textContent = done ? 'Vuelve a ESPERA para la próxima caja.' : txt;
+    const first = CX.el.querySelector(`.cxl[data-st="${st}"]`); if (first && !done) { const pre = CX.el.querySelector('.cx-code'); const y = first.offsetTop - pre.clientHeight * 0.3; if (Math.abs(pre.scrollTop - y) > 4) pre.scrollTop += (y - pre.scrollTop) * (REDUCED ? 1 : 0.18); }
+    if (!done) CX.raf = requestAnimationFrame(step); };
+  CX.raf = requestAnimationFrame(step); }
 
 // ===== measured overlay on the real video (shared by the cover, slide 10 and the analysis pane) =====
 const POSTS = [[388, 112], [838, 156]];          // sensor heads in the stabilized frame (1160 x 680)
@@ -2210,6 +2378,81 @@ function makePair(root) {
   } };
 }
 
+// ===== ebook: native, touchable sections for slides that are unreadable as a thumbnail on a phone =====
+// Slide 7 (tools): each tool opens to what we used it for, why, and a small live sample of the work done with it,
+// computed from the same data the slides use (calibration readings, Newton-Raphson, v(t), pins).
+const BX = { stop: [] };
+function bxStop() { BX.stop.forEach(f => f()); BX.stop = []; }
+const nf0 = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 });
+const BX_STATES = ['Espera', 'Pesaje', 'Clasifica', 'Empuje', 'Transporte', 'Fin'];
+const BX_VM = vmaxOf(SIM.boxes[100].T);   // cm/s, steady belt speed of the 100 g run (slide 10)
+
+function bxDemo(k) {
+  if (k === 0) return `<p>Con él cargamos la máquina de estados del prototipo; el Arduino conversa con el PC por USB a 19200 baud.</p>
+    <ol class="tk-fsm" aria-label="Estados de la máquina">${BX_STATES.map((s, i) => `<li data-i="${i}">${s}</li>`).join('')}</ol>`;
+  if (k === 1) return `<figure class="tk-fig"><img src="media/hmi_v2.jpg" alt="Interfaz del equipo durante un ciclo de 100 g: pesaje, servos y sensores" loading="lazy"><figcaption>Última versión de la interfaz durante un ciclo de 100 g.</figcaption></figure>
+    <a class="pbtn" href="#simulador">Probar la réplica en el simulador</a>`;
+  if (k === 2) { const W = CAL.L.map((_, i) => (i === 0 || i === CAL.L.length - 1) ? 1 : 2), S = CAL.L.reduce((a, L, i) => a + W[i] * L, 0);
+    return `<p>Así quedó la hoja de cálculo de la calibración (diapositiva 8)${CAL.ref ? ', con los datos de referencia' : ''}:</p>
+    <div class="tk-sheet" role="region" aria-label="Integral por trapecios" tabindex="0"><table><thead><tr><th></th><th>A · masa (g)</th><th>B · lectura L</th><th>C · peso</th><th>D · B×C</th></tr></thead><tbody>
+      ${CAL.L.map((L, i) => `<tr><th>${i + 2}</th><td>${i * CAL.dm}</td><td>${nf0.format(L)}</td><td>${W[i]}</td><td>${nf0.format(W[i] * L)}</td></tr>`).join('')}
+      <tr class="tot"><th>${CAL.L.length + 2}</th><td colspan="3">Σ D</td><td>${nf0.format(S)}</td></tr></tbody></table></div>
+    <p class="tk-res"><i>A</i> = Δ<i>m</i>/2 · Σ = ${nf0.format(CAL.A)} &nbsp;→&nbsp; <i>k</i> = 2<i>A</i>/<i>M</i>² = <b>${CAL.t.k} cuentas/g</b></p>
+    <p>Y la de Newton-Raphson (diapositiva 10). Cambia el valor inicial <i>t</i><sub>0</sub> y mira cómo converge a <i>d</i>(<i>t</i>) = 45 cm:</p>
+    <label class="tk-in">t<sub>0</sub> = <input type="number" min="0.5" max="30" step="0.5" value="1" data-k="t0"> s</label>
+    <div class="tk-sheet" data-k="nr" role="region" aria-label="Iteraciones de Newton-Raphson" tabindex="0"></div>`; }
+  if (k === 3) return `<p>Con GeoGebra graficamos la velocidad y el área bajo la curva, que es la distancia recorrida. Mueve el tiempo:</p>
+    <svg class="tk-plot" viewBox="0 0 520 230" role="img" aria-label="Velocidad de la banda en el arranque y área bajo la curva">
+      <g class="ax"><line x1="44" y1="190" x2="508" y2="190"/><line x1="44" y1="14" x2="44" y2="190"/></g>
+      ${[0, 2, 4, 6, 8, 10].map(t => `<text x="${44 + t * 46}" y="208" text-anchor="middle">${t}</text>`).join('')}
+      ${[0, 2, 4, 6].map(v => `<text x="36" y="${194 - v * 28}" text-anchor="end">${v}</text>`).join('')}
+      <text x="276" y="226" text-anchor="middle" class="axl">t (s)</text><text x="50" y="12" class="axl">v (cm/s)</text>
+      <path data-k="area" class="tk-area"/><path data-k="curve" class="tk-curve"/><line data-k="cur" class="tk-cur" y1="14" y2="190"/></svg>
+    <input class="tk-range" type="range" min="0" max="10" step="0.02" value="9.08" data-k="t" aria-label="Tiempo">
+    <dl class="tk-read"><div><dt>t</dt><dd data-k="tv"></dd></div><div><dt>v(t)</dt><dd data-k="vv"></dd></div><div><dt>a(t) = v′(t)</dt><dd data-k="av"></dd></div><div><dt>d(t) = área</dt><dd data-k="dv"></dd></div></dl>`;
+  if (k === 4) { const rows = COMP2.filter(c => c.pin).map(c => `<tr><th>${c.pin}</th><td>${c.name}</td></tr>`).join('');
+    return `<p>En Tinkercad armamos primero el circuito; estas son las conexiones del prototipo final:</p>
+    <div class="tk-sheet"><table class="tk-pins"><tbody>${rows}</tbody></table></div>
+    <a class="pbtn" href="#explorar">Ver las conexiones sobre la foto</a>`; }
+  return `<p>En Canva armamos la presentación y el video; en Drive compartimos la bitácora y los datos.</p>
+    <div class="tk-btns"><a class="pbtn" href="#presentacion">Ver la presentación narrada</a><button class="pbtn" type="button" data-k="bit">Ir a la bitácora</button></div>`;
+}
+
+function bxTools() {
+  return `<section class="bx" aria-labelledby="bx-h"><div class="bx-h"><h3 id="bx-h">Las herramientas, una por una</h3><p>Toca cada una para ver para qué la usamos y una muestra del trabajo.</p></div>
+    <div class="bx-grid">${TOOLS.map(([icon, name, what, why], k) => `<details class="tk" data-k="${k}"><summary>${ic(icon)}<b>${name}</b><i class="tk-chev" aria-hidden="true"></i></summary>
+      <div class="tk-body"><dl class="tk-why"><dt>Para qué</dt><dd>${what}</dd><dt>Por qué</dt><dd>${why}</dd></dl>${bxDemo(k)}</div></details>`).join('')}</div></section>`;
+}
+
+function bxMountTools(root) {
+  // Arduino: the state machine steps while its card is open
+  const fsm = root.querySelector('.tk-fsm'), ard = root.querySelector('.tk[data-k="0"]'); let step = 0, timer = null;
+  const tick = () => { fsm.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', i === step)); step = (step + 1) % BX_STATES.length; };
+  const runFsm = () => { clearInterval(timer); timer = null; if (ard.open && !REDUCED) { tick(); timer = setInterval(tick, 900); } else fsm.querySelectorAll('li').forEach(li => li.classList.remove('on')); };
+  ard.addEventListener('toggle', runFsm); BX.stop.push(() => clearInterval(timer));
+  // Sheets: Newton-Raphson rows from the chosen t0
+  const t0 = root.querySelector('[data-k="t0"]'), nr = root.querySelector('[data-k="nr"]');
+  const runNr = () => { let t = clamp(parseFloat(String(t0.value).replace(',', '.')) || 1, 0.5, 30); const rows = [];
+    for (let n = 0; n < 4; n++) { const d = dAt(BX_VM, t), v = vAt(BX_VM, t), t1 = t - (d - SIM.d) / v; rows.push(`<tr><th>${n}</th><td>${fmt(t, 4)}</td><td>${fmt(d, 3)}</td><td>${fmt(v, 4)}</td><td>${fmt(t1, 4)}</td></tr>`); t = t1; }
+    nr.innerHTML = `<table><thead><tr><th>n</th><th>t<sub>n</sub> (s)</th><th>d(t<sub>n</sub>) (cm)</th><th>v(t<sub>n</sub>) (cm/s)</th><th>t<sub>n+1</sub> (s)</th></tr></thead><tbody>${rows.join('')}</tbody></table>`; };
+  t0.addEventListener('input', runNr); runNr();
+  // GeoGebra: curve, area under it up to t, readouts
+  const X = (t) => 44 + t * 46, Y = (v) => 190 - v * 28, q = (k) => root.querySelector(`[data-k="${k}"]`);
+  q('curve').setAttribute('d', 'M' + Array.from({ length: 201 }, (_, i) => { const t = i / 20; return `${X(t).toFixed(1)} ${Y(vAt(BX_VM, t)).toFixed(1)}`; }).join(' L'));
+  const runPlot = () => { const T = +q('t').value, n = Math.max(2, Math.round(T * 20));
+    q('area').setAttribute('d', `M${X(0)} ${Y(0)} ` + Array.from({ length: n + 1 }, (_, i) => { const t = T * i / n; return `L${X(t).toFixed(1)} ${Y(vAt(BX_VM, t)).toFixed(1)}`; }).join(' ') + ` L${X(T).toFixed(1)} ${Y(0)} Z`);
+    q('cur').setAttribute('x1', X(T).toFixed(1)); q('cur').setAttribute('x2', X(T).toFixed(1));
+    q('tv').textContent = fmt(T, 2) + ' s'; q('vv').textContent = fmt(vAt(BX_VM, T), 2) + ' cm/s';
+    q('av').textContent = fmt(T > 0 ? BX_VM / SIM.tau * Math.exp(-T / SIM.tau) : BX_VM / SIM.tau, 2) + ' cm/s²'; q('dv').textContent = fmt(dAt(BX_VM, T), 1) + ' cm'; };
+  q('t').addEventListener('input', runPlot); runPlot();
+  // Canva + Drive: jump to the bitácora page
+  const bit = q('bit'); if (bit) bit.addEventListener('click', () => openPage(SLIDES.findIndex(s => s.id === 'd6')));
+}
+
+const BOOK_EXTRA = { d7: { html: bxTools, mount: bxMountTools } };
+function bookExtra(s, pg) { bxStop(); const X = BOOK_EXTRA[s.id]; if (!X) return;
+  const mini = pg.querySelector('.mini'); mini.insertAdjacentHTML('afterend', X.html()); X.mount(pg.querySelector('.bx')); }
+
 // ===== app: narration clock, conveyor player, real-footage directors, explorer, simulator, ebook =====
 // ---------- narration timeline ----------
 const WPS = 2.5, LEAD = 1.0, TAIL = 1.0, TR = 0.9;
@@ -2266,7 +2509,19 @@ function logoReveal(el, t) { if (!el) return; const card = el.querySelector('.lg
   const ry = -84 * (1 - p), rx = 18 * (1 - p), tz = -260 * (1 - p), sc = 0.8 + 0.2 * p;   // lands flat: the logo itself is never altered
   card.style.transform = `rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) translateZ(${tz.toFixed(1)}px) scale(${sc.toFixed(3)})`; el.style.setProperty('--lift', p.toFixed(3));
   el.style.opacity = REDUCED ? (t >= 0 ? 1 : 0) : clamp(t / 0.4, 0, 1).toFixed(3); el.style.setProperty('--sh', clamp((t - 0.85) / 0.75, 0, 1).toFixed(3)); }
-DIR.closing = (m, lt) => { logoReveal(m.real, lt - m.slide.sent[2].start + 0.15); };
+DIR.closing = (m, lt) => { const s = m.slide; logoReveal(m.real, lt - s.sent[1].start + 0.15);
+  if (!m.cl) m.cl = { row: m.el.querySelector('.cl-row'), lit: m.el.querySelector('.th-lit'), beam: m.el.querySelector('.th-beam'), boxes: $$('.mb-box', m.el), track: m.el.querySelector('.mb-track'), sensor: m.el.querySelector('.mb-sensor') };
+  const C = m.cl, q = s.sent[2], tIn = q.start - 0.2, T = 2.6, tStop = tIn + T;
+  const tG = q.start + (q.w && q.w[5] != null ? q.w[5] : 0.35 * q.dur) - 0.08;   // the word "gracias"
+  // team row: offscreen left -> lead card stops at the end sensor (row width 568 px, sensor at 1586 px inside the belt)
+  const u = REDUCED ? (lt >= tIn ? 1 : 0) : clamp((lt - tIn) / T, 0, 1), x = lerp(-620, 1020, 1 - Math.pow(1 - u, 2.2));
+  C.row.style.transform = `translateX(${x.toFixed(1)}px)`; C.row.style.visibility = lt >= tIn ? 'visible' : 'hidden';
+  const out = REDUCED ? (lt >= tIn ? 1 : 0) : clamp((lt - tIn) / 0.35, 0, 1); C.boxes.forEach(b => { b.style.opacity = (1 - out).toFixed(3); });
+  C.track.style.animationPlayState = lt >= tStop ? 'paused' : 'running';
+  const flash = lt >= tStop && lt < tStop + 0.7; C.sensor.classList.toggle('hit', flash);
+  // "¡Gracias!" lit by the IR beam, left to right
+  const p = REDUCED ? (lt >= tG ? 1 : 0) : EOUT(clamp((lt - tG) / 0.9, 0, 1));
+  C.lit.style.clipPath = `inset(-20% ${((1 - p) * 100).toFixed(2)}% -20% 0)`; C.beam.style.left = (p * 100).toFixed(2) + '%'; C.beam.style.opacity = p > 0 && p < 1 ? 1 : 0; };
 // slide 12: real run + interface replica moving with the measured box
 DIR.pair = (m, lt) => { if (!m.ov) { m.ov = makeRunOverlay(m.real.querySelector('.rv-ov'), { dim: false }); m.pm = makePair(m.real); }
   const [ct] = clipTimeOf(m, lt), run = runOf(100); m.ov.update(run, ct); m.pm.update(run, ct); };
@@ -2409,7 +2664,7 @@ function buildToc() { const groups = [['Presentación', PAGES.filter(p => p.type
     return `<button type="button" data-p="${idx}" aria-current="${idx === page}"><b>${num}</b><span>${label}</span></button>`; }).join('')).join('');
   $('#toc').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) openPage(+b.dataset.p); }; }
 let bookMount = null;
-function openPage(p) { page = clamp(p, 0, PAGES.length - 1); const P = PAGES[page]; $$('#toc [data-p]').forEach(b => b.setAttribute('aria-current', +b.dataset.p === page));
+function openPage(p) { if (typeof bxStop === 'function') bxStop(); page = clamp(p, 0, PAGES.length - 1); const P = PAGES[page]; $$('#toc [data-p]').forEach(b => b.setAttribute('aria-current', +b.dataset.p === page));
   const pg = $('#pagein');
   if (P.type === 'video') { pg.innerHTML = '<div class="mini" style="background:#000"><video controls playsinline preload="metadata" src="' + P.src + '" style="width:100%;height:100%;object-fit:contain;display:block"></video></div><div class="read"><div class="who">' + P.title + '</div><p>' + P.note + '</p></div><div class="pager"><button class="pbtn" type="button" id="pprev">‹ Anterior</button><span></span><button class="pbtn" type="button" id="pnext">Siguiente ›</button></div>'; $('#pprev').onclick = () => openPage(page - 1); $('#pnext').onclick = () => openPage(page + 1); return; }
   if (P.type === 'analisis') { tvOpen(100); return; }
@@ -2418,6 +2673,7 @@ function openPage(p) { page = clamp(p, 0, PAGES.length - 1); const P = PAGES[pag
   pg.innerHTML = `<div class="mini" id="mini"><div class="stage" id="ministage"></div></div>
     <div class="read"><div class="who">${s.who ? WHO[s.who] : 'Video'}${s.n ? ' · Diapositiva ' + s.n : ''}</div>${s.say.length ? `<p>${pendHTML(s.say.join(' '))}</p>` : '<p>Video sin narración.</p>'}</div>
     <div class="pager"><button class="pbtn" type="button" id="pprev" ${page === 0 ? 'disabled' : ''}>‹ Anterior</button><button class="pbtn primary" type="button" id="pplay">▶ Ver con narración</button><button class="pbtn" type="button" id="pnext">Siguiente ›</button></div>`;
+  if (typeof bookExtra === 'function') bookExtra(s, pg); else if (typeof bxStop === 'function') bxStop();
   const st = $('#ministage'); bookMount = mountScene(P.i, st); fitStage(st, $('#mini'));
   if (bookMount.video && s.kind === 'video') { bookMount.video.controls = true; bookMount.video.muted = false; bookMount.video.currentTime = s.video.anchors[0][1]; }
   applyScene(bookMount, s.dur - 0.01, false);
