@@ -1847,11 +1847,12 @@ const SLIDES = [
       </div>
       <div data-in="1" style="margin-top:26px"><div style="font-weight:700;font-size:24px;margin-bottom:10px">Revisión de ideas: problema detectado, causa y cambio realizado</div>
         <table class="tbl" style="font-size:20px"><tr><th>Problema observado</th><th>Causa identificada</th><th>Cambio realizado</th><th>Resultado</th></tr>
-          <tr data-hl="6"><td>${P('problema real')}</td><td>${P('causa')}</td><td>${P('cambio')}</td><td>${P('resultado')}</td></tr>
-          <tr><td><i>[Retroalimentación del docente]</i></td><td><i>[Análisis]</i></td><td><i>[Cómo la acogimos]</i></td><td><i>[Resultado]</i></td></tr></table></div>${FOOT}</div>`,
+          <tr data-hl="6-6.41"><td>La cinta partía sola, sin esperar el sensor de inicio.</td><td>El programa leía un pin distinto al del sensor, que está en D12.</td><td>Leer el sensor en D12 y no mover la banda hasta detectar la caja.</td><td>La banda parte solo cuando entra una caja.</td></tr>
+          <tr data-hl="6.41-6.69"><td>Al llegar al final, la cinta volvía a partir.</td><td>La máquina de estados no esperaba una nueva caja.</td><td>Estado FIN: 1500 µs (banda detenida) hasta que el sensor de inicio vuelva a activarse.</td><td>Un ciclo por caja, registrado en la interfaz.</td></tr>
+          <tr data-hl="6.69-6"><td>Los servos se alimentaban desde el Arduino.</td><td>Un servo exige más corriente de la que entrega el pin de 5 V.</td><td>Fuente propia para los servos: 6 pilas AA y regulador LM2596, con tierra común.</td><td>Arduino y servos funcionan juntos en los ensayos.</td></tr></table></div>${FOOT}</div>`,
     say: ['Gracias, Eugenio.', 'El prototipo pasó por varias versiones.', 'La V1 fue la estructura base: terciado, rodillos y banda.', 'La V2 usó una banda de tela azul y un motor DC GA25 de 12 volts con encoder, manejado con un driver L298N, más un sensor infrarrojo al inicio.',
       'La versión final integró toda la electrónica: Arduino, celda de carga con HX711, el servo Futaba de tracción, el servo MG90S que empuja la caja, los dos sensores infrarrojos y la interfaz en el computador.',
-      'Corregimos problemas por el camino.', '【Lean solo problemas reales que tuvieron, con su causa y su solución】'] },
+      'Corregimos problemas por el camino.', 'Por ejemplo, la cinta partía sola: el programa leía un pin distinto al del sensor de inicio, así que lo corregimos a D12 y ahora la banda espera la caja. Al llegar al final volvía a partir; agregamos el estado FIN, que la detiene hasta que llegue la siguiente caja. Y los servos se alimentaban desde el Arduino: les dimos una fuente propia, con pilas AA y un regulador LM2596.'] },
 
   // ---------------------------------------------------------------- 12 arquitectura + interfaz real
   { id: 'd12', n: 12, toc: 'Prototipo final: arquitectura y lógica', who: 'vicente', real: 'pair',
