@@ -620,6 +620,10 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 .bigcards .big b { font-size: 44px; }
 .bigcards .big span { margin-top: 0; font-size: 17px; }
 
+
+/* slide 6: every milestone starts at the top, whatever the length of its description */
+.timeline .tl-item { align-content: start; }
+
 /* ---------- slide change: amber sensor sweep ---------- */
 .tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: #fff7dc; box-shadow: 0 0 10px 2px rgba(255,214,90,.95), 0 0 36px 12px rgba(242,183,5,.55), 0 0 110px 36px rgba(242,183,5,.22); }
@@ -1532,22 +1536,22 @@ const SLIDES = [
   { id: 'd6', n: 6, toc: 'Bitácora del proyecto', who: 'nicolas',
     html: `<div class="sl">${head(6, 'Etapa I · Organización del equipo', 'Bitácora del proyecto')}
       <div class="dim-others" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px" data-in="0">
-        ${['Control y programación', 'Diseño mecánico', 'Electrónica e instrumentación', 'Modelamiento, datos y ensayos'].map((r, i) => `<div class="card" data-hl="0.${i * 2}-0" style="padding:20px 22px"><div style="font-weight:700;font-size:20px;font-style:italic">${P('integrante')}</div><div style="color:var(--muted);font-size:19px;margin-top:4px">${r}</div></div>`).join('')}
+        ${[['Rolando Flores', 'Control y programación', '0.16'], ['Vicente Andrade y Mauricio Giménez', 'Diseño mecánico', '0.36'], ['Nicolás Garrido', 'Electrónica e instrumentación', '0.58'], ['Eugenio Martínez', 'Modelamiento, datos y ensayos', '0.78']].map(([who, r, at]) => `<div class="card" data-hl="${at}-0" style="padding:20px 22px"><div style="font-weight:700;font-size:20px">${who}</div><div style="color:var(--muted);font-size:19px;margin-top:4px">${r}</div></div>`).join('')}
       </div>
       <div class="timeline" data-in="1">
-        ${[['Inicio', 'Formación del equipo y elección del tema', 2], ['Estructura', 'Terciado, rodillos y banda (V1)', 3], ['Accionamiento', 'Cambio a servo Futaba de rotación continua', 4], ['Sensores', 'Servo MG90S que empuja + 2 sensores infrarrojos', 5], ['Interfaz', 'Programa en el PC que registra cada ciclo (CSV)', 6], ['Ensayos', 'Cajas de 100, 300 y 500 g', 7]]
-          .map(([k, d, s]) => `<div class="tl-item" data-in="1.${s}" data-hl="${s}"><div class="tl-dot"></div><div class="tl-date">${s === 7 ? 'Noviembre 2026' : P('fecha')}</div><div class="tl-k">${k}</div><div class="tl-d">${d}</div></div>`).join('')}
+        ${[['Inicio', 'Formación del equipo y elección del tema', '≈ 8 nov', 2], ['Estructura', 'Terciado, rodillos y banda (V1)', 'Mediados de nov', 3], ['Interfaz', 'Programa en el PC que registra cada ciclo (CSV)', '23–28 nov', 4], ['Accionamiento', 'Cambio a servo Futaba de rotación continua', '24–27 nov', 5], ['Sensores', 'Servo MG90S que empuja + 2 sensores infrarrojos', '24–27 nov', 6], ['Ensayos', 'Cajas de 100, 300 y 500 g', '28 nov', 7]]
+          .map(([k, d, f, s]) => `<div class="tl-item" data-in="1.${s}" data-hl="${s}"><div class="tl-dot"></div><div class="tl-date">${f}</div><div class="tl-k">${k}</div><div class="tl-d">${d}</div></div>`).join('')}
         <div class="tl-line"></div>
       </div>
       <p style="position:absolute;left:96px;bottom:70px;margin:0;color:var(--muted);font-size:19px;font-style:italic">Extracto: la bitácora completa (2 registros por semana) va como anexo.</p>${FOOT}</div>`,
-    say: ['Nos repartimos en cuatro roles: control y programación, diseño mecánico, electrónica e instrumentación, y modelamiento con datos y ensayos.',
+    say: ['Nos repartimos en cuatro roles: Rolando en control y programación, Vicente y Mauricio en diseño mecánico, yo en electrónica e instrumentación, y Eugenio en modelamiento, datos y ensayos.',
       'Aquí ven un extracto de la bitácora; la completa va como anexo.',
-      'El proyecto partió el 【fecha】 y terminó el 【fecha】.',
-      'Algunos hitos: el 【fecha】 armamos la estructura y los rodillos.',
-      'El 【fecha】 cambiamos el motor por un servo Futaba de rotación continua, que se controla con mayor precisión.',
-      'El 【fecha】 sumamos el servo MG90S que empuja la caja y los dos sensores infrarrojos.',
-      'El 【fecha】 programamos la interfaz en el computador que registra cada ciclo.',
-      'Y en noviembre hicimos los ensayos con cajas de 100, 300 y 500 gramos.'] },
+      'El proyecto partió a principios de noviembre y cerró con los ensayos del 28 de noviembre.',
+      'A mediados de noviembre armamos la estructura: terciado, rodillos y banda.',
+      'Desde el 23 programamos la interfaz en el computador, que registra cada ciclo.',
+      'Entre el 24 y el 27 cambiamos el motor DC por un servo Futaba de rotación continua, que se controla con el ancho del pulso.',
+      'En esos mismos días sumamos el servo MG90S que empuja la caja y los dos sensores infrarrojos.',
+      'Y el 28 de noviembre hicimos los ensayos con cajas de 100, 300 y 500 gramos.'] },
 
   // ---------------------------------------------------------------- 7 herramientas
   { id: 'd7', n: 7, toc: 'Herramientas tecnológicas', who: 'nicolas',
