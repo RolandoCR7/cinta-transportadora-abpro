@@ -717,6 +717,35 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 .cx-note { margin: 0; padding: 0 16px 12px; color: #8b94a1; font-size: 12.5px; background: #11161c; }
 @media (prefers-reduced-motion: reduce) { .cx-card { transform: none; transition: opacity .2s ease; } .cx, .cx-code .cxl { transition: none; } }
 
+
+/* explorer toolbar: "Vista completa" is dimmed while there is nothing to zoom out of; full screen keeps the dark backdrop */
+.xp-bar .fbtn:disabled { opacity: .45; cursor: default; }
+.xp:fullscreen { background: #14171b; }
+
+
+/* ---------- explorer: IR detection sweep (as on the cover) and lock-on brackets ---------- */
+.xp-scan { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .25s ease; }
+.xp-scan.on { opacity: 1; }
+.xp-scan i { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; margin-left: -1px; background: var(--amber); box-shadow: 0 0 22px 7px rgba(242,183,5,.65);
+  will-change: transform; }
+.xp-scan i::after { content: ""; position: absolute; top: 0; bottom: 0; right: 3px; width: 120px; background: linear-gradient(90deg, rgba(242,183,5,0), rgba(242,183,5,.16)); }
+.xh.ping i { animation: xhPing .9s cubic-bezier(0.23, 1, 0.32, 1); }
+.xh.ping::before { animation: xhRing .9s cubic-bezier(0.23, 1, 0.32, 1); }
+.xh.ping .xh-t { opacity: 1; }
+@keyframes xhPing { 0% { transform: scale(1); } 25% { transform: scale(1.45); background: #fff; } 100% { transform: scale(1); } }
+@keyframes xhRing { from { box-shadow: 0 0 0 0 rgba(242,183,5,.75); } to { box-shadow: 0 0 0 26px rgba(242,183,5,0); } }
+.xh-lock { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; display: none; pointer-events: none;
+  background: linear-gradient(var(--amber), var(--amber)) 0 0 / 18px 3px no-repeat, linear-gradient(var(--amber), var(--amber)) 0 0 / 3px 18px no-repeat,
+    linear-gradient(var(--amber), var(--amber)) 100% 0 / 18px 3px no-repeat, linear-gradient(var(--amber), var(--amber)) 100% 0 / 3px 18px no-repeat,
+    linear-gradient(var(--amber), var(--amber)) 0 100% / 18px 3px no-repeat, linear-gradient(var(--amber), var(--amber)) 0 100% / 3px 18px no-repeat,
+    linear-gradient(var(--amber), var(--amber)) 100% 100% / 18px 3px no-repeat, linear-gradient(var(--amber), var(--amber)) 100% 100% / 3px 18px no-repeat;
+  filter: drop-shadow(0 0 6px rgba(242,183,5,.6)); }
+.xh.sel .xh-lock { display: block; animation: xhLock .55s cubic-bezier(0.23, 1, 0.32, 1) .25s both; }
+@keyframes xhLock { from { transform: scale(2.1) rotate(45deg); opacity: 0; } to { transform: none; opacity: 1; } }
+/* the selected piece's name sits outside the lock-on brackets */
+.xh.sel.side-r .xh-t { left: 50px; } .xh.sel.side-l .xh-t { right: 50px; } .xh.sel.side-b .xh-t { top: 48px; } .xh.sel.side-t .xh-t { bottom: 48px; }
+@media (prefers-reduced-motion: reduce) { .xh.ping i, .xh.ping::before { animation: none; } .xh.sel .xh-lock { animation: none; } }
+
 /* ---------- slide change: amber sensor sweep ---------- */
 .tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: #fff7dc; box-shadow: 0 0 10px 2px rgba(255,214,90,.95), 0 0 36px 12px rgba(242,183,5,.55), 0 0 110px 36px rgba(242,183,5,.22); }
@@ -1159,7 +1188,7 @@ body.shot .topbar, body.shot .controls, body.shot .subline { display: none !impo
         <div class="xp-zoom" id="xpZoom"><img src="media/proto_top.jpg" alt="Vista superior del prototipo real" draggable="false"><svg class="xp-wires" id="xpWires" viewBox="0 0 1420 1120" aria-hidden="true"></svg></div>
         <div class="xp-spot" id="xpSpot"></div>
         <div class="xp-hots" id="xpHots"></div>
-        <div class="xp-bar"><button class="fbtn" id="xpLabels" type="button" aria-pressed="false">Nombres</button><button class="fbtn" id="xpSignals" type="button" aria-pressed="false">Señales</button><button class="fbtn" id="xpReset" type="button">Vista completa</button></div>
+        <div class="xp-bar"><button class="fbtn" id="xpLabels" type="button" aria-pressed="false">Nombres</button><button class="fbtn" id="xpSignals" type="button" aria-pressed="false">Señales</button><button class="fbtn" id="xpReset" type="button" disabled title="Aleja la foto para ver todo el prototipo">Vista completa</button><button class="fbtn" id="xpFull" type="button" hidden>Pantalla completa</button></div>
         <div class="xp-cap">Foto real del prototipo · vista superior</div>
       </div>
       <aside class="xp-side">
@@ -1968,7 +1997,7 @@ const nameTag = (c) => `<b>${c.tag}</b>${c.name.replace(/ \(.*\)/, '')}${c.pin &
 function buildPhotoExplorer() {
   Object.assign(xpEl, { stage: $('#xpStage'), zoom: $('#xpZoom'), hots: $('#xpHots'), spot: $('#xpSpot'), wires: $('#xpWires'), card: $('#xpCard'), chips: $('#xpChips') });
   const list = COMP2.filter(c => AT_TOP[c.id]);
-  xpEl.hots.innerHTML = list.map(c => `<button class="xh side-${AT_TOP[c.id][2]}" type="button" data-c="${c.id}" aria-label="${c.name}"><i></i><span class="xh-t">${nameTag(c)}</span></button>`).join('');
+  xpEl.hots.innerHTML = list.map(c => `<button class="xh side-${AT_TOP[c.id][2]}" type="button" data-c="${c.id}" aria-label="${c.name}"><i></i><em class="xh-lock" aria-hidden="true"></em><span class="xh-t">${nameTag(c)}</span></button>`).join('');
   xpEl.chips.innerHTML = COMP2.map(c => `<button class="chip" type="button" data-c="${c.id}" aria-pressed="false">${c.name.replace(/ \(.*\)/, '')}</button>`).join('');
   xpEl.wires.innerHTML = XWIRES.map(w => `<g class="xw k-${w.k}" data-w="${w.id}"><path d="${w.d}"/><path class="xw-flow" d="${w.d}"/><text x="${w.at[0]}" y="${w.at[1]}">${w.lab}</text></g>`).join('');
   const pickC = (e) => { const b = e.target.closest('[data-c]'); if (b) xpSelect(compById(b.dataset.c)); };
@@ -1976,7 +2005,12 @@ function buildPhotoExplorer() {
   xpEl.stage.addEventListener('click', (e) => { if (e.target.closest('.xh,.xp-bar,.cx')) return; if (XP.sel) xpSelect(null); });
   $('#xpLabels').addEventListener('click', () => { XP.labels = !XP.labels; $('#xpLabels').setAttribute('aria-pressed', XP.labels); xpEl.stage.classList.toggle('show-labels', XP.labels); });
   $('#xpSignals').addEventListener('click', () => { XP.signals = !XP.signals; $('#xpSignals').setAttribute('aria-pressed', XP.signals); xpEl.stage.classList.toggle('show-wires', XP.signals); xpMarkWires(); });
-  $('#xpReset').addEventListener('click', () => xpSelect(null));
+  $('#xpReset').addEventListener('click', () => { xpSelect(null); setTimeout(xpScan, REDUCED ? 0 : 700); });
+  // full screen for the whole explorer (photo + panel), where the browser supports it
+  const xpView = $('.xp'), xpFull = $('#xpFull');
+  if (document.fullscreenEnabled && xpView.requestFullscreen) { xpFull.hidden = false;
+    xpFull.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else xpView.requestFullscreen().catch(() => {}); });
+    document.addEventListener('fullscreenchange', () => { const on = document.fullscreenElement === xpView; xpFull.textContent = on ? 'Salir de pantalla completa' : 'Pantalla completa'; xpFull.setAttribute('aria-pressed', on); requestAnimationFrame(xpApply); }); }
   xpEl.card.addEventListener('input', (e) => { if (e.target.id === 'xt-us') { XP.test.us = +e.target.value; xpTestPaint(); } if (e.target.id === 'xt-mass') { XP.test.mass = +e.target.value; xpTestPaint(); } });
   xpEl.card.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
     if (a === 'slide') { const s = SLIDES.find(s => s.n === XP.sel.slide); location.hash = 'presentacion'; setTimeout(() => seek(s.start + TR), 60); return; }
@@ -1988,7 +2022,7 @@ function buildPhotoExplorer() {
   xpSelect(null);
 }
 function xpMarkWires() { $$('.xw', xpEl.wires).forEach(g => g.classList.toggle('on', !XP.sel || g.dataset.w === XP.sel.id || (XP.sel.id === 'ard') || (XP.sel.id === 'bb'))); }
-function xpSelect(c) { XP.sel = c; XP.test.kind = null;
+function xpSelect(c) { XP.sel = c; XP.test.kind = null; $('#xpReset').disabled = !c;
   $$('.chip', xpEl.chips).forEach(b => b.setAttribute('aria-pressed', !!c && b.dataset.c === c.id));
   $$('.xh', xpEl.hots).forEach(b => { b.classList.toggle('sel', !!c && b.dataset.c === c.id); b.classList.toggle('dim', !!c && b.dataset.c !== c.id); });
   xpMarkWires();
@@ -2105,6 +2139,25 @@ function codeRun() { cancelAnimationFrame(CX.raf); CX.t0 = performance.now(); co
     const first = CX.el.querySelector(`.cxl[data-st="${st}"]`); if (first && !done) { const pre = CX.el.querySelector('.cx-code'); const y = first.offsetTop - pre.clientHeight * 0.3; if (Math.abs(pre.scrollTop - y) > 4) pre.scrollTop += (y - pre.scrollTop) * (REDUCED ? 1 : 0.18); }
     if (!done) CX.raf = requestAnimationFrame(step); };
   CX.raf = requestAnimationFrame(step); }
+
+// ===== explorer: the cover's IR detection, applied to the real photo =====
+// An amber beam sweeps the photo left to right; each piece "detects" as the beam crosses it (ring pulse + its name for a moment).
+// Runs when the explorer opens and after "Vista completa". Picking a piece locks amber corner brackets onto it (CSS, .xh-lock).
+const XS = { raf: 0, el: null };
+function xpScan() {
+  const stage = $('#xpStage'); if (!stage || REDUCED) return;
+  cancelAnimationFrame(XS.raf);
+  if (!XS.el) { XS.el = document.createElement('div'); XS.el.className = 'xp-scan'; XS.el.setAttribute('aria-hidden', 'true'); XS.el.innerHTML = '<i></i>'; stage.appendChild(XS.el); }
+  const W = stage.clientWidth, sb = stage.getBoundingClientRect(), dur = 1700, t0 = performance.now();
+  const hots = [...stage.querySelectorAll('.xh')].map(h => { const r = h.getBoundingClientRect(); return { h, x: r.left - sb.left, done: false }; });
+  hots.forEach(o => o.h.classList.remove('ping'));
+  XS.el.classList.add('on');
+  const step = (now) => { const u = clamp((now - t0) / dur, 0, 1), x = -20 + (W + 40) * EINOUT(u);
+    XS.el.firstChild.style.transform = `translateX(${x.toFixed(1)}px)`;
+    for (const o of hots) if (!o.done && x >= o.x) { o.done = true; o.h.classList.add('ping'); setTimeout(() => o.h.classList.remove('ping'), 1100); }
+    if (u < 1) XS.raf = requestAnimationFrame(step); else XS.el.classList.remove('on'); };
+  XS.raf = requestAnimationFrame(step);
+}
 
 // ===== measured overlay on the real video (shared by the cover, slide 10 and the analysis pane) =====
 const POSTS = [[388, 112], [838, 156]];          // sensor heads in the stabilized frame (1160 x 680)
@@ -2691,7 +2744,7 @@ function showView(v) { if (playing && v !== 'presentacion') setPlaying(false); c
   if (v !== 'simulador' && TV.v) TV.v.pause();
   if (v === 'presentacion') requestAnimationFrame(() => { fitStage(stage, viewport); renderPlayer(false); });
   if (v === 'ebook') requestAnimationFrame(() => openPage(page));
-  if (v === 'explorar') requestAnimationFrame(() => xpApply());
+  if (v === 'explorar') requestAnimationFrame(() => { xpApply(); setTimeout(xpScan, 250); });
   if (v === 'simulador') { if (simPane === 'hmi') { hmiLast = 0; requestAnimationFrame(hmiFrame); } else if (!TV.raf) TV.raf = requestAnimationFrame(tvLoop); } }
 addEventListener('hashchange', route);
 addEventListener('resize', () => { if (currentView === 'presentacion') { fitStage(stage, viewport); renderPlayer(false); } else if (currentView === 'ebook' && $('#ministage')) fitStage($('#ministage'), $('#mini')); });
