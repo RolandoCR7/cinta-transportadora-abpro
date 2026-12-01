@@ -718,8 +718,14 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 @media (prefers-reduced-motion: reduce) { .cx-card { transform: none; transition: opacity .2s ease; } .cx, .cx-code .cxl { transition: none; } }
 
 
-/* explorer toolbar: "Vista completa" is dimmed while there is nothing to zoom out of; full screen keeps the dark backdrop */
-.xp-bar .fbtn:disabled { opacity: .45; cursor: default; }
+/* explorer: the piece's card closes with ✕ (or Esc, or a tap on the photo away from the pieces) and the photo returns to the whole prototype; full screen keeps the dark backdrop */
+.xp-card { position: relative; }
+.xc-x { position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.24); background: rgba(15,18,21,.74); color: #fff; backdrop-filter: blur(4px); transition: background-color .2s ease, transform .12s cubic-bezier(0.23, 1, 0.32, 1); }
+.xc-x svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) { .xc-x:hover { background: rgba(15,18,21,.94); } }
+.xc-x:active { transform: scale(.94); }
+.xc-x:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .xp:fullscreen { background: #14171b; }
 
 
@@ -810,6 +816,107 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 @media (max-width: 600px) { .pn-plot .pn-ax, .pn-plot .pn-lab { font-size: 17px; } }
 @media (max-width: 1100px) { .pn-kpis { grid-template-columns: repeat(2, 1fr); } .pn-hero { grid-column: 1 / -1; } }
 @media (max-width: 900px) { .pn-grid2, .pn-chaps { grid-template-columns: 1fr; } .pn-wide { grid-row: auto; } .pn-head { padding: 18px; } .pn-hero b { font-size: 48px; } }
+
+
+/* ---------- ebook: "Herramientas del proyecto" page ---------- */
+.tl { display: grid; gap: 16px; color: #e8ecf1; container-type: inline-size; }
+.tl-head { display: grid; gap: 8px; padding: 22px 24px; border-radius: 16px; border: 1px solid #252d36;
+  background: radial-gradient(120% 140% at 100% 0%, rgba(242,183,5,.14), rgba(242,183,5,0) 55%), linear-gradient(135deg, #1b2027, #12161b); }
+.tl-head h2 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 4vw, 40px); line-height: 1.05; color: #fff; }
+/* six-column track: the interface across the top, three tools, then two halves */
+.tl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.tl-card { grid-column: span 2; position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 18px 16px 16px; border-radius: 16px; overflow: hidden;
+  border: 1px solid #252d36; background: radial-gradient(130% 70% at 0% 0%, color-mix(in srgb, var(--acc) 13%, transparent), transparent 60%), #161b21; }
+.tl-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--acc); }
+.tl-half { grid-column: span 3; }
+.tl-hero { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-areas: "shot ." "shot top" "shot why" "shot foot" "shot ."; column-gap: 26px; row-gap: 14px; padding: 20px; }
+.tl-hero .tl-top { grid-area: top; } .tl-hero .tl-shot { grid-area: shot; align-self: center; } .tl-hero .tl-why { grid-area: why; } .tl-hero .tl-foot { grid-area: foot; }
+.tl-hero .tl-top h3 { font-size: 27px; }
+.tl-top { display: flex; align-items: center; gap: 12px; }
+.tl-ico { width: 48px; height: 48px; border-radius: 14px; flex: none; display: grid; place-items: center; color: #12161b; background: var(--acc); box-shadow: 0 8px 22px color-mix(in srgb, var(--acc) 35%, transparent); }
+.tl-ico svg { width: 24px; height: 24px; }
+.tl-tag { display: block; font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.tl-top h3 { margin: 2px 0 0; font-family: var(--f-display); font-weight: 700; font-size: 21px; line-height: 1.1; color: #fff; }
+.tl-why { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14.5px; line-height: 1.45; }
+.tl-why dt { color: #8b94a1; font-weight: 700; font-size: 12.5px; padding-top: 2px; } .tl-why dd { margin: 0; color: #d8dee6; }
+/* one action per card, pushed to the bottom so a row's buttons line up */
+.tl-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+.tl-act { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid #2f3843; background: #0f1317; color: #fff;
+  font: 700 15px/1.2 var(--f-body); text-align: left; text-decoration: none; cursor: pointer; transition: border-color .2s ease, background-color .2s ease, transform .12s cubic-bezier(0.23, 1, 0.32, 1); }
+.tl-play { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex: none; background: var(--acc); color: #12161b; }
+.tl-play svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) { .tl-act:hover { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, #0f1317); } }
+.tl-act:active { transform: scale(.97); }
+.tl-act:focus-visible, .tl-x:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+/* previews */
+.tl-code { border-radius: 10px; overflow: hidden; background: #0d1117; border: 1px solid #2a333d; }
+.tl-code-bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: #161b22; border-bottom: 1px solid #2a333d; font: 600 12px var(--f-mono); color: #8b94a1; }
+.tl-code-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a434e; } .tl-code-bar i:nth-child(1) { background: #ff5f57; } .tl-code-bar i:nth-child(2) { background: #febc2e; } .tl-code-bar i:nth-child(3) { background: #28c840; }
+.tl-code-bar span { margin-left: 6px; } .tl-code-bar em { margin-left: auto; font: 500 11.5px var(--f-body); color: #6f7a86; }
+.tl-code pre { margin: 0; padding: 10px 12px; font: 13px/1.55 var(--f-mono); color: #d6dde5; white-space: pre; overflow-x: auto; }
+.tl-code s { text-decoration: none; } .tl-code .x-kw { color: #f2b705; } .tl-code .x-nu { color: #79b8ff; }
+.tl-shot { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid #2a333d; background: #e9eef3; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.tl-shot img { display: block; width: 100%; height: auto; }
+.tl-sheet { border-radius: 10px; overflow: hidden; border: 1px solid #2a333d; background: #fbfcfd; color: #1b2733; }
+.tl-sheet table { width: 100%; border-collapse: collapse; font: 12.5px var(--f-mono); font-variant-numeric: tabular-nums; }
+.tl-sheet th, .tl-sheet td { padding: 4px 8px; border: 1px solid #dfe4ea; text-align: right; } .tl-sheet th { background: #eef1f4; color: #3a4652; font-family: var(--f-body); font-weight: 700; text-align: center; }
+.tl-sheet-res { padding: 7px 10px; background: #e6f4ea; color: #14532d; font-size: 13.5px; } .tl-sheet-res b { font-size: 15px; }
+.tl-sheet-res small { display: block; font-size: 12px; color: #3f6b4f; }
+.tl-geo { width: 100%; height: auto; display: block; border-radius: 10px; background: #fbfcfd; border: 1px solid #2a333d; }
+.tl-geo line { stroke: #e3e8ee; stroke-width: 1; } .tl-geo .tl-geo-ax { stroke: #8b94a1; }
+.tl-geo-a { fill: rgba(139,124,246,.28); } .tl-geo-c { fill: none; stroke: #6d5ce8; stroke-width: 2.4; }
+.tl-geo text { font: italic 600 13px var(--f-math); fill: #3a2f9e; }
+.tl-pins { display: flex; flex-wrap: wrap; gap: 6px; }
+.tl-pins span { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 5px; border-radius: 999px; background: #0f1317; border: 1px solid #2a333d; font-size: 13px; color: #c3cbd5; }
+.tl-pins b { padding: 2px 8px; border-radius: 999px; background: var(--acc); color: #12161b; font: 700 12px var(--f-mono); }
+.tl-team { display: grid; gap: 10px; } .tl-team p { margin: 0; color: #c3cbd5; font-size: 14px; } .tl-team p b { color: #fff; font-size: 18px; }
+.tl-faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 64px)); gap: 8px; }
+.tl-faces li { display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.tl-faces img, .tl-faces span { width: 100%; max-width: 56px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: #262c33; display: grid; place-items: center; color: #fff; font-weight: 700;
+  box-shadow: 0 0 0 2px #161b21, 0 0 0 4px color-mix(in srgb, var(--acc) 60%, transparent); }
+.tl-faces b { font-size: 12px; font-weight: 600; color: #c3cbd5; }
+/* live demo window: a centered dialog on desktop, a bottom sheet on a phone */
+.tl-dlg { width: min(820px, calc(100vw - 32px)); max-width: none; max-height: none; padding: 0; border: 0; background: transparent; color: #e8ecf1; overflow: visible; }
+.tl-dlg::backdrop { background: rgba(8,10,13,.72); backdrop-filter: blur(3px); }
+.tl-dlg-in { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow: auto; overscroll-behavior: contain; border-radius: 18px; border: 1px solid #2a333d; background: #161b21; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+.tl-dlg-h { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px 20px; border-top: 4px solid var(--acc);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 12%, #161b21), #161b21); }
+.tl-dlg-h h3 { margin: 2px 0 0; font-family: var(--f-display); font-weight: 700; font-size: 22px; line-height: 1.1; color: #fff; }
+.tl-x { margin-left: auto; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2f3843; background: #0f1317; color: #c3cbd5; display: grid; place-items: center; cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.tl-x svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) { .tl-x:hover { color: #fff; border-color: var(--acc); } }
+.tl-dlg .tk-body { padding: 4px 20px 22px; max-width: none; }
+.tl-dlg[open] .tl-dlg-in { animation: tl-in .24s cubic-bezier(0.23, 1, 0.32, 1); }
+.tl-dlg[open]::backdrop { animation: tl-fade .2s ease-out; }
+@keyframes tl-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+@keyframes tl-up { from { opacity: 0; transform: translateY(36px); } }
+@keyframes tl-fade { from { opacity: 0; } }
+.bx-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 16px 18px; border-radius: 14px; border: 1px solid rgba(242,183,5,.45);
+  background: linear-gradient(90deg, rgba(242,183,5,.12), rgba(242,183,5,0)); }
+.bx-cta p { margin: 0; color: #e8ecf1; font-size: 15.5px; max-width: 60ch; } .bx-cta b { color: var(--amber); }
+.tk-nw { white-space: nowrap; }
+@container (max-width: 999px) {
+  .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tl-card, .tl-half { grid-column: auto; }
+  .tl-hero, .tl-card:last-child { grid-column: 1 / -1; }
+}
+@container (max-width: 759px) {
+  .tl-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "top" "shot" "why" "foot"; row-gap: 12px; padding: 18px 16px 16px; }
+  .tl-hero .tl-top h3 { font-size: 23px; }
+}
+@container (max-width: 559px) { .tl-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .tl-head { padding: 18px; }
+  .tl-dlg { width: 100%; margin: auto 0 0; }
+  .tl-dlg-in { border-radius: 18px 18px 0 0; max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); }
+  .tl-dlg[open] .tl-dlg-in { animation-name: tl-up; }
+  .tl-dlg .tk-body { padding: 4px 16px max(20px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-dlg[open] .tl-dlg-in { animation: tl-fade .2s ease-out; }
+  .tl-act:active { transform: none; }
+}
 
 /* ---------- slide change: amber sensor sweep ---------- */
 .tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
@@ -1253,7 +1360,7 @@ body.shot .topbar, body.shot .controls, body.shot .subline { display: none !impo
         <div class="xp-zoom" id="xpZoom"><img src="media/proto_top.jpg" alt="Vista superior del prototipo real" draggable="false"><svg class="xp-wires" id="xpWires" viewBox="0 0 1420 1120" aria-hidden="true"></svg></div>
         <div class="xp-spot" id="xpSpot"></div>
         <div class="xp-hots" id="xpHots"></div>
-        <div class="xp-bar"><button class="fbtn" id="xpLabels" type="button" aria-pressed="false">Nombres</button><button class="fbtn" id="xpSignals" type="button" aria-pressed="false">Señales</button><button class="fbtn" id="xpReset" type="button" disabled title="Aleja la foto para ver todo el prototipo">Vista completa</button><button class="fbtn" id="xpFull" type="button" hidden>Pantalla completa</button></div>
+        <div class="xp-bar"><button class="fbtn" id="xpLabels" type="button" aria-pressed="false">Nombres</button><button class="fbtn" id="xpSignals" type="button" aria-pressed="false">Señales</button><button class="fbtn" id="xpFull" type="button" hidden>Pantalla completa</button></div>
         <div class="xp-cap">Foto real del prototipo · vista superior</div>
       </div>
       <aside class="xp-side">
@@ -2071,7 +2178,8 @@ function buildPhotoExplorer() {
   xpEl.stage.addEventListener('click', (e) => { if (e.target.closest('.xh,.xp-bar,.cx')) return; if (XP.sel) xpSelect(null); });
   $('#xpLabels').addEventListener('click', () => { XP.labels = !XP.labels; $('#xpLabels').setAttribute('aria-pressed', XP.labels); xpEl.stage.classList.toggle('show-labels', XP.labels); });
   $('#xpSignals').addEventListener('click', () => { XP.signals = !XP.signals; $('#xpSignals').setAttribute('aria-pressed', XP.signals); xpEl.stage.classList.toggle('show-wires', XP.signals); xpMarkWires(); });
-  $('#xpReset').addEventListener('click', () => { xpSelect(null); setTimeout(xpScan, REDUCED ? 0 : 700); });
+  // Esc closes the piece's card and returns to the whole photo (the program window, when open, closes first)
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape' || currentView !== 'explorar' || !XP.sel || (CX.el && CX.el.classList.contains('open'))) return; xpSelect(null); setTimeout(xpScan, REDUCED ? 0 : 700); });
   // full screen for the whole explorer (photo + panel), where the browser supports it
   // the whole page goes full screen (tabs stay visible, Back keeps working); leaving the explorer closes it (showView)
   const xpRoot = document.documentElement, xpFull = $('#xpFull');
@@ -2084,12 +2192,13 @@ function buildPhotoExplorer() {
     if (a === 'video') { tvOpen(+(b.dataset.g || 100)); return; }
     if (a === 'run') { XP.test.run = +b.dataset.g; xpTestPaint(); return; }
     if (a === 'code') { codeOpen(); return; }
+    if (a === 'close') { xpSelect(null); setTimeout(xpScan, REDUCED ? 0 : 700); return; }
     XP.test.kind = a; XP.test.t0 = performance.now(); requestAnimationFrame(xpTestAnim); });
   new ResizeObserver(() => xpApply()).observe(xpEl.stage);
   xpSelect(null);
 }
 function xpMarkWires() { $$('.xw', xpEl.wires).forEach(g => g.classList.toggle('on', !XP.sel || g.dataset.w === XP.sel.id || (XP.sel.id === 'ard') || (XP.sel.id === 'bb'))); }
-function xpSelect(c) { XP.sel = c; XP.test.kind = null; $('#xpReset').disabled = !c;
+function xpSelect(c) { XP.sel = c; XP.test.kind = null;
   $$('.chip', xpEl.chips).forEach(b => b.setAttribute('aria-pressed', !!c && b.dataset.c === c.id));
   $$('.xh', xpEl.hots).forEach(b => { b.classList.toggle('sel', !!c && b.dataset.c === c.id); b.classList.toggle('dim', !!c && b.dataset.c !== c.id); });
   xpMarkWires();
@@ -2098,7 +2207,7 @@ function xpSelect(c) { XP.sel = c; XP.test.kind = null; $('#xpReset').disabled =
       <p>Cada punto ámbar es una pieza del prototipo. Al elegirla, la foto se acerca, aparece su ficha técnica con una foto de cerca y puede probar cómo funciona.</p>
       <p class="xc-legend">${src('med')} ${src('hd')} ${src('est')} ${src('conf')}</p>`; return; }
   if (AT_TOP[c.id]) xpFly(2.1, AT_TOP[c.id][0], AT_TOP[c.id][1]); else xpFly(1, TOPV.w / 2, TOPV.h / 2);
-  xpEl.card.innerHTML = `<figure class="xc-ph"><img src="media/pz/${PZ[c.id]}.jpg" alt="${c.name}, foto real"></figure>
+  xpEl.card.innerHTML = `<button class="xc-x" type="button" data-act="close" aria-label="Cerrar la ficha y ver todo el prototipo" title="Cerrar la ficha y ver todo el prototipo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><figure class="xc-ph"><img src="media/pz/${PZ[c.id]}.jpg" alt="${c.name}, foto real"></figure>
     <div class="xc-k"><span class="xc-tag">${c.tag}</span>${c.kind}${c.pin ? ' · ' + c.pin : ''}</div><h3>${c.name}</h3><p>${c.desc}</p>
     <table class="xc-tbl"><tbody>${c.rows.map(([a, b, k]) => `<tr><th>${a}</th><td>${b}</td><td>${src(k)}</td></tr>`).join('')}</tbody></table>
     ${c.math ? `<div class="xc-math">${c.math}</div>` : ''}${xpTestHTML(c)}
@@ -2209,7 +2318,7 @@ function codeRun() { cancelAnimationFrame(CX.raf); CX.t0 = performance.now(); co
 
 // ===== explorer: the cover's IR detection, applied to the real photo =====
 // An amber beam sweeps the photo left to right; each piece "detects" as the beam crosses it (ring pulse + its name for a moment).
-// Runs when the explorer opens and after "Vista completa". Picking a piece locks amber corner brackets onto it (CSS, .xh-lock).
+// Runs when the explorer opens and after a piece's card is closed. Picking a piece locks amber corner brackets onto it (CSS, .xh-lock).
 const XS = { raf: 0, el: null };
 function xpScan() {
   const stage = $('#xpStage'); if (!stage || REDUCED) return;
@@ -2498,28 +2607,23 @@ function makePair(root) {
   } };
 }
 
-// ===== ebook: native, touchable sections for slides that are unreadable as a thumbnail on a phone =====
-// Slide 7 (tools): each tool opens to what we used it for, why, and a small live sample of the work done with it,
-// computed from the same data the slides use (calibration readings, Newton-Raphson, v(t), pins).
+// ===== ebook: live demos for "Herramientas del proyecto" (book_tools.js), computed from the same data the slides use =====
+// Spreadsheet: calibration by trapezoids and Newton-Raphson (slides 8 and 10); GeoGebra: v(t) and the area under it.
+// Page 7 of the ebook shows a banner that opens the tools page.
 const BX = { stop: [] };
 function bxStop() { BX.stop.forEach(f => f()); BX.stop = []; }
 const nf0 = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 });
-const BX_STATES = ['Espera', 'Pesaje', 'Clasifica', 'Empuje', 'Transporte', 'Fin'];
 const BX_VM = vmaxOf(SIM.boxes[100].T);   // cm/s, steady belt speed of the 100 g run (slide 10)
 
 function bxDemo(k) {
-  if (k === 0) return `<p>Con él cargamos la máquina de estados del prototipo; el Arduino conversa con el PC por USB a 19200 baud.</p>
-    <ol class="tk-fsm" aria-label="Estados de la máquina">${BX_STATES.map((s, i) => `<li data-i="${i}">${s}</li>`).join('')}</ol>`;
-  if (k === 1) return `<figure class="tk-fig"><img src="media/hmi_v2.jpg" alt="Interfaz del equipo durante un ciclo de 100 g: pesaje, servos y sensores" loading="lazy"><figcaption>Última versión de la interfaz durante un ciclo de 100 g.</figcaption></figure>
-    <a class="pbtn" href="#simulador">Probar la réplica en el simulador</a>`;
   if (k === 2) { const W = CAL.L.map((_, i) => (i === 0 || i === CAL.L.length - 1) ? 1 : 2), S = CAL.L.reduce((a, L, i) => a + W[i] * L, 0);
     return `<p>Así quedó la hoja de cálculo de la calibración (diapositiva 8)${CAL.ref ? ', con los datos de referencia' : ''}:</p>
     <div class="tk-sheet" role="region" aria-label="Integral por trapecios" tabindex="0"><table><thead><tr><th></th><th>A · masa (g)</th><th>B · lectura L</th><th>C · peso</th><th>D · B×C</th></tr></thead><tbody>
       ${CAL.L.map((L, i) => `<tr><th>${i + 2}</th><td>${i * CAL.dm}</td><td>${nf0.format(L)}</td><td>${W[i]}</td><td>${nf0.format(W[i] * L)}</td></tr>`).join('')}
       <tr class="tot"><th>${CAL.L.length + 2}</th><td colspan="3">Σ D</td><td>${nf0.format(S)}</td></tr></tbody></table></div>
-    <p class="tk-res"><i>A</i> = Δ<i>m</i>/2 · Σ = ${nf0.format(CAL.A)} &nbsp;→&nbsp; <i>k</i> = 2<i>A</i>/<i>M</i>² = <b>${CAL.t.k} cuentas/g</b></p>
+    <p class="tk-res"><span class="tk-nw"><i>A</i> = Δ<i>m</i>/2 · Σ = ${nf0.format(CAL.A)}</span> <span class="tk-nw">→ <i>k</i> = 2<i>A</i>/<i>M</i>² = <b>${CAL.t.k} cuentas/g</b></span></p>
     <p>Y la de Newton-Raphson (diapositiva 10). Cambia el valor inicial <i>t</i><sub>0</sub> y mira cómo converge a <i>d</i>(<i>t</i>) = 45 cm:</p>
-    <label class="tk-in">t<sub>0</sub> = <input type="number" min="0.5" max="30" step="0.5" value="1" data-k="t0"> s</label>
+    <label class="tk-in"><span><i>t</i><sub>0</sub> =</span><input type="number" min="0.5" max="30" step="0.5" value="1" data-k="t0"><span>s</span></label>
     <div class="tk-sheet" data-k="nr" role="region" aria-label="Iteraciones de Newton-Raphson" tabindex="0"></div>`; }
   if (k === 3) return `<p>Con GeoGebra graficamos la velocidad y el área bajo la curva, que es la distancia recorrida. Mueve el tiempo:</p>
     <svg class="tk-plot" viewBox="0 0 520 230" role="img" aria-label="Velocidad de la banda en el arranque y área bajo la curva">
@@ -2530,48 +2634,34 @@ function bxDemo(k) {
       <path data-k="area" class="tk-area"/><path data-k="curve" class="tk-curve"/><line data-k="cur" class="tk-cur" y1="14" y2="190"/></svg>
     <input class="tk-range" type="range" min="0" max="10" step="0.02" value="9.08" data-k="t" aria-label="Tiempo">
     <dl class="tk-read"><div><dt>t</dt><dd data-k="tv"></dd></div><div><dt>v(t)</dt><dd data-k="vv"></dd></div><div><dt>a(t) = v′(t)</dt><dd data-k="av"></dd></div><div><dt>d(t) = área</dt><dd data-k="dv"></dd></div></dl>`;
-  if (k === 4) { const rows = COMP2.filter(c => c.pin).map(c => `<tr><th>${c.pin}</th><td>${c.name}</td></tr>`).join('');
-    return `<p>En Tinkercad armamos primero el circuito; estas son las conexiones del prototipo final:</p>
-    <div class="tk-sheet"><table class="tk-pins"><tbody>${rows}</tbody></table></div>
-    <a class="pbtn" href="#explorar">Ver las conexiones sobre la foto</a>`; }
-  return `<p>En Canva armamos la presentación y el video; en Drive compartimos la bitácora y los datos.</p>
-    <div class="tk-btns"><a class="pbtn" href="#presentacion">Ver la presentación narrada</a><button class="pbtn" type="button" data-k="bit">Ir a la bitácora</button></div>`;
-}
-
-function bxTools() {
-  return `<section class="bx" aria-labelledby="bx-h"><div class="bx-h"><h3 id="bx-h">Las herramientas, una por una</h3><p>Toca cada una para ver para qué la usamos y una muestra del trabajo.</p></div>
-    <div class="bx-grid">${TOOLS.map(([icon, name, what, why], k) => `<details class="tk" data-k="${k}"><summary>${ic(icon)}<b>${name}</b><i class="tk-chev" aria-hidden="true"></i></summary>
-      <div class="tk-body"><dl class="tk-why"><dt>Para qué</dt><dd>${what}</dd><dt>Por qué</dt><dd>${why}</dd></dl>${bxDemo(k)}</div></details>`).join('')}</div></section>`;
+  return '';
 }
 
 function bxMountTools(root) {
-  // Arduino: the state machine steps while its card is open
-  const fsm = root.querySelector('.tk-fsm'), ard = root.querySelector('.tk[data-k="0"]'); let step = 0, timer = null;
-  const tick = () => { fsm.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', i === step)); step = (step + 1) % BX_STATES.length; };
-  const runFsm = () => { clearInterval(timer); timer = null; if (ard.open && !REDUCED) { tick(); timer = setInterval(tick, 900); } else fsm.querySelectorAll('li').forEach(li => li.classList.remove('on')); };
-  ard.addEventListener('toggle', runFsm); BX.stop.push(() => clearInterval(timer));
+  const q = (k) => root.querySelector(`[data-k="${k}"]`);
   // Sheets: Newton-Raphson rows from the chosen t0
-  const t0 = root.querySelector('[data-k="t0"]'), nr = root.querySelector('[data-k="nr"]');
-  const runNr = () => { let t = clamp(parseFloat(String(t0.value).replace(',', '.')) || 1, 0.5, 30); const rows = [];
-    for (let n = 0; n < 4; n++) { const d = dAt(BX_VM, t), v = vAt(BX_VM, t), t1 = t - (d - SIM.d) / v; rows.push(`<tr><th>${n}</th><td>${fmt(t, 4)}</td><td>${fmt(d, 3)}</td><td>${fmt(v, 4)}</td><td>${fmt(t1, 4)}</td></tr>`); t = t1; }
-    nr.innerHTML = `<table><thead><tr><th>n</th><th>t<sub>n</sub> (s)</th><th>d(t<sub>n</sub>) (cm)</th><th>v(t<sub>n</sub>) (cm/s)</th><th>t<sub>n+1</sub> (s)</th></tr></thead><tbody>${rows.join('')}</tbody></table>`; };
-  t0.addEventListener('input', runNr); runNr();
+  const t0 = q('t0'), nr = q('nr');
+  if (t0 && nr) { const runNr = () => { let t = clamp(parseFloat(String(t0.value).replace(',', '.')) || 1, 0.5, 30); const rows = [];
+      for (let n = 0; n < 4; n++) { const d = dAt(BX_VM, t), v = vAt(BX_VM, t), t1 = t - (d - SIM.d) / v; rows.push(`<tr><th>${n}</th><td>${fmt(t, 4)}</td><td>${fmt(d, 3)}</td><td>${fmt(v, 4)}</td><td>${fmt(t1, 4)}</td></tr>`); t = t1; }
+      nr.innerHTML = `<table><thead><tr><th>n</th><th>t<sub>n</sub> (s)</th><th>d(t<sub>n</sub>) (cm)</th><th>v(t<sub>n</sub>) (cm/s)</th><th>t<sub>n+1</sub> (s)</th></tr></thead><tbody>${rows.join('')}</tbody></table>`; };
+    t0.addEventListener('input', runNr); runNr(); }
   // GeoGebra: curve, area under it up to t, readouts
-  const X = (t) => 44 + t * 46, Y = (v) => 190 - v * 28, q = (k) => root.querySelector(`[data-k="${k}"]`);
-  q('curve').setAttribute('d', 'M' + Array.from({ length: 201 }, (_, i) => { const t = i / 20; return `${X(t).toFixed(1)} ${Y(vAt(BX_VM, t)).toFixed(1)}`; }).join(' L'));
-  const runPlot = () => { const T = +q('t').value, n = Math.max(2, Math.round(T * 20));
-    q('area').setAttribute('d', `M${X(0)} ${Y(0)} ` + Array.from({ length: n + 1 }, (_, i) => { const t = T * i / n; return `L${X(t).toFixed(1)} ${Y(vAt(BX_VM, t)).toFixed(1)}`; }).join(' ') + ` L${X(T).toFixed(1)} ${Y(0)} Z`);
-    q('cur').setAttribute('x1', X(T).toFixed(1)); q('cur').setAttribute('x2', X(T).toFixed(1));
-    q('tv').textContent = fmt(T, 2) + ' s'; q('vv').textContent = fmt(vAt(BX_VM, T), 2) + ' cm/s';
-    q('av').textContent = fmt(T > 0 ? BX_VM / SIM.tau * Math.exp(-T / SIM.tau) : BX_VM / SIM.tau, 2) + ' cm/s²'; q('dv').textContent = fmt(dAt(BX_VM, T), 1) + ' cm'; };
-  q('t').addEventListener('input', runPlot); runPlot();
+  if (q('curve')) { const X = (t) => 44 + t * 46, Y = (v) => 190 - v * 28;
+    q('curve').setAttribute('d', 'M' + Array.from({ length: 201 }, (_, i) => { const t = i / 20; return `${X(t).toFixed(1)} ${Y(vAt(BX_VM, t)).toFixed(1)}`; }).join(' L'));
+    const runPlot = () => { const T = +q('t').value, n = Math.max(2, Math.round(T * 20));
+      q('area').setAttribute('d', `M${X(0)} ${Y(0)} ` + Array.from({ length: n + 1 }, (_, i) => { const t = T * i / n; return `L${X(t).toFixed(1)} ${Y(vAt(BX_VM, t)).toFixed(1)}`; }).join(' ') + ` L${X(T).toFixed(1)} ${Y(0)} Z`);
+      q('cur').setAttribute('x1', X(T).toFixed(1)); q('cur').setAttribute('x2', X(T).toFixed(1));
+      q('tv').textContent = fmt(T, 2) + ' s'; q('vv').textContent = fmt(vAt(BX_VM, T), 2) + ' cm/s';
+      q('av').textContent = fmt(T > 0 ? BX_VM / SIM.tau * Math.exp(-T / SIM.tau) : BX_VM / SIM.tau, 2) + ' cm/s²'; q('dv').textContent = fmt(dAt(BX_VM, T), 1) + ' cm'; };
+    q('t').addEventListener('input', runPlot); runPlot(); }
   // Canva + Drive: jump to the bitácora page
   const bit = q('bit'); if (bit) bit.addEventListener('click', () => openPage(PAGES.findIndex(p => p.type === 'slide' && SLIDES[p.i].id === 'd6')));
 }
 
-const BOOK_EXTRA = { d7: { html: bxTools, mount: bxMountTools } };
+const bxToolsCta = () => `<section class="bx-cta"><p>Las seis herramientas tienen su <b>propia página</b>: vista previa de lo que hicimos con cada una y demos en vivo.</p><button class="pbtn primary" type="button" data-k="tools">Abrir Herramientas del proyecto</button></section>`;
+const BOOK_EXTRA = { d7: { html: bxToolsCta, mount: (root) => { root.querySelector('[data-k="tools"]').addEventListener('click', () => openPage(PAGES.findIndex(p => p.type === 'tools'))); } } };
 function bookExtra(s, pg) { bxStop(); const X = BOOK_EXTRA[s.id]; if (!X) return;
-  const mini = pg.querySelector('.mini'); mini.insertAdjacentHTML('afterend', X.html()); X.mount(pg.querySelector('.bx')); }
+  const mini = pg.querySelector('.mini'); mini.insertAdjacentHTML('afterend', X.html()); X.mount(pg.querySelector('.bx, .bx-cta')); }
 
 // ===== ebook: project dashboard (first page) =====
 // Everything is computed from the same data the slides use (REALDATA, CAL, SERVO, MODEL, usOf, TEAM), so the numbers always agree.
@@ -2653,7 +2743,7 @@ function bookPanel() {
     </div>
     <h3 class="pn-h3">Capítulos</h3>
     <div class="pn-chaps">${chapters.map(([t, f]) => `<div class="pn-chap"><h4>${t}</h4><ol>${SLIDES.filter(f).map(s => `<li><button type="button" data-pg="${pageOf(s)}"><b>${s.n || '▶'}</b>${pnEsc(s.toc)}</button></li>`).join('')}</ol></div>`).join('')}</div>
-    <div class="pn-go"><a class="pbtn primary" href="#presentacion">▶ Ver la presentación con voz</a><a class="pbtn" href="#explorar">Explorar el prototipo real</a><a class="pbtn" href="#simulador">Probar la interfaz del equipo</a></div>
+    <div class="pn-go"><a class="pbtn primary" href="#presentacion">▶ Ver la presentación con voz</a><button class="pbtn" type="button" data-pg="${PAGES.findIndex(p => p.type === 'tools')}">Herramientas del proyecto</button><a class="pbtn" href="#explorar">Explorar el prototipo real</a><a class="pbtn" href="#simulador">Probar la interfaz del equipo</a></div>
   </section>`;
 }
 function mountPanel(root) {
@@ -2675,6 +2765,71 @@ function mountPanel(root) {
       const v = document.createElement('b'); v.textContent = d == null ? '—' : `${fmt(d, 1)} cm`; const n = document.createElement('span'); n.textContent = `${r.g} g`; row.append(k, v, n); rt.appendChild(row); });
     rt.hidden = false; const px = (vx / 548) * b.width; rt.style.left = Math.min(b.width - 150, Math.max(0, px + 12)) + 'px'; };
   plot.addEventListener('pointermove', (e) => move(e.clientX)); plot.addEventListener('pointerleave', () => { cross.style.opacity = 0; rt.hidden = true; });
+}
+
+// ===== ebook: "Herramientas del proyecto" — its own page, right after the dashboard =====
+// The team's own PC interface leads at full width; the other five tools follow. Each card shows the real work done with the
+// tool, the "para qué / por qué" of slide 7 and one action: a live demo in a dialog (spreadsheet, GeoGebra), the program
+// window (Arduino) or a jump to the simulator, the explorer, the narrated deck or the bitácora. Dialogs keep the grid still.
+const TL_ACC = ['#00a3a8', '#f2b705', '#1fa463', '#8b7cf6', '#ff8a3d', '#35b7e6'];   // one accent per tool (top band, icon, action)
+const TL_TAG = ['Programación', 'Software propio', 'Cálculo', 'Gráficos', 'Simulación', 'Trabajo en equipo'];
+const TL_ORDER = [1, 0, 2, 3, 4, 5];   // the interface first, as the hero
+const TL_SVG = {
+  play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12 8z" fill="currentColor"/></svg>',
+  go: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  x: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' };
+const tlAct = (ico, label, attrs) => attrs.startsWith('href') ? `<a class="tl-act" ${attrs}><span class="tl-play">${TL_SVG[ico]}</span>${label}</a>`
+  : `<button class="tl-act" type="button" ${attrs}><span class="tl-play">${TL_SVG[ico]}</span>${label}</button>`;
+
+function tlPreview(k) {
+  if (k === 0) return `<div class="tl-code" aria-hidden="true"><div class="tl-code-bar"><i></i><i></i><i></i><span>cinta.ino</span>${CODE_SRC ? '' : '<em>esquema reconstruido</em>'}</div>
+    <pre><s class="x-kw">case</s> TRANSPORTE:\n  futaba.writeMicroseconds(mando);\n  <s class="x-kw">if</s> (digitalRead(PIN_FINAL) == LOW)\n    estado = FIN;</pre></div>`;
+  if (k === 1) return `<figure class="tl-shot"><img src="media/hmi_v2.jpg" alt="Interfaz del equipo durante un ciclo de 100 g: pesaje, servos, sensores y línea de tiempo"></figure>`;
+  if (k === 2) { const rows = CAL.L.slice(0, 4).map((L, i) => `<tr><th>${i + 2}</th><td>${i * CAL.dm}</td><td>${nf0.format(L)}</td></tr>`).join('');
+    return `<div class="tl-sheet" aria-hidden="true"><table><tr><th></th><th>A · masa (g)</th><th>B · lectura</th></tr>${rows}<tr><th>…</th><td>…</td><td>…</td></tr></table>
+      <div class="tl-sheet-res">k = 2A/M² = <b>${CAL.t.k}</b> cuentas/g${CAL.ref ? '<small>datos de referencia</small>' : ''}</div></div>`; }
+  if (k === 3) { const X = (t) => 10 + t * 26, Y = (v) => 96 - v * 15, vm = BX_VM;
+    const curve = Array.from({ length: 41 }, (_, i) => { const t = i / 4; return `${X(t).toFixed(1)} ${Y(vAt(vm, t)).toFixed(1)}`; }).join(' L');
+    const area = `M${X(0)} ${Y(0)} L` + Array.from({ length: 25 }, (_, i) => { const t = i / 4; return `${X(t).toFixed(1)} ${Y(vAt(vm, t)).toFixed(1)}`; }).join(' L') + ` L${X(6)} ${Y(0)} Z`;
+    return `<svg class="tl-geo" viewBox="0 0 290 104" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<line x1="10" x2="280" y1="${96 - i * 18}" y2="${96 - i * 18}"/>`).join('')}${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => `<line y1="6" y2="96" x1="${10 + i * 26}" x2="${10 + i * 26}"/>`).join('')}
+      <path class="tl-geo-a" d="${area}"/><path class="tl-geo-c" d="M${curve}"/><line class="tl-geo-ax" x1="10" x2="282" y1="96" y2="96"/><line class="tl-geo-ax" x1="10" x2="10" y1="4" y2="96"/><text x="150" y="60">d(t) = ∫ v dt</text></svg>`; }
+  if (k === 4) return `<div class="tl-pins">${COMP2.filter(c => c.pin).map(c => `<span><b>${c.pin}</b>${c.name.replace(/ \(.*\)/, '').replace(/^Servo /, '').replace(/^Sensor infrarrojo /, 'Sensor ')}</span>`).join('')}</div>`;
+  return `<div class="tl-team"><ul class="tl-faces">${TEAM.map(p => `<li>${TEAM_PHOTOS[p.id] ? `<img src="${TEAM_PHOTOS[p.id]}" alt="">` : `<span>${p.first[0]}</span>`}<b>${p.first}</b></li>`).join('')}</ul>
+    <p><b>${SLIDES.filter(s => s.n).length}</b> diapositivas · <b>${TEAM.length}</b> voces · <b>${Math.round(TOTAL / 60)}</b> min de presentación</p></div>`;
+}
+function tlActions(k) {
+  if (k === 0) return tlAct('play', 'Ver el programa', 'data-code');
+  if (k === 1) return tlAct('go', 'Probar la interfaz', 'href="#simulador"');
+  if (k === 4) return tlAct('go', 'Ver las conexiones en la foto', 'href="#explorar"');
+  if (k === 5) return tlAct('go', 'Ver la presentación narrada', 'href="#presentacion"') + tlAct('go', 'Ir a la bitácora', 'data-k="bit"');
+  return tlAct('play', 'Ver en acción', `data-open="${k}" aria-haspopup="dialog"`);
+}
+const tlCard = (k) => { const [icon, name, what, why] = TOOLS[k];
+  return `<article class="tl-card${k === 1 ? ' tl-hero' : k >= 4 ? ' tl-half' : ''}" style="--acc:${TL_ACC[k]}" aria-labelledby="tl-n${k}">
+    <div class="tl-top"><span class="tl-ico">${ICON[icon]}</span><div><span class="tl-tag">${TL_TAG[k]}</span><h3 id="tl-n${k}">${name}</h3></div></div>
+    ${tlPreview(k)}
+    <dl class="tl-why"><dt>Para qué</dt><dd>${what}</dd><dt>Por qué</dt><dd>${why}</dd></dl>
+    <div class="tl-foot">${tlActions(k)}</div></article>`; };
+const tlDialog = (k) => { const [icon, name] = TOOLS[k];
+  return `<dialog class="tl-dlg" data-demo="${k}" aria-labelledby="tl-d${k}" style="--acc:${TL_ACC[k]}"><div class="tl-dlg-in">
+    <header class="tl-dlg-h"><span class="tl-ico">${ICON[icon]}</span><div><span class="tl-tag">${TL_TAG[k]}</span><h3 id="tl-d${k}">${name}</h3></div>
+      <button class="tl-x" type="button" data-close aria-label="Cerrar">${TL_SVG.x}</button></header>
+    <div class="tk-body">${bxDemo(k)}</div></div></dialog>`; };
+
+function bookTools() {
+  return `<section class="tl" aria-labelledby="tl-h">
+    <header class="tl-head"><p class="pn-kick">Etapa II · Uso de evidencias</p><h2 id="tl-h">Herramientas del proyecto</h2>
+      <p class="pn-sum">Seis herramientas, cada una con un trabajo concreto. Mira qué hicimos con cada una y ábrela para verla funcionar.</p></header>
+    <div class="tl-grid">${TL_ORDER.map(tlCard).join('')}</div>${[2, 3].map(tlDialog).join('')}</section>`;
+}
+function mountTools(root) {
+  root.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { const d = root.querySelector(`.tl-dlg[data-demo="${b.dataset.open}"]`); if (d && !d.open) d.showModal(); }));
+  root.querySelectorAll('.tl-dlg').forEach(d => { let down = false;
+    d.addEventListener('pointerdown', (e) => { down = e.target === d; });   // a drag that ends on the backdrop is not a tap outside
+    d.addEventListener('click', (e) => { if ((e.target === d && down) || e.target.closest('[data-close], a[href^="#"]')) d.close(); }); });
+  const code = root.querySelector('[data-code]'); if (code) code.addEventListener('click', codeOpen);   // the explorer's program window
+  bxMountTools(root);
+  BX.stop.push(() => { root.querySelectorAll('.tl-dlg[open]').forEach(d => d.close()); if (CX.el && CX.el.classList.contains('open')) codeClose(); });
 }
 
 // ===== app: narration clock, conveyor player, real-footage directors, explorer, simulator, ebook =====
@@ -2880,9 +3035,9 @@ addEventListener('keydown', (e) => { if (currentView !== 'presentacion' || e.tar
   if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); } if (e.key === 'ArrowRight' && e.target === document.body) jumpSlide(1); if (e.key === 'ArrowLeft' && e.target === document.body) jumpSlide(-1); });
 
 // ---------- ebook ----------
-let page = 0; const PAGES = [{ type: 'panel' }, ...SLIDES.map((s, i) => ({ type: 'slide', i })), { type: 'video', src: 'media/real.mp4', title: 'Prototipo real · video completo', note: 'Video original del equipo: cajas de 100, 300 y 500 g. A mayor peso, la banda avanza más lento. A la izquierda se ve el programa del PC registrando cada ciclo.' }, { type: 'explorar' }, { type: 'simulador' }, { type: 'analisis' }];
-function buildToc() { const groups = [['Resumen', PAGES.filter(p => p.type === 'panel')], ['Presentación', PAGES.filter(p => p.type === 'slide')], ['Video e interactivo', PAGES.filter(p => p.type !== 'slide' && p.type !== 'panel')]];
-  const LBL = { panel: ['◧', 'Panel del proyecto'], video: ['▶', null], explorar: ['Foto', 'Explorar el prototipo real'], simulador: ['Sim', 'Interfaz del equipo (simulador)'], analisis: ['Datos', 'Análisis del video real'] };
+let page = 0; const PAGES = [{ type: 'panel' }, { type: 'tools' }, ...SLIDES.map((s, i) => ({ type: 'slide', i })), { type: 'video', src: 'media/real.mp4', title: 'Prototipo real · video completo', note: 'Video original del equipo: cajas de 100, 300 y 500 g. A mayor peso, la banda avanza más lento. A la izquierda se ve el programa del PC registrando cada ciclo.' }, { type: 'explorar' }, { type: 'simulador' }, { type: 'analisis' }];
+function buildToc() { const groups = [['Resumen', PAGES.filter(p => p.type === 'panel' || p.type === 'tools')], ['Presentación', PAGES.filter(p => p.type === 'slide')], ['Video e interactivo', PAGES.filter(p => !['slide', 'panel', 'tools'].includes(p.type))]];
+  const LBL = { panel: ['◧', 'Panel del proyecto'], tools: ['⚙', 'Herramientas del proyecto'], video: ['▶', null], explorar: ['Foto', 'Explorar el prototipo real'], simulador: ['Sim', 'Interfaz del equipo (simulador)'], analisis: ['Datos', 'Análisis del video real'] };
   $('#toc').innerHTML = groups.map(([h, list]) => `<h5>${h}</h5>` + list.map(p => { const idx = PAGES.indexOf(p); const s = p.type === 'slide' ? SLIDES[p.i] : null;
     const label = s ? s.toc : p.type === 'video' ? p.title : LBL[p.type][1]; const num = s ? (s.n || '▶') : LBL[p.type][0];
     return `<button type="button" data-p="${idx}" aria-current="${idx === page}"><b>${num}</b><span>${label}</span></button>`; }).join('')).join('');
@@ -2895,6 +3050,8 @@ function openPage(p, push = true) { if (typeof bxStop === 'function') bxStop(); 
   page = np; const P = NP; { const want = '#ebook/' + page; if (location.hash !== want) history[push ? 'pushState' : 'replaceState'](null, '', want); } $$('#toc [data-p]').forEach(b => b.setAttribute('aria-current', +b.dataset.p === page));
   const pg = $('#pagein');
   if (P.type === 'video') { pg.innerHTML = '<div class="mini" style="background:#000"><video controls playsinline preload="metadata" src="' + P.src + '" style="width:100%;height:100%;object-fit:contain;display:block"></video></div><div class="read"><div class="who">' + P.title + '</div><p>' + P.note + '</p></div><div class="pager"><button class="pbtn" type="button" id="pprev">‹ Anterior</button><span></span><button class="pbtn" type="button" id="pnext">Siguiente ›</button></div>'; $('#pprev').onclick = () => openPage(page - 1); $('#pnext').onclick = () => openPage(page + 1); return; }
+  if (P.type === 'tools') { pg.innerHTML = bookTools() + '<div class="pager"><button class="pbtn" type="button" id="pprev">‹ Anterior</button><span></span><button class="pbtn" type="button" id="pnext">Siguiente ›</button></div>';
+    mountTools(pg.querySelector('.tl')); $('#pprev').onclick = () => openPage(page - 1); $('#pnext').onclick = () => openPage(page + 1); $('#page').scrollTop = 0; return; }
   if (P.type === 'panel') { pg.innerHTML = bookPanel() + '<div class="pager"><button class="pbtn" type="button" id="pprev" disabled>‹ Anterior</button><span></span><button class="pbtn" type="button" id="pnext">Siguiente ›</button></div>';
     mountPanel(pg.querySelector('.pn')); $('#pnext').onclick = () => openPage(page + 1); $('#page').scrollTop = 0; return; }
   const s = SLIDES[P.i];
@@ -2914,10 +3071,11 @@ function openPage(p, push = true) { if (typeof bxStop === 'function') bxStop(); 
 let currentView = null;
 const VIEWS = ['presentacion', 'ebook', 'explorar', 'simulador'];
 function route() { const h = (location.hash || '#presentacion').slice(1), [v0, sub] = h.split('/'); const v = VIEWS.includes(v0) ? v0 : 'presentacion';
-  if (v === 'ebook' && sub !== undefined && sub !== '' && !isNaN(+sub)) { const n = clamp(+sub, 0, PAGES.length - 1); if (['slide', 'video', 'panel'].includes(PAGES[n].type)) page = n; if (v === currentView) { openPage(page, false); return; } }
+  if (v === 'ebook' && sub !== undefined && sub !== '' && !isNaN(+sub)) { const n = clamp(+sub, 0, PAGES.length - 1); if (['slide', 'video', 'panel', 'tools'].includes(PAGES[n].type)) page = n; if (v === currentView) { openPage(page, false); return; } }
   if (v === currentView) return; showView(v); }
 function showView(v) { if (playing && v !== 'presentacion') setPlaying(false); currentView = v;
   if (v !== 'explorar' && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});   // full screen belongs to the explorer
+  document.querySelectorAll('.tl-dlg[open]').forEach(d => d.close()); if (CX.el && CX.el.classList.contains('open')) codeClose();   // so do the demo and program windows
   VIEWS.forEach(k => { $('#v-' + k).hidden = k !== v; }); $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
   if (v !== 'simulador' && TV.v) TV.v.pause();
   if (v === 'presentacion') requestAnimationFrame(() => { fitStage(stage, viewport); renderPlayer(false); });
