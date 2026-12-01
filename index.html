@@ -746,6 +746,71 @@ svg .axl { font-size: 15px; fill: var(--muted-2); }
 .xh.sel.side-r .xh-t { left: 50px; } .xh.sel.side-l .xh-t { right: 50px; } .xh.sel.side-b .xh-t { top: 48px; } .xh.sel.side-t .xh-t { bottom: 48px; }
 @media (prefers-reduced-motion: reduce) { .xh.ping i, .xh.ping::before { animation: none; } .xh.sel .xh-lock { animation: none; } }
 
+
+/* ---------- ebook: project dashboard (first page) ---------- */
+.pn { position: relative; display: grid; gap: 18px; color: #e8ecf1; }
+.pn-head { display: grid; gap: 8px; padding: 22px 24px; border-radius: 16px; background: linear-gradient(135deg, #1b2027 0%, #12161b 100%); border: 1px solid #252d36; }
+.pn-kick { margin: 0; color: #8b94a1; font-size: 14px; }
+.pn-head h2 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 4vw, 40px); line-height: 1.05; color: #fff; }
+.pn-sum { margin: 0; max-width: 70ch; color: #c3cbd5; font-size: 16px; line-height: 1.5; }
+.pn-team { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.pn-team li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pn-team img, .pn-team li > span { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px #2a333d; background: #262c33; display: grid; place-items: center; font-weight: 700; }
+.pn-team b { display: block; font-size: 14.5px; color: #fff; } .pn-team small { display: block; font-size: 12.5px; color: #8b94a1; }
+.pn-kpis { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 10px; }
+.pn-hero, .pn-tile, .pn-card, .pn-chap { background: #161b21; border: 1px solid #252d36; border-radius: 14px; }
+.pn-hero, .pn-tile { padding: 14px 16px; display: grid; align-content: start; gap: 4px; }
+.pn-l { color: #8b94a1; font-size: 13.5px; }
+.pn-hero b { font: 600 52px/1 var(--f-body); color: #fff; }
+.pn-tile b { font: 600 30px/1.1 var(--f-body); color: #fff; } .pn-tile b small { font-size: 15px; font-weight: 500; color: #c3cbd5; }
+.pn-c { color: #8b94a1; font-size: 13px; }
+.pn-reqchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.pn-reqchips span { padding: 2px 7px; border-radius: 6px; font: 700 12px var(--f-body); background: #0f1317; border: 1px solid #2a333d; color: #c3cbd5; }
+.pn-reqchips span.ok { border-color: rgba(12,163,12,.6); } .pn-reqchips span.no { border-color: rgba(208,59,59,.7); }
+.pn-st { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+.pn-st i { font-style: normal; } .pn-st.ok { background: rgba(12,163,12,.16); color: #7fe07f; } .pn-st.no { background: rgba(208,59,59,.18); color: #ff9c9c; }
+.pn-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.pn-card { padding: 16px 18px; display: grid; gap: 6px; min-width: 0; }
+.pn-wide { grid-row: span 2; }
+.pn-card h3, .pn-h3 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 20px; color: #fff; }
+.pn-h3 { margin-top: 6px; }
+.pn-sub { margin: 0 0 4px; color: #8b94a1; font-size: 13.5px; line-height: 1.45; }
+.pn-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pn-grid { stroke: #262e37; stroke-width: 1; }
+.pn-ax { font: 500 11px var(--f-body); fill: #8b94a1; }
+.pn-val { font: 700 12.5px var(--f-body); fill: #e8ecf1; }
+.pn-lab { font: 600 11.5px var(--f-body); fill: #c3cbd5; }
+.pn-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pn-dot { stroke: #161b21; stroke-width: 2; }
+.pn-hit { fill: transparent; }
+.pn-bar { cursor: default; outline: none; } .pn-bar:focus-visible .pn-hit { stroke: var(--amber); stroke-width: 1.5; }
+@media (hover: hover) and (pointer: fine) { .pn-bar:hover path, .pn-bar:hover .pn-dot { filter: brightness(1.18); } }
+.pn-cross { stroke: #c3cbd5; stroke-width: 1; opacity: 0; pointer-events: none; }
+.pn-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: #c3cbd5; }
+.pn-legend i { display: inline-block; width: 14px; height: 2px; border-radius: 1px; vertical-align: middle; margin-right: 6px; }
+.pn-plot { position: relative; touch-action: pan-y; }
+.pn-tip { position: absolute; top: 8px; z-index: 3; min-width: 120px; padding: 8px 10px; border-radius: 10px; background: #0b0e12; border: 1px solid #2f3843; box-shadow: 0 10px 24px rgba(0,0,0,.4); font-size: 13px; color: #e8ecf1; pointer-events: none; }
+.pn-float { max-width: 240px; }
+.pn-tip-h { color: #8b94a1; font-size: 12px; margin-bottom: 4px; }
+.pn-tip-r { display: grid; grid-template-columns: 14px auto 1fr; align-items: center; gap: 6px; } .pn-tip-r i { width: 12px; height: 2px; border-radius: 1px; } .pn-tip-r b { font-variant-numeric: tabular-nums; } .pn-tip-r span { color: #8b94a1; }
+.pn-data summary { cursor: pointer; color: #8b94a1; font-size: 13px; width: max-content; }
+.pn-data table, .pn-req { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+.pn-data th, .pn-data td { padding: 5px 8px; border-bottom: 1px solid #252d36; text-align: left; font-variant-numeric: tabular-nums; } .pn-data th { color: #8b94a1; font-weight: 600; }
+.pn-req th { width: 1%; padding: 9px 10px 9px 0; color: var(--amber); font: 700 14px var(--f-display); vertical-align: top; }
+.pn-req td { padding: 8px 0; border-bottom: 1px solid #252d36; vertical-align: top; } .pn-req td:last-child { text-align: right; }
+.pn-req b { display: block; font-size: 14.5px; color: #fff; } .pn-req small { color: #8b94a1; font-size: 12.5px; }
+.pn-note { margin: 6px 0 0; color: #8b94a1; font-size: 12.5px; }
+.pn-chaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pn-chap { padding: 14px 16px; } .pn-chap h4 { margin: 0 0 8px; font-family: var(--f-display); font-size: 16px; color: var(--amber); }
+.pn-chap ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.pn-chap button { width: 100%; display: grid; grid-template-columns: 26px 1fr; gap: 6px; text-align: left; padding: 7px 8px; border: 0; border-radius: 8px; background: none; color: #c3cbd5; font-size: 14px; cursor: pointer; }
+.pn-chap button b { color: #8b94a1; font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { .pn-chap button:hover { background: #1e252d; color: #fff; } }
+.pn-go { display: flex; flex-wrap: wrap; gap: 8px; } .pn-go .pbtn { text-decoration: none; color: inherit; } .pn-go .pbtn.primary { color: #1b1f24; }
+@media (max-width: 600px) { .pn-plot .pn-ax, .pn-plot .pn-lab { font-size: 17px; } }
+@media (max-width: 1100px) { .pn-kpis { grid-template-columns: repeat(2, 1fr); } .pn-hero { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .pn-grid2, .pn-chaps { grid-template-columns: 1fr; } .pn-wide { grid-row: auto; } .pn-head { padding: 18px; } .pn-hero b { font-size: 48px; } }
+
 /* ---------- slide change: amber sensor sweep ---------- */
 .tr-beam { position: absolute; left: -2px; top: 0; width: 4px; height: 100%; z-index: 6; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: #fff7dc; box-shadow: 0 0 10px 2px rgba(255,214,90,.95), 0 0 36px 12px rgba(242,183,5,.55), 0 0 110px 36px rgba(242,183,5,.22); }
@@ -2500,12 +2565,116 @@ function bxMountTools(root) {
     q('av').textContent = fmt(T > 0 ? BX_VM / SIM.tau * Math.exp(-T / SIM.tau) : BX_VM / SIM.tau, 2) + ' cm/s²'; q('dv').textContent = fmt(dAt(BX_VM, T), 1) + ' cm'; };
   q('t').addEventListener('input', runPlot); runPlot();
   // Canva + Drive: jump to the bitácora page
-  const bit = q('bit'); if (bit) bit.addEventListener('click', () => openPage(SLIDES.findIndex(s => s.id === 'd6')));
+  const bit = q('bit'); if (bit) bit.addEventListener('click', () => openPage(PAGES.findIndex(p => p.type === 'slide' && SLIDES[p.i].id === 'd6')));
 }
 
 const BOOK_EXTRA = { d7: { html: bxTools, mount: bxMountTools } };
 function bookExtra(s, pg) { bxStop(); const X = BOOK_EXTRA[s.id]; if (!X) return;
   const mini = pg.querySelector('.mini'); mini.insertAdjacentHTML('afterend', X.html()); X.mount(pg.querySelector('.bx')); }
+
+// ===== ebook: project dashboard (first page) =====
+// Everything is computed from the same data the slides use (REALDATA, CAL, SERVO, MODEL, usOf, TEAM), so the numbers always agree.
+// Series colors (100 / 300 / 500 g) were validated for the dark surface with the dataviz checks (lightness band, CVD, contrast).
+const PN_COL = { 100: '#c98500', 300: '#3987e5', 500: '#199e70' };
+const PN_ROLES = { rolando: 'Control y programación', vicente: 'Diseño mecánico', mauricio: 'Diseño mecánico', nicolas: 'Electrónica e instrumentación', eugenio: 'Modelamiento, datos y ensayos' };
+const pnEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function pnReqs() {
+  const ok = (b) => b ? '<span class="pn-st ok"><i aria-hidden="true">✓</i>Cumple</span>' : '<span class="pn-st no"><i aria-hidden="true">✕</i>No cumple</span>';
+  return [['R1', 'Exactitud de pesaje', '≤ ±1 %', `e = ${CAL.t.err} %${CAL.ref ? '*' : ''}`, CAL.err <= 1],
+    ['R2', 'Repetibilidad (n = 10)', 's ≤ 2 g', `s = ${CAL.t.s} g${CAL.ref ? '*' : ''}`, CAL.s <= 2],
+    ['R3', 'Capacidad', '≥ 8 cajas/min', '6,4 cajas/min', false],
+    ['R4', 'Arranque sin deslizamiento', 'a₀ < µs·g', '0,25 < 4,9 m/s²', true],
+    ['R5', 'Factor de seguridad del servo', 'FS ≥ 2', `FS = ${SERVO.t.FS}${SERVO.ref ? '*' : ''}`, SERVO.FS >= 2],
+    ['R6', 'Detección de sobrecarga', '100 %', '800 g pasó sin alarma', false]].map(r => ({ id: r[0], name: r[1], goal: r[2], res: r[3], ok: r[4], chip: ok(r[4]) }));
+}
+// ---- chart 1: transport time per box (columns, value on the cap) ----
+function pnBars() {
+  const D = [[100, 9.08, 'Arduino', '9,08'], [300, 14.1, 'video', '14,1'], [500, 22.05, 'Arduino', '22,05']], X0 = 46, W = 300, Y = (v) => 186 - v / 25 * 160;
+  const cols = D.map(([g, t, src, lbl], i) => { const cx = X0 + W * (i + 0.5) / 3, x = cx - 9, y = Y(t), h = 186 - y;
+    return `<g class="pn-bar" tabindex="0" data-tip="${g} g · ${lbl} s · medido por ${src}"><rect class="pn-hit" x="${cx - 40}" y="20" width="80" height="170"/>
+      <path d="M${x} 186V${y + 4}q0-4 4-4h10q4 0 4 4V186Z" fill="${PN_COL[g]}"/><text class="pn-val" x="${cx}" y="${y - 8}" text-anchor="middle">${lbl} s</text>
+      <text class="pn-ax" x="${cx}" y="206" text-anchor="middle">${g} g</text></g>`; }).join('');
+  const grid = [0, 5, 10, 15, 20, 25].map(v => `<line class="pn-grid" x1="${X0}" x2="${X0 + W}" y1="${Y(v)}" y2="${Y(v)}"/><text class="pn-ax" x="${X0 - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+  return `<svg class="pn-svg" viewBox="0 0 360 216" role="img" aria-label="Tiempo de transporte entre sensores: 100 g 9,08 s, 300 g 14,1 s, 500 g 22,05 s">${grid}${cols}<text class="pn-ax" x="${X0 - 8}" y="12" text-anchor="end">s</text></svg>`;
+}
+// ---- chart 2: box position measured in the video, three runs (lines + crosshair) ----
+function pnRunsData() {
+  return REALDATA.runs.map(r => ({ g: r.g, pts: r.s.filter(p => p[0] >= r.tS0 - 0.4 && p[0] <= r.tS1 + 0.8).map(p => [p[0] - r.tS0, Math.max(0, p[7])]) }));
+}
+function pnLines() {
+  const R = pnRunsData(), X = (t) => 44 + clamp(t, -0.4, 23.5) / 23.5 * 492, Y = (d) => 214 - clamp(d, 0, 50) / 50 * 196;
+  const grid = [0, 10, 20, 30, 40, 50].map(d => `<line class="pn-grid" x1="44" x2="536" y1="${Y(d)}" y2="${Y(d)}"/><text class="pn-ax" x="36" y="${Y(d) + 4}" text-anchor="end">${d}</text>`).join('')
+    + [0, 5, 10, 15, 20].map(t => `<text class="pn-ax" x="${X(t)}" y="234" text-anchor="middle">${t}</text>`).join('');
+  const lines = R.map(r => { const last = r.pts[r.pts.length - 1];
+    return `<path class="pn-line" d="M${r.pts.map(p => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('L')}" stroke="${PN_COL[r.g]}"/>
+      <circle class="pn-dot" cx="${X(last[0]).toFixed(1)}" cy="${Y(last[1]).toFixed(1)}" r="4.5" fill="${PN_COL[r.g]}"/>`; }).join('');
+  const ends = R.map(r => { const last = r.pts[r.pts.length - 1]; return `<text class="pn-lab" x="${Math.min(530, X(last[0]) + 8).toFixed(1)}" y="${(Y(last[1]) - 8).toFixed(1)}" text-anchor="${X(last[0]) > 470 ? 'end' : 'start'}">${r.g} g</text>`; }).join('');
+  return `<div class="pn-legend">${R.map(r => `<span><i style="background:${PN_COL[r.g]}"></i>${r.g} g</span>`).join('')}</div>
+    <div class="pn-plot" data-k="runs"><svg class="pn-svg" viewBox="0 0 548 244" role="img" aria-label="Posición de la caja en la banda según el tiempo, medida en el video, para 100, 300 y 500 g">${grid}
+      <text class="pn-ax" x="290" y="244" text-anchor="middle"></text><text class="pn-ax" x="36" y="10" text-anchor="end">cm</text><text class="pn-ax" x="536" y="230" text-anchor="end">s</text>
+      ${lines}${ends}<line class="pn-cross" data-k="cross" y1="18" y2="214" x1="0" x2="0"/></svg><div class="pn-tip" data-k="tip" hidden></div></div>`;
+}
+// ---- chart 3: servo command vs belt speed (one series) ----
+function pnServo() {
+  const X = (u) => 40 + (u - 1450) / 600 * 300, Y = (v) => 180 - v / 6 * 160, v = (u) => 0.0096 * (u - 1483.3);
+  const grid = [0, 2, 4, 6].map(k => `<line class="pn-grid" x1="40" x2="340" y1="${Y(k)}" y2="${Y(k)}"/><text class="pn-ax" x="32" y="${Y(k) + 4}" text-anchor="end">${k}</text>`).join('')
+    + [1500, 1750, 2000].map(u => `<text class="pn-ax" x="${X(u)}" y="198" text-anchor="middle">${u}</text>`).join('');
+  const pts = [[1750, 2.56], [2000, 4.96]].map(([u, s]) => `<g class="pn-bar" tabindex="0" data-tip="${u} µs → ${fmt(s, 2)} cm/s (medido)"><circle class="pn-hit" cx="${X(u)}" cy="${Y(s)}" r="14"/><circle class="pn-dot" cx="${X(u)}" cy="${Y(s)}" r="4.5" fill="#3987e5"/><text class="pn-lab" x="${X(u) - 8}" y="${Y(s) - 10}" text-anchor="end">${fmt(s, 2)} cm/s</text></g>`).join('');
+  return `<svg class="pn-svg" viewBox="0 0 360 212" role="img" aria-label="Velocidad de la banda según el pulso de mando: recta v = 0,0096 u − 14,2, raíz en 1483 µs">${grid}
+    <path class="pn-line" d="M${X(1483.3)} ${Y(0)}L${X(2050)} ${Y(v(2050))}" stroke="#3987e5"/>${pts}
+    <g class="pn-bar" tabindex="0" data-tip="raíz: v = 0 en u ≈ 1483 µs (casi el neutro, 1500)"><circle class="pn-hit" cx="${X(1483.3)}" cy="${Y(0)}" r="14"/><circle class="pn-dot" cx="${X(1483.3)}" cy="${Y(0)}" r="4.5" fill="#e8ecf1"/><text class="pn-lab" x="${X(1483.3) + 10}" y="${Y(0) - 10}">raíz ≈ 1483 µs</text></g>
+    <text class="pn-ax" x="32" y="12" text-anchor="end">cm/s</text><text class="pn-ax" x="340" y="210" text-anchor="end">µs</text></svg>`;
+}
+function bookPanel() {
+  const req = pnReqs(), nOk = req.filter(r => r.ok).length;
+  const chapters = [['Etapa I · Contexto y organización', s => s.n >= 1 && s.n <= 7], ['Etapa II · Matemática del proyecto', s => s.n >= 8 && s.n <= 10], ['Etapa III · Prototipo y resultados', s => s.n >= 11 || (!s.n && s.id === 'comparacion')]];
+  const pageOf = (s) => PAGES.findIndex(p => p.type === 'slide' && SLIDES[p.i] === s);
+  return `<section class="pn" aria-labelledby="pn-h">
+    <header class="pn-head"><p class="pn-kick">Panel del proyecto · ABPro 2026 · INACAP · Cálculo Integral</p><h2 id="pn-h">Cinta transportadora con control de peso</h2>
+      <p class="pn-sum">Un prototipo que pesa cada caja y ajusta solo la velocidad de la banda. Aquí está el resultado medido; cada capítulo abre la explicación con voz.</p>
+      <ul class="pn-team">${TEAM.map(p => `<li>${TEAM_PHOTOS[p.id] ? `<img src="${TEAM_PHOTOS[p.id]}" alt="">` : `<span>${p.first[0]}${p.last[0]}</span>`}<div><b>${p.first} ${p.last}</b><small>${PN_ROLES[p.id]}</small></div></li>`).join('')}</ul></header>
+    <div class="pn-kpis">
+      <div class="pn-hero"><span class="pn-l">Requisitos cumplidos</span><b>${nOk} de ${req.length}</b><div class="pn-reqchips">${req.map(r => `<span class="${r.ok ? 'ok' : 'no'}" title="${pnEsc(r.name)}">${r.id} ${r.ok ? '✓' : '✕'}</span>`).join('')}</div></div>
+      <div class="pn-tile"><span class="pn-l">Capacidad</span><b>6,4 <small>cajas/min</small></b><span class="pn-c"><span class="pn-st no"><i aria-hidden="true">✕</i>meta: 8</span></span></div>
+      <div class="pn-tile"><span class="pn-l">Transporte con 100 g</span><b>9,08 <small>s</small></b><span class="pn-c">medido por el Arduino entre sensores</span></div>
+      <div class="pn-tile"><span class="pn-l">Error del modelo</span><b>${MODEL.t.err} <small>%</small></b><span class="pn-c">${MODEL.t.Tp} s predicho · 9,08 s medido</span></div>
+      <div class="pn-tile"><span class="pn-l">Factor de seguridad</span><b>${SERVO.t.FS}${SERVO.ref ? '*' : ''}</b><span class="pn-c">servo de tracción · meta ≥ 2</span></div>
+    </div>
+    <div class="pn-grid2">
+      <article class="pn-card"><h3>Tiempo de transporte entre sensores</h3><p class="pn-sub">A mayor peso, más lento: el Arduino elige el pulso según la masa.</p>${pnBars()}
+        <details class="pn-data"><summary>Ver datos</summary><table><tr><th>Caja</th><th>Tiempo (s)</th><th>Fuente</th></tr><tr><td>100 g</td><td>9,08</td><td>Arduino</td></tr><tr><td>300 g</td><td>14,1</td><td>video</td></tr><tr><td>500 g</td><td>22,05</td><td>Arduino</td></tr></table></details></article>
+      <article class="pn-card pn-wide"><h3>Posición de la caja en la banda, medida en el video</h3><p class="pn-sub">Desde el sensor de entrada. Las rectas casi perfectas muestran velocidad constante; su pendiente es la velocidad.</p>${pnLines()}
+        <details class="pn-data"><summary>Ver datos</summary><table><tr><th>Caja</th><th>Velocidad estable (cm/s)</th><th>Tiempo en el video (s)</th><th>Linealidad R²</th></tr>${REALDATA.runs.map(r => `<tr><td>${r.g} g</td><td>${fmt(r.vb, 2)}</td><td>${fmt(r.Tvid, 2)}</td><td>${fmt(r.r2, 4)}</td></tr>`).join('')}</table><p class="pn-note">Escala de longitud: 45 cm entre sensores (por confirmar con huincha).</p></details></article>
+      <article class="pn-card"><h3>Pulso de mando y velocidad de la banda</h3><p class="pn-sub">Función lineal v(u) = 0,0096 u − 14,2; su raíz cae casi en el neutro del servo.</p>${pnServo()}
+        <details class="pn-data"><summary>Ver datos</summary><table><tr><th>Pulso (µs)</th><th>Velocidad (cm/s)</th></tr><tr><td>1750</td><td>2,56</td></tr><tr><td>2000</td><td>4,96</td></tr><tr><td>≈ 1483 (raíz)</td><td>0</td></tr></table></details></article>
+      <article class="pn-card"><h3>Requisitos de diseño</h3><table class="pn-req"><tbody>${req.map(r => `<tr><th>${r.id}</th><td><b>${r.name}</b><small>Meta ${r.goal} · ${pnEsc(r.res)}</small></td><td>${r.chip}</td></tr>`).join('')}</tbody></table>
+        <p class="pn-note">* Con datos de referencia: calibración de la celda (R1, R2) y torque de hoja de datos del servo (R5).</p></article>
+    </div>
+    <h3 class="pn-h3">Capítulos</h3>
+    <div class="pn-chaps">${chapters.map(([t, f]) => `<div class="pn-chap"><h4>${t}</h4><ol>${SLIDES.filter(f).map(s => `<li><button type="button" data-pg="${pageOf(s)}"><b>${s.n || '▶'}</b>${pnEsc(s.toc)}</button></li>`).join('')}</ol></div>`).join('')}</div>
+    <div class="pn-go"><a class="pbtn primary" href="#presentacion">▶ Ver la presentación con voz</a><a class="pbtn" href="#explorar">Explorar el prototipo real</a><a class="pbtn" href="#simulador">Probar la interfaz del equipo</a></div>
+  </section>`;
+}
+function mountPanel(root) {
+  // chapter links
+  root.querySelectorAll('[data-pg]').forEach(b => b.addEventListener('click', () => openPage(+b.dataset.pg)));
+  // per-mark tooltips (bars and points): hover and keyboard focus
+  const tip = document.createElement('div'); tip.className = 'pn-tip pn-float'; tip.hidden = true; root.appendChild(tip);
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.hidden = false; const r = root.getBoundingClientRect(); tip.style.left = (x - r.left + 12) + 'px'; tip.style.top = (y - r.top - 36) + 'px'; };
+  root.querySelectorAll('.pn-bar').forEach(el => { el.addEventListener('pointermove', (e) => show(el, e.clientX, e.clientY)); el.addEventListener('pointerleave', () => { tip.hidden = true; });
+    el.addEventListener('focus', () => { const b = el.getBoundingClientRect(); show(el, b.left + b.width / 2, b.top); }); el.addEventListener('blur', () => { tip.hidden = true; }); });
+  // crosshair on the video runs: every series at the pointer's time
+  const plot = root.querySelector('[data-k="runs"]'); if (!plot) return;
+  const svg = plot.querySelector('svg'), cross = plot.querySelector('[data-k="cross"]'), rt = plot.querySelector('[data-k="tip"]'), R = pnRunsData();
+  const at = (pts, t) => { if (t < pts[0][0] || t > pts[pts.length - 1][0]) return null; let i = pts.findIndex(p => p[0] >= t); if (i <= 0) return pts[0][1]; const [a, b] = [pts[i - 1], pts[i]]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); };
+  const move = (cx) => { const b = svg.getBoundingClientRect(), vx = (cx - b.left) / b.width * 548, t = (vx - 44) / 492 * 23.5; if (t < 0 || t > 23.5) { cross.style.opacity = 0; rt.hidden = true; return; }
+    cross.setAttribute('x1', vx.toFixed(1)); cross.setAttribute('x2', vx.toFixed(1)); cross.style.opacity = 1;
+    rt.innerHTML = ''; const h = document.createElement('div'); h.className = 'pn-tip-h'; h.textContent = `t = ${fmt(t, 1)} s`; rt.appendChild(h);
+    R.forEach(r => { const d = at(r.pts, t); const row = document.createElement('div'); row.className = 'pn-tip-r'; const k = document.createElement('i'); k.style.background = PN_COL[r.g];
+      const v = document.createElement('b'); v.textContent = d == null ? '—' : `${fmt(d, 1)} cm`; const n = document.createElement('span'); n.textContent = `${r.g} g`; row.append(k, v, n); rt.appendChild(row); });
+    rt.hidden = false; const px = (vx / 548) * b.width; rt.style.left = Math.min(b.width - 150, Math.max(0, px + 12)) + 'px'; };
+  plot.addEventListener('pointermove', (e) => move(e.clientX)); plot.addEventListener('pointerleave', () => { cross.style.opacity = 0; rt.hidden = true; });
+}
 
 // ===== app: narration clock, conveyor player, real-footage directors, explorer, simulator, ebook =====
 // ---------- narration timeline ----------
@@ -2710,9 +2879,9 @@ addEventListener('keydown', (e) => { if (currentView !== 'presentacion' || e.tar
   if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); } if (e.key === 'ArrowRight' && e.target === document.body) jumpSlide(1); if (e.key === 'ArrowLeft' && e.target === document.body) jumpSlide(-1); });
 
 // ---------- ebook ----------
-let page = 0; const PAGES = [...SLIDES.map((s, i) => ({ type: 'slide', i })), { type: 'video', src: 'media/real.mp4', title: 'Prototipo real · video completo', note: 'Video original del equipo: cajas de 100, 300 y 500 g. A mayor peso, la banda avanza más lento. A la izquierda se ve el programa del PC registrando cada ciclo.' }, { type: 'explorar' }, { type: 'simulador' }, { type: 'analisis' }];
-function buildToc() { const groups = [['Presentación', PAGES.filter(p => p.type === 'slide')], ['Video e interactivo', PAGES.filter(p => p.type !== 'slide')]];
-  const LBL = { video: ['▶', null], explorar: ['Foto', 'Explorar el prototipo real'], simulador: ['Sim', 'Interfaz del equipo (simulador)'], analisis: ['Datos', 'Análisis del video real'] };
+let page = 0; const PAGES = [{ type: 'panel' }, ...SLIDES.map((s, i) => ({ type: 'slide', i })), { type: 'video', src: 'media/real.mp4', title: 'Prototipo real · video completo', note: 'Video original del equipo: cajas de 100, 300 y 500 g. A mayor peso, la banda avanza más lento. A la izquierda se ve el programa del PC registrando cada ciclo.' }, { type: 'explorar' }, { type: 'simulador' }, { type: 'analisis' }];
+function buildToc() { const groups = [['Resumen', PAGES.filter(p => p.type === 'panel')], ['Presentación', PAGES.filter(p => p.type === 'slide')], ['Video e interactivo', PAGES.filter(p => p.type !== 'slide' && p.type !== 'panel')]];
+  const LBL = { panel: ['◧', 'Panel del proyecto'], video: ['▶', null], explorar: ['Foto', 'Explorar el prototipo real'], simulador: ['Sim', 'Interfaz del equipo (simulador)'], analisis: ['Datos', 'Análisis del video real'] };
   $('#toc').innerHTML = groups.map(([h, list]) => `<h5>${h}</h5>` + list.map(p => { const idx = PAGES.indexOf(p); const s = p.type === 'slide' ? SLIDES[p.i] : null;
     const label = s ? s.toc : p.type === 'video' ? p.title : LBL[p.type][1]; const num = s ? (s.n || '▶') : LBL[p.type][0];
     return `<button type="button" data-p="${idx}" aria-current="${idx === page}"><b>${num}</b><span>${label}</span></button>`; }).join('')).join('');
@@ -2725,6 +2894,8 @@ function openPage(p, push = true) { if (typeof bxStop === 'function') bxStop(); 
   page = np; const P = NP; { const want = '#ebook/' + page; if (location.hash !== want) history[push ? 'pushState' : 'replaceState'](null, '', want); } $$('#toc [data-p]').forEach(b => b.setAttribute('aria-current', +b.dataset.p === page));
   const pg = $('#pagein');
   if (P.type === 'video') { pg.innerHTML = '<div class="mini" style="background:#000"><video controls playsinline preload="metadata" src="' + P.src + '" style="width:100%;height:100%;object-fit:contain;display:block"></video></div><div class="read"><div class="who">' + P.title + '</div><p>' + P.note + '</p></div><div class="pager"><button class="pbtn" type="button" id="pprev">‹ Anterior</button><span></span><button class="pbtn" type="button" id="pnext">Siguiente ›</button></div>'; $('#pprev').onclick = () => openPage(page - 1); $('#pnext').onclick = () => openPage(page + 1); return; }
+  if (P.type === 'panel') { pg.innerHTML = bookPanel() + '<div class="pager"><button class="pbtn" type="button" id="pprev" disabled>‹ Anterior</button><span></span><button class="pbtn" type="button" id="pnext">Siguiente ›</button></div>';
+    mountPanel(pg.querySelector('.pn')); $('#pnext').onclick = () => openPage(page + 1); $('#page').scrollTop = 0; return; }
   const s = SLIDES[P.i];
   pg.innerHTML = `<div class="mini" id="mini"><div class="stage" id="ministage"></div></div>
     <div class="read"><div class="who">${s.who ? WHO[s.who] : 'Video'}${s.n ? ' · Diapositiva ' + s.n : ''}</div>${s.say.length ? `<p>${pendHTML(s.say.join(' '))}</p>` : '<p>Video sin narración.</p>'}</div>
@@ -2742,7 +2913,7 @@ function openPage(p, push = true) { if (typeof bxStop === 'function') bxStop(); 
 let currentView = null;
 const VIEWS = ['presentacion', 'ebook', 'explorar', 'simulador'];
 function route() { const h = (location.hash || '#presentacion').slice(1), [v0, sub] = h.split('/'); const v = VIEWS.includes(v0) ? v0 : 'presentacion';
-  if (v === 'ebook' && sub !== undefined && sub !== '' && !isNaN(+sub)) { const n = clamp(+sub, 0, PAGES.length - 1); if (PAGES[n].type === 'slide' || PAGES[n].type === 'video') page = n; if (v === currentView) { openPage(page, false); return; } }
+  if (v === 'ebook' && sub !== undefined && sub !== '' && !isNaN(+sub)) { const n = clamp(+sub, 0, PAGES.length - 1); if (['slide', 'video', 'panel'].includes(PAGES[n].type)) page = n; if (v === currentView) { openPage(page, false); return; } }
   if (v === currentView) return; showView(v); }
 function showView(v) { if (playing && v !== 'presentacion') setPlaying(false); currentView = v;
   VIEWS.forEach(k => { $('#v-' + k).hidden = k !== v; }); $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
