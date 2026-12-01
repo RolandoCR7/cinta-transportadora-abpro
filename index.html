@@ -2073,10 +2073,11 @@ function buildPhotoExplorer() {
   $('#xpSignals').addEventListener('click', () => { XP.signals = !XP.signals; $('#xpSignals').setAttribute('aria-pressed', XP.signals); xpEl.stage.classList.toggle('show-wires', XP.signals); xpMarkWires(); });
   $('#xpReset').addEventListener('click', () => { xpSelect(null); setTimeout(xpScan, REDUCED ? 0 : 700); });
   // full screen for the whole explorer (photo + panel), where the browser supports it
-  const xpView = $('.xp'), xpFull = $('#xpFull');
-  if (document.fullscreenEnabled && xpView.requestFullscreen) { xpFull.hidden = false;
-    xpFull.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else xpView.requestFullscreen().catch(() => {}); });
-    document.addEventListener('fullscreenchange', () => { const on = document.fullscreenElement === xpView; xpFull.textContent = on ? 'Salir de pantalla completa' : 'Pantalla completa'; xpFull.setAttribute('aria-pressed', on); requestAnimationFrame(xpApply); }); }
+  // the whole page goes full screen (tabs stay visible, Back keeps working); leaving the explorer closes it (showView)
+  const xpRoot = document.documentElement, xpFull = $('#xpFull');
+  if (document.fullscreenEnabled && xpRoot.requestFullscreen) { xpFull.hidden = false;
+    xpFull.addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else xpRoot.requestFullscreen().catch(() => {}); });
+    document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; xpFull.textContent = on ? 'Salir de pantalla completa' : 'Pantalla completa'; xpFull.setAttribute('aria-pressed', on); requestAnimationFrame(xpApply); }); }
   xpEl.card.addEventListener('input', (e) => { if (e.target.id === 'xt-us') { XP.test.us = +e.target.value; xpTestPaint(); } if (e.target.id === 'xt-mass') { XP.test.mass = +e.target.value; xpTestPaint(); } });
   xpEl.card.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
     if (a === 'slide') { const s = SLIDES.find(s => s.n === XP.sel.slide); location.hash = 'presentacion'; setTimeout(() => seek(s.start + TR), 60); return; }
@@ -2916,6 +2917,7 @@ function route() { const h = (location.hash || '#presentacion').slice(1), [v0, s
   if (v === 'ebook' && sub !== undefined && sub !== '' && !isNaN(+sub)) { const n = clamp(+sub, 0, PAGES.length - 1); if (['slide', 'video', 'panel'].includes(PAGES[n].type)) page = n; if (v === currentView) { openPage(page, false); return; } }
   if (v === currentView) return; showView(v); }
 function showView(v) { if (playing && v !== 'presentacion') setPlaying(false); currentView = v;
+  if (v !== 'explorar' && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});   // full screen belongs to the explorer
   VIEWS.forEach(k => { $('#v-' + k).hidden = k !== v; }); $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
   if (v !== 'simulador' && TV.v) TV.v.pause();
   if (v === 'presentacion') requestAnimationFrame(() => { fitStage(stage, viewport); renderPlayer(false); });
