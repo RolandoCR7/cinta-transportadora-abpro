@@ -2718,11 +2718,13 @@ function buildToc() { const groups = [['Presentación', PAGES.filter(p => p.type
     return `<button type="button" data-p="${idx}" aria-current="${idx === page}"><b>${num}</b><span>${label}</span></button>`; }).join('')).join('');
   $('#toc').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) openPage(+b.dataset.p); }; }
 let bookMount = null;
-function openPage(p) { if (typeof bxStop === 'function') bxStop(); page = clamp(p, 0, PAGES.length - 1); const P = PAGES[page]; $$('#toc [data-p]').forEach(b => b.setAttribute('aria-current', +b.dataset.p === page));
+function openPage(p, push = true) { if (typeof bxStop === 'function') bxStop(); const np = clamp(p, 0, PAGES.length - 1), NP = PAGES[np];
+  // pages that live in another view: go there without making them the ebook's current page (Back then returns to the last real page)
+  if (NP.type === 'analisis') { tvOpen(100); return; }
+  if (NP.type === 'explorar' || NP.type === 'simulador') { location.hash = NP.type; return; }
+  page = np; const P = NP; { const want = '#ebook/' + page; if (location.hash !== want) history[push ? 'pushState' : 'replaceState'](null, '', want); } $$('#toc [data-p]').forEach(b => b.setAttribute('aria-current', +b.dataset.p === page));
   const pg = $('#pagein');
   if (P.type === 'video') { pg.innerHTML = '<div class="mini" style="background:#000"><video controls playsinline preload="metadata" src="' + P.src + '" style="width:100%;height:100%;object-fit:contain;display:block"></video></div><div class="read"><div class="who">' + P.title + '</div><p>' + P.note + '</p></div><div class="pager"><button class="pbtn" type="button" id="pprev">‹ Anterior</button><span></span><button class="pbtn" type="button" id="pnext">Siguiente ›</button></div>'; $('#pprev').onclick = () => openPage(page - 1); $('#pnext').onclick = () => openPage(page + 1); return; }
-  if (P.type === 'analisis') { tvOpen(100); return; }
-  if (P.type !== 'slide') { location.hash = P.type; return; }
   const s = SLIDES[P.i];
   pg.innerHTML = `<div class="mini" id="mini"><div class="stage" id="ministage"></div></div>
     <div class="read"><div class="who">${s.who ? WHO[s.who] : 'Video'}${s.n ? ' · Diapositiva ' + s.n : ''}</div>${s.say.length ? `<p>${pendHTML(s.say.join(' '))}</p>` : '<p>Video sin narración.</p>'}</div>
@@ -2739,12 +2741,14 @@ function openPage(p) { if (typeof bxStop === 'function') bxStop(); page = clamp(
 // ---------- views / routing ----------
 let currentView = null;
 const VIEWS = ['presentacion', 'ebook', 'explorar', 'simulador'];
-function route() { const h = (location.hash || '#presentacion').slice(1); const v = VIEWS.includes(h) ? h : 'presentacion'; if (v === currentView) return; showView(v); }
+function route() { const h = (location.hash || '#presentacion').slice(1), [v0, sub] = h.split('/'); const v = VIEWS.includes(v0) ? v0 : 'presentacion';
+  if (v === 'ebook' && sub !== undefined && sub !== '' && !isNaN(+sub)) { const n = clamp(+sub, 0, PAGES.length - 1); if (PAGES[n].type === 'slide' || PAGES[n].type === 'video') page = n; if (v === currentView) { openPage(page, false); return; } }
+  if (v === currentView) return; showView(v); }
 function showView(v) { if (playing && v !== 'presentacion') setPlaying(false); currentView = v;
   VIEWS.forEach(k => { $('#v-' + k).hidden = k !== v; }); $$('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
   if (v !== 'simulador' && TV.v) TV.v.pause();
   if (v === 'presentacion') requestAnimationFrame(() => { fitStage(stage, viewport); renderPlayer(false); });
-  if (v === 'ebook') requestAnimationFrame(() => openPage(page));
+  if (v === 'ebook') requestAnimationFrame(() => openPage(page, false));
   if (v === 'explorar') requestAnimationFrame(() => { xpApply(); setTimeout(xpScan, 250); });
   if (v === 'simulador') { if (simPane === 'hmi') { hmiLast = 0; requestAnimationFrame(hmiFrame); } else if (!TV.raf) TV.raf = requestAnimationFrame(tvLoop); } }
 addEventListener('hashchange', route);
